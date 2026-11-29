@@ -6,7 +6,7 @@ Share pack **1.1.1** includes Ultimate-Model **1.5.1**, retaining preset ID `ult
 
 ## Source verification
 
-Executed on November 29, 2026, on Windows x64 with Node.js 24.19.0. Test temporary directories were outside the user Home.
+Executed on November 29, 2026, on Windows x64 with Node.js 24.19.0. Component self-checks used an independent test directory outside the user Home. PowerShell regressions operated only on script-created temporary fixtures, without reading or modifying the real DSH Home.
 
 | Check | Actual result in this run |
 | --- | --- |
