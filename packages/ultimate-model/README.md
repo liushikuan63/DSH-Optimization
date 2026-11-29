@@ -1,8 +1,8 @@
 # Ultimate-Model (optional preset addon)
 
-社区组件 **1.5.0**，保留预设 ID `ultimate-model`。工具分页按正在运行的 DSH Host 接口选择适配器；现有会话、预设选择和工具名称不需要迁移。
+社区组件 **1.5.1**，保留预设 ID `ultimate-model`。工具分页按正在运行的 DSH Host 接口选择适配器；现有会话、预设选择和工具名称不需要迁移。
 
-Community component **1.5.0** keeps preset ID `ultimate-model` and selects its paging adapter from the running DSH Host's tool interface.
+Community component **1.5.1** keeps preset ID `ultimate-model` and selects its paging adapter from the running DSH Host's tool interface.
 
 按需技能、原生工具分页、证据驱动交付、有边界持续学习与防压缩本地检查点。**只在显式选择 Ultimate-Model（preset id: ultimate-model）时装载**，不覆盖目标机规则、模型、凭据、现有预设或 MCP。
 

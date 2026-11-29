@@ -1,6 +1,6 @@
 # 部署、升级与恢复
 
-分享包 1.1.0 内含 Ultimate-Model 1.5.0。升级既有 profile 前先核对同 ID 的覆盖行、实际链接目录及自定义工具配置；用独立 profile 验证加载。完成用户授权的重启后，以真实模式列表和新建会话核对现场生效。适配及范围见[本版验收](acceptance-1.1.0.md)；旧版真实环境的结果见[历史验收](acceptance.md)。
+分享包 1.1.1 内含 Ultimate-Model 1.5.1，保留 `ultimate-model` ID，修补三类派生存储对只读对象描述和本轮禁存约束的区分。升级既有 profile 前先核对同 ID 的覆盖行、实际链接目录及自定义工具配置；用独立 profile 验证加载。完成用户授权的重启后，以真实模式列表和新建会话核对现场生效。适配及范围见[本版验收](acceptance-1.1.1.md)；[1.1.0 验收](acceptance-1.1.0.md)和[1.0.0 验收](acceptance.md)只归属各自原版产物。
 
 [English](en/deployment.md) | 简体中文
 

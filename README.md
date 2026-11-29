@@ -2,10 +2,10 @@
 
 **Goal-directed work, on-demand capabilities, and evidence-backed delivery for DSH.** 让 DSH 按目标推进，按需使用能力，把结果和证据一起交付。
 
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](VERSION)
-[![Plugin](https://img.shields.io/badge/Ultimate--Model-1.5.0-blue.svg)](packages/ultimate-model/package.json)
+[![Version](https://img.shields.io/badge/version-1.1.1-blue.svg)](VERSION)
+[![Plugin](https://img.shields.io/badge/Ultimate--Model-1.5.1-blue.svg)](packages/ultimate-model/package.json)
 [![Node](https://img.shields.io/badge/Node.js-22%2B-green.svg)](https://nodejs.org/)
-[![Verified platform](https://img.shields.io/badge/verified-Windows%20x64-lightgrey.svg)](docs/acceptance-1.1.0.md)
+[![Verified platform](https://img.shields.io/badge/verified-Windows%20x64-lightgrey.svg)](docs/acceptance-1.1.1.md)
 
 [English](#english) | [简体中文](#简体中文)
 
@@ -15,14 +15,14 @@ DSH-Optimization is a community toolkit for DeepSeek Harness / DSH NEXT. It supp
 
 ### Downloads and packages
 
-The current community release is **v1.1.0**, with **Ultimate-Model 1.5.0**. Both archives have SHA256 sidecars and are built from a fixed Git commit, excluding local working files. See the release attachments for the source and archive verification records.
+The current community release is **v1.1.1**, with **Ultimate-Model 1.5.1**. Both archives have SHA256 sidecars and are built from a fixed Git commit, excluding local working files. See the release attachments for the source and archive verification records.
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| [Full share pack](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/DSH-Optimization-1.1.0.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/DSH-Optimization-1.1.0.zip.sha256) | Preset, shared workflow, optional repair tools, tests and bilingual guides |
-| [Plugin only](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/Ultimate-Model-1.5.0.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/Ultimate-Model-1.5.0.zip.sha256) | Ultimate-Model component; no root-level repair/workflow tools |
+| [Full share pack](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip.sha256) | Preset, shared workflow, optional repair tools, tests and bilingual guides |
+| [Plugin only](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip.sha256) | Ultimate-Model component; no root-level repair/workflow tools |
 
-[Release notes](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.0) · [All releases](https://github.com/liushikuan63/DSH-Optimization/releases)
+[Release notes](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.1) · [All releases](https://github.com/liushikuan63/DSH-Optimization/releases)
 
 GitHub's automatic Source code downloads are source snapshots. Choose the named assets for the audited distribution. Original skill bodies retain their source languages and notices; user-facing root guides and release notes are bilingual.
 
@@ -55,9 +55,9 @@ The tested directory installation is a **link**: keep the source directory. Exis
 
 ### Runtime repairs and acceptance
 
-The isolated release check uses the installed DSH NEXT **2.0.24-next** / Harness **0.2.2-rc.5** on Windows x64. It verifies official link installation and removal, the standard and Ultimate Model session flows, and native tool paging against a local simulated provider. The first request kept the activation hints and omitted the paged families; a successful activation made the tools available on the next request. An activation in the same batch did not grant early access.
+This patch publishes the shared checkpoint, experience and local-memory persistence repair. Descriptions of read-only APIs/properties no longer imply a no-disk task, while explicit answer-only scope, earlier bans, Host policy and session ownership remain binding. No official Host, account or model configuration is changed.
 
-See [1.1.0 acceptance](docs/en/acceptance-1.1.0.md) for what was checked and what remains unverified. The exact-byte [runtime repair utilities](docs/en/runtime-repairs.md) from 1.0.0 remain optional and return `REVIEW_UPDATE` for unknown bytes. [Historical 1.0.0 evidence](docs/en/acceptance.md) applies only to that release.
+See [1.1.1 acceptance](docs/en/acceptance-1.1.1.md) and its release evidence for this artifact's checks and unverified boundaries. The [1.1.0 isolated Host and paging results](docs/en/acceptance-1.1.0.md) remain historical, not a rerun of this patch. The exact-byte [runtime repair utilities](docs/en/runtime-repairs.md) from 1.0.0 remain optional and return `REVIEW_UPDATE` for unknown bytes. [Historical 1.0.0 evidence](docs/en/acceptance.md) applies only to that release.
 
 ### Documentation and maintenance
 
@@ -68,7 +68,7 @@ See [1.1.0 acceptance](docs/en/acceptance-1.1.0.md) for what was checked and wha
 | Updates and recovery / 升级与恢复 | [Deployment](docs/en/deployment.md) | [部署](docs/deployment.md) |
 | Optional runtime repairs / 可选运行修复 | [Runtime repairs](docs/en/runtime-repairs.md) | [运行修复](docs/runtime-repairs.md) |
 | Developer deadline API / 开发者限时接口 | [API](docs/en/diagnostic-deadline-api.md) | [API](docs/diagnostic-deadline-api.md) |
-| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.0.md) | [验收报告](docs/acceptance-1.1.0.md) |
+| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.1.md) | [验收报告](docs/acceptance-1.1.1.md) |
 | Real model trials / 真实模型记录 | [Model validation](docs/en/real-model-validation.md) | [模型验收](docs/real-model-validation.md) |
 | Version history / 版本历史 | [Changelog](docs/en/changelog.md) | [更新记录](docs/changelog.md) |
 
@@ -84,14 +84,14 @@ This is a community adaptation, not an official DSH, Qoder or OpenAI release. Pu
 
 ### 下载与选包
 
-当前社区分享包为 **v1.1.0**，内含 **Ultimate-Model 1.5.0**。两个 ZIP 均有独立 SHA256 文件，按固定 Git 提交构建，本机工作文件不进入归档。来源提交和包验收记录见发布附件。
+当前社区分享包为 **v1.1.1**，内含 **Ultimate-Model 1.5.1**。两个 ZIP 均有独立 SHA256 文件，按固定 Git 提交构建，本机工作文件不进入归档。来源提交和包验收记录见发布附件。
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| [完整分享包](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/DSH-Optimization-1.1.0.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/DSH-Optimization-1.1.0.zip.sha256) | 预设、通用工作规则、可选修复工具、测试与双语指南 |
-| [独立插件](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/Ultimate-Model-1.5.0.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.0/Ultimate-Model-1.5.0.zip.sha256) | 仅 Ultimate-Model 组件；不含根目录修复器和通用规则安装器 |
+| [完整分享包](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip.sha256) | 预设、通用工作规则、可选修复工具、测试与双语指南 |
+| [独立插件](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip.sha256) | 仅 Ultimate-Model 组件；不含根目录修复器和通用规则安装器 |
 
-[本版发布说明](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.0) · [全部版本](https://github.com/liushikuan63/DSH-Optimization/releases)
+[本版发布说明](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.1) · [全部版本](https://github.com/liushikuan63/DSH-Optimization/releases)
 
 GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选择明确命名的资产。根目录用户指南和发布说明采用中英双语；原始技能正文保留来源语言、出处和许可。
 
@@ -124,9 +124,9 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 
 ### 运行修复与实际验收
 
-本版在 Windows x64 上用已安装的 DSH NEXT **2.0.24-next** / Harness **0.2.2-rc.5** 做隔离实测：通过官方管理器链接安装和移除，标准与 Ultimate Model 都可新建会话，并通过本机模拟供应商观察原生分页。首轮保留激活提示并隐藏待分页工具；激活成功后下一轮才显示，同一批次不能提前调用。
+本补丁补发检查点、经验与本地记忆共用的持久化门禁修补：只读 API/属性的说明不再被误当成禁存任务，但明确的“仅回答/仅说明”、先前禁令、宿主策略和会话归属仍然约束写入。不改官方宿主、账号或模型配置。
 
-本版以 [1.1.0 验收记录](docs/acceptance-1.1.0.md) 为准。1.0.0 引入的[按哈希匹配的可选运行修复](docs/runtime-repairs.md)继续保留，遇到未知字节返回 `REVIEW_UPDATE`。[1.0.0 的历史证据](docs/acceptance.md)仅归属旧版。
+本轮以 [1.1.1 验收记录](docs/acceptance-1.1.1.md)及发行附件中的证据为准，分开核对源码回归、最终 ZIP 和隔离实装。[1.1.0 的宿主与分页结果](docs/acceptance-1.1.0.md)继续保留为历史，不计作本补丁重跑。1.0.0 引入的[按哈希匹配的可选运行修复](docs/runtime-repairs.md)继续保留，遇到未知字节返回 `REVIEW_UPDATE`。[1.0.0 的历史证据](docs/acceptance.md)仅归属旧版。
 
 ### 文档与维护
 
@@ -137,7 +137,7 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 | Updates and recovery / 升级与恢复 | [Deployment](docs/en/deployment.md) | [部署](docs/deployment.md) |
 | Optional runtime repairs / 可选运行修复 | [Runtime repairs](docs/en/runtime-repairs.md) | [运行修复](docs/runtime-repairs.md) |
 | Developer deadline API / 开发者限时接口 | [API](docs/en/diagnostic-deadline-api.md) | [API](docs/diagnostic-deadline-api.md) |
-| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.0.md) | [验收报告](docs/acceptance-1.1.0.md) |
+| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.1.md) | [验收报告](docs/acceptance-1.1.1.md) |
 | Real model trials / 真实模型记录 | [Model validation](docs/en/real-model-validation.md) | [模型验收](docs/real-model-validation.md) |
 | Version history / 版本历史 | [Changelog](docs/en/changelog.md) | [更新记录](docs/changelog.md) |
 

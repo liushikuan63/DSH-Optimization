@@ -1,6 +1,6 @@
 # Deployment, updates, and recovery
 
-Share pack 1.1.0 contains Ultimate-Model 1.5.0. Before upgrading an existing profile, check same-ID overrides, the actual linked directory, and custom tool settings. Try it first in a separate profile. After an authorized restart, use the live preset list and new-session flow to verify adoption. See [current acceptance](acceptance-1.1.0.md) and [historical 1.0.0 acceptance](acceptance.md).
+Share pack 1.1.1 contains Ultimate-Model 1.5.1. It keeps `ultimate-model` and distinguishes read-only object descriptions from task-level no-persistence instructions across all three derived stores. Before upgrading an existing profile, check same-ID overrides, the actual linked directory, and custom tool settings. Try it first in a separate profile. After an authorized restart, use the live preset list and new-session flow to verify adoption. See [current acceptance](acceptance-1.1.1.md); [1.1.0 acceptance](acceptance-1.1.0.md) and [1.0.0 acceptance](acceptance.md) apply only to their original artifacts.
 
 [简体中文](../deployment.md) · English
 

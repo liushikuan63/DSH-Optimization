@@ -4,6 +4,12 @@
 
 The repository version describes the full distribution; the plugin has its own version. When plugin bytes do not change, retain its version and original ZIP. A report update must not replace a same-named plugin archive with different content. All dates use Asia/Shanghai.
 
+## 1.1.1 — 2026-11-29
+
+- Ultimate-Model 1.5.1 keeps `ultimate-model`. Publish the derived-persistence repair already merged on main but absent from the 1.1.0 archives; no Host, account, model or paging-framework migration.
+- Distinguish descriptions of read-only APIs/properties from task-level no-disk instructions. Cross-sentence and postposed answer-only scope and earlier restrictions remain effective across checkpoints, experience and local memory. Quotes and tool/agent messages do not create permission.
+- Synchronize bilingual download, installation and acceptance entry points. Build new archives and manifests from a pinned source commit without replacing old tags or assets. Report source regressions, final archives and isolated installation separately in [current acceptance](acceptance-1.1.1.md).
+
 ## 1.1.0 — 2026-11-25
 
 - Ultimate-Model 1.5.0 keeps `ultimate-model`. A wildcard declaration lets it choose between the legacy interface and the scoped executor by inspecting the Host. The old list-agents subpath is no longer required on newer Hosts.

@@ -1,6 +1,7 @@
-# 未发布 / Unreleased
+# 1.5.1（2026-11-29）
 
 - 区分只读 API 等对象描述与本轮禁止落盘的真实约束；保留跨句及后置 `this turn/round/task` 的“仅回答/仅说明”限制，不把历史描述或对象描述识别为当前限制或写入授权。补齐三类派生存储门禁、自动与显式持久化的正反回归；未据此宣称宿主或模型实测通过。
+- Distinguish descriptions of read-only APIs/properties from task-level no-persistence instructions. Preserve earlier restrictions, cross-sentence and postposed answer-only scope, Host policy and delegated-session boundaries across checkpoints, experience and local memory. Keep preset ID `ultimate-model`; no Host, account or model migration.
 
 # 1.5.0
 
