@@ -2,10 +2,10 @@
 
 **Goal-directed work, on-demand capabilities, and evidence-backed delivery for DSH.** 让 DSH 按目标推进，按需使用能力，把结果和证据一起交付。
 
-[![Version](https://img.shields.io/badge/version-1.1.1-blue.svg)](VERSION)
-[![Plugin](https://img.shields.io/badge/Ultimate--Model-1.5.1-blue.svg)](packages/ultimate-model/package.json)
+[![Version](https://img.shields.io/badge/version-1.1.2-blue.svg)](VERSION)
+[![Plugin](https://img.shields.io/badge/Ultimate--Model-1.5.2-blue.svg)](packages/ultimate-model/package.json)
 [![Node](https://img.shields.io/badge/Node.js-22%2B-green.svg)](https://nodejs.org/)
-[![Verified platform](https://img.shields.io/badge/verified-Windows%20x64-lightgrey.svg)](docs/acceptance-1.1.1.md)
+[![Verified platform](https://img.shields.io/badge/verified-Windows%20x64-lightgrey.svg)](docs/acceptance-1.1.2.md)
 
 [English](#english) | [简体中文](#简体中文)
 
@@ -15,14 +15,14 @@ DSH-Optimization is a community toolkit for DeepSeek Harness / DSH NEXT. It supp
 
 ### Downloads and packages
 
-The current community release is **v1.1.1**, with **Ultimate-Model 1.5.1**. Both archives have SHA256 sidecars and are built from a fixed Git commit, excluding local working files. See the release attachments for the source and archive verification records.
+The current community release is **v1.1.2**, with **Ultimate-Model 1.5.2**. It adds an on-demand guide for tracing changed code to the affected user path and selecting proportionate evidence in the existing verification workflow. It adds no resident routing, hook, model review, or background task. Both archives have SHA256 sidecars and are built from a fixed Git commit, excluding local working files. See the release attachments for the source and archive verification records.
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| [Full share pack](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip.sha256) | Preset, shared workflow, optional repair tools, tests and bilingual guides |
-| [Plugin only](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip.sha256) | Ultimate-Model component; no root-level repair/workflow tools |
+| [Full share pack](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/DSH-Optimization-1.1.2.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/DSH-Optimization-1.1.2.zip.sha256) | Preset, shared workflow, optional repair tools, tests and bilingual guides |
+| [Plugin only](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/Ultimate-Model-1.5.2.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/Ultimate-Model-1.5.2.zip.sha256) | Ultimate-Model component; no root-level repair/workflow tools |
 
-[Release notes](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.1) · [All releases](https://github.com/liushikuan63/DSH-Optimization/releases)
+[Release notes](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.2) · [All releases](https://github.com/liushikuan63/DSH-Optimization/releases)
 
 GitHub's automatic Source code downloads are source snapshots. Choose the named assets for the audited distribution. Original skill bodies retain their source languages and notices; user-facing root guides and release notes are bilingual.
 
@@ -33,6 +33,7 @@ GitHub's automatic Source code downloads are source snapshots. Choose the named 
 | Keep working toward a complete result | Goals, completion criteria, next actions, staged checks and VibeCoding task records | Guides model behavior; user cancellation and current authorization remain effective |
 | Use relevant skills without loading everything | core/library/local metadata; the current model selects USE / SKIP / ASK / NEEDS_FACTS, then reads needed bodies | Keywords recall candidates; no extra resident classifier or model request |
 | Preserve existing work | Ownership and preimage checks, read-before-edit, backups, recoverable metadata transactions and covered tool guards | Guards cover finite patterns; keep project permissions, backups and version control |
+| Check which user path a change affects | Follow real consumers and reuse the nearest documented feature path; update and read back a path when its entry changes | The existing adaptive verification loop chooses scope; no second map or automatic review chain |
 | Make completion claims checkable | Actual commands, exits, test/failure/skip counts and positive/negative controls | Static, fixture, live model, installed host and release-byte evidence stay separate |
 | Clarify complex requests and improve prompts | Existing intent-clarification, vibe-coding and verify-before-claim workflows | Resolve material gaps; continue routine authorized work without repeated approval |
 | Coordinate parallel work | Owned paths, dependency order, a single integrator and integrated validation | Uses actual host tools; arbitrary concurrent writes are not universally verified |
@@ -55,9 +56,9 @@ The tested directory installation is a **link**: keep the source directory. Exis
 
 ### Runtime repairs and acceptance
 
-This patch publishes the shared checkpoint, experience and local-memory persistence repair. Descriptions of read-only APIs/properties no longer imply a no-disk task, while explicit answer-only scope, earlier bans, Host policy and session ownership remain binding. No official Host, account or model configuration is changed.
+This release adds an on-demand reference for tracing code changes through affected consumers to a real feature path, then choosing focused positive and negative controls. Recurring defects should be addressed at the nearest owning contract, test or existing guard. The guide links into the current verification workflow and adds no autonomous evaluator, routing or Host behavior.
 
-See [1.1.1 acceptance](docs/en/acceptance-1.1.1.md) and its release evidence for this artifact's checks and unverified boundaries. The [1.1.0 isolated Host and paging results](docs/en/acceptance-1.1.0.md) remain historical, not a rerun of this patch. The exact-byte [runtime repair utilities](docs/en/runtime-repairs.md) from 1.0.0 remain optional and return `REVIEW_UPDATE` for unknown bytes. [Historical 1.0.0 evidence](docs/en/acceptance.md) applies only to that release.
+See [1.1.2 acceptance](docs/en/acceptance-1.1.2.md) and its release evidence for this artifact's checks and unverified boundaries. The [1.1.1 derived-storage repairs](docs/en/acceptance-1.1.1.md) and [1.1.0 isolated Host and paging results](docs/en/acceptance-1.1.0.md) remain historical and are not a rerun of this release. The exact-byte [runtime repair utilities](docs/en/runtime-repairs.md) from 1.0.0 remain optional and return `REVIEW_UPDATE` for unknown bytes. [Historical 1.0.0 evidence](docs/en/acceptance.md) applies only to that release.
 
 ### Documentation and maintenance
 
@@ -68,7 +69,7 @@ See [1.1.1 acceptance](docs/en/acceptance-1.1.1.md) and its release evidence for
 | Updates and recovery / 升级与恢复 | [Deployment](docs/en/deployment.md) | [部署](docs/deployment.md) |
 | Optional runtime repairs / 可选运行修复 | [Runtime repairs](docs/en/runtime-repairs.md) | [运行修复](docs/runtime-repairs.md) |
 | Developer deadline API / 开发者限时接口 | [API](docs/en/diagnostic-deadline-api.md) | [API](docs/diagnostic-deadline-api.md) |
-| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.1.md) | [验收报告](docs/acceptance-1.1.1.md) |
+| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.2.md) | [验收报告](docs/acceptance-1.1.2.md) |
 | Real model trials / 真实模型记录 | [Model validation](docs/en/real-model-validation.md) | [模型验收](docs/real-model-validation.md) |
 | Version history / 版本历史 | [Changelog](docs/en/changelog.md) | [更新记录](docs/changelog.md) |
 
@@ -84,14 +85,14 @@ This is a community adaptation, not an official DSH, Qoder or OpenAI release. Pu
 
 ### 下载与选包
 
-当前社区分享包为 **v1.1.1**，内含 **Ultimate-Model 1.5.1**。两个 ZIP 均有独立 SHA256 文件，按固定 Git 提交构建，本机工作文件不进入归档。来源提交和包验收记录见发布附件。
+当前社区分享包为 **v1.1.2**，内含 **Ultimate-Model 1.5.2**。本版增加按需的代码影响边界与功能路径验收参考，接入现有验收流程，不引入常驻路由、hook、模型评审或后台任务。两个 ZIP 均有独立 SHA256 文件，按固定 Git 提交构建，本机工作文件不进入归档。来源提交和包验收记录见发布附件。
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| [完整分享包](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/DSH-Optimization-1.1.1.zip.sha256) | 预设、通用工作规则、可选修复工具、测试与双语指南 |
-| [独立插件](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.1/Ultimate-Model-1.5.1.zip.sha256) | 仅 Ultimate-Model 组件；不含根目录修复器和通用规则安装器 |
+| [完整分享包](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/DSH-Optimization-1.1.2.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/DSH-Optimization-1.1.2.zip.sha256) | 预设、通用工作规则、可选修复工具、测试与双语指南 |
+| [独立插件](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/Ultimate-Model-1.5.2.zip) · [SHA256](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.2/Ultimate-Model-1.5.2.zip.sha256) | 仅 Ultimate-Model 组件；不含根目录修复器和通用规则安装器 |
 
-[本版发布说明](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.1) · [全部版本](https://github.com/liushikuan63/DSH-Optimization/releases)
+[本版发布说明](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.2) · [全部版本](https://github.com/liushikuan63/DSH-Optimization/releases)
 
 GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选择明确命名的资产。根目录用户指南和发布说明采用中英双语；原始技能正文保留来源语言、出处和许可。
 
@@ -102,6 +103,7 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 | 做到一半丢目标、把进度当完成 | 目标、完成条件、下一步与验收证据；长/复杂任务沿用 VibeCoding 文档 | 规则指导模型；用户停止和授权范围继续有效 |
 | 技能很多但不用，或上下文太重 | core/library/local 三层索引；当前模型做 USE / SKIP / ASK / NEEDS_FACTS 判断，按需读正文 | 关键词只召回候选；不增加常驻分类模型 |
 | 修改前不看现状、误改已有内容 | 归属与预像检查、读后编辑、备份、可恢复元数据事务、已覆盖风险的工具守卫 | 守卫覆盖有限形式，项目权限和版本控制仍需保留 |
+| 变更后不知道影响哪条真实功能路径 | 沿调用方和共享契约定位改动边界；复用最近的用户路径并选有判别力的回归 | 沿用现有自适应验收，不平行维护地图，也不自动启动检查 |
 | 测试没跑却报告成功 | 分段验证、真实命令/退出码/失败与跳过计数、正反对照 | 静态、fixture、真实模型、实装与远端字节分别验收 |
 | 复杂需求和提示词不清 | 复用意图澄清、提示词优化、vibe-coding 与 verify-before-claim | 明确任务继续执行；关键缺口才澄清 |
 | 并行操作互相覆盖 | 文件归属、依赖顺序、唯一集成者与合并后验证 | 复用宿主实际能力；未承诺任意多代理写入无冲突 |
@@ -124,9 +126,9 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 
 ### 运行修复与实际验收
 
-本补丁补发检查点、经验与本地记忆共用的持久化门禁修补：只读 API/属性的说明不再被误当成禁存任务，但明确的“仅回答/仅说明”、先前禁令、宿主策略和会话归属仍然约束写入。不改官方宿主、账号或模型配置。
+本版在现有 verify-before-claim / task-selftest 入口增补按需参考，说明如何沿真实调用方核对变更影响边界，复用一条可实际查回的功能路径，并在入口变化后同步原有文档。复发缺陷应由最近的契约、测试或守卫断言拦截。本版仅更新技能说明，不更改预设运行时或宿主权限。
 
-本轮以 [1.1.1 验收记录](docs/acceptance-1.1.1.md)及发行附件中的证据为准，分开核对源码回归、最终 ZIP 和隔离实装。[1.1.0 的宿主与分页结果](docs/acceptance-1.1.0.md)继续保留为历史，不计作本补丁重跑。1.0.0 引入的[按哈希匹配的可选运行修复](docs/runtime-repairs.md)继续保留，遇到未知字节返回 `REVIEW_UPDATE`。[1.0.0 的历史证据](docs/acceptance.md)仅归属旧版。
+本轮以 [1.1.2 验收记录](docs/acceptance-1.1.2.md)及发行附件中的证据为准，分开核对源码回归、最终 ZIP 和未做的宿主实装。[1.1.1 的派生存储修复](docs/acceptance-1.1.1.md)和[1.1.0 的宿主与分页结果](docs/acceptance-1.1.0.md)继续保留为历史，不计作本版重跑。1.0.0 引入的[按哈希匹配的可选运行修复](docs/runtime-repairs.md)继续保留，遇到未知字节返回 `REVIEW_UPDATE`。[1.0.0 的历史证据](docs/acceptance.md)仅归属旧版。
 
 ### 文档与维护
 
@@ -137,7 +139,7 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 | Updates and recovery / 升级与恢复 | [Deployment](docs/en/deployment.md) | [部署](docs/deployment.md) |
 | Optional runtime repairs / 可选运行修复 | [Runtime repairs](docs/en/runtime-repairs.md) | [运行修复](docs/runtime-repairs.md) |
 | Developer deadline API / 开发者限时接口 | [API](docs/en/diagnostic-deadline-api.md) | [API](docs/diagnostic-deadline-api.md) |
-| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.1.md) | [验收报告](docs/acceptance-1.1.1.md) |
+| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.2.md) | [验收报告](docs/acceptance-1.1.2.md) |
 | Real model trials / 真实模型记录 | [Model validation](docs/en/real-model-validation.md) | [模型验收](docs/real-model-validation.md) |
 | Version history / 版本历史 | [Changelog](docs/en/changelog.md) | [更新记录](docs/changelog.md) |
 

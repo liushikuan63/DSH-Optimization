@@ -4,6 +4,12 @@
 
 The repository version describes the full distribution; the plugin has its own version. When plugin bytes do not change, retain its version and original ZIP. A report update must not replace a same-named plugin archive with different content. All dates use Asia/Shanghai.
 
+## 1.1.2 — 2026-12-08
+
+- Ultimate-Model 1.5.2 keeps the `ultimate-model` ID and adds an on-demand change-impact and functional-path reference to the existing verify-before-claim / task-selftest workflow.
+- The guidance follows real consumers and shared contracts to a proportionate regression, reuses the nearest user-facing entry, checks that entry from the final artifact after it changes, and places repeat-defect assertions at the nearest owning contract, test or existing guard.
+- This is a maintenance guide only. It adds no resident routing, hook, model review, background task or Host behavior. Source checks, fixed-commit archives and unverified Host installation are recorded in [current acceptance](acceptance-1.1.2.md).
+
 ## 1.1.1 — 2026-11-29
 
 - Ultimate-Model 1.5.1 keeps `ultimate-model`. Publish the derived-persistence repair already merged on main but absent from the 1.1.0 archives; no Host, account, model or paging-framework migration.

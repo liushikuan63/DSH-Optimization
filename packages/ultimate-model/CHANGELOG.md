@@ -1,3 +1,9 @@
+# 1.5.2（2026-12-08）
+
+- 在现有 verify-before-claim / task-selftest 闭环中增加按需的变更影响与功能路径参考：追踪真实消费者、复用既有验收入口、在入口变更后查回最终路径，并将复发问题收敛到最近的契约/测试/守卫层。
+- 仅增加维护指导；不增加预设、技能路由、Hook、模型评审、后台任务或运行时权限，不改变 `ultimate-model` ID 和宿主装载行为。
+- Add an on-demand change-impact and functional-path reference to the existing verification loop. No resident routing, hooks, model review, background task, runtime permission, preset ID or Host-loading behavior changes.
+
 # 1.5.1（2026-11-29）
 
 - 区分只读 API 等对象描述与本轮禁止落盘的真实约束；保留跨句及后置 `this turn/round/task` 的“仅回答/仅说明”限制，不把历史描述或对象描述识别为当前限制或写入授权。补齐三类派生存储门禁、自动与显式持久化的正反回归；未据此宣称宿主或模型实测通过。

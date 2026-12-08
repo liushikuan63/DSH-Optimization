@@ -1,6 +1,6 @@
 # Deployment, updates, and recovery
 
-Share pack 1.1.1 contains Ultimate-Model 1.5.1. It keeps `ultimate-model` and distinguishes read-only object descriptions from task-level no-persistence instructions across all three derived stores. Before upgrading an existing profile, check same-ID overrides, the actual linked directory, and custom tool settings. Try it first in a separate profile. After an authorized restart, use the live preset list and new-session flow to verify adoption. See [current acceptance](acceptance-1.1.1.md); [1.1.0 acceptance](acceptance-1.1.0.md) and [1.0.0 acceptance](acceptance.md) apply only to their original artifacts.
+Share pack 1.1.2 contains Ultimate-Model 1.5.2 and keeps `ultimate-model`. This release adds an on-demand feature-path and impact-boundary reference to the existing evidence workflow; Host loading, permissions and installation steps are unchanged. Before upgrading an existing profile, still check same-ID overrides, the actual linked directory, and custom tool settings. Try it first in a separate profile. After an authorized restart, use the live preset list and new-session flow to verify adoption. See [current acceptance](acceptance-1.1.2.md); the 1.1.1, 1.1.0 and 1.0.0 acceptance reports apply only to their original artifacts.
 
 [简体中文](../deployment.md) · English
 

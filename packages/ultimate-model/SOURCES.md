@@ -8,6 +8,7 @@ Public 授权不等于统一开源许可。当前未为整个包设定统一许�
 
 - Qoder-Optimization [v0.0.30](https://github.com/liushikuan63/Qoder-Optimization) 的本机和远端 main 均为 `33386f97bba86a852d90c9ade14222024d91adaa`（2026-11-07 核验）。参考其按需可读技能目录、事务式派生元数据和只读 fold 不接触源 WAL 的方法。
 - Codex 本地 `local-development-delivery` 与 `derived-metadata-transactions` 方法：按影响更新文档，独立安装最终 ZIP，区分 SDK/替身与现役进程；并发回退先移入自有 stage 再核验对象。这里只记录方法版本关联，不分发个人规则、记忆或运行配置，也不声称属于 OpenAI 官方发行更新。
+- Cursor `plugins/pstack` [固定提交 ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8](https://github.com/cursor/plugins/tree/ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8/pstack)：仅概括适配 `blast-radius`、`create-verification-skill`、`maintain-verification-skill` 的变更影响边界、功能路径查回和既有路径维护思想。DSH 参考为独立改写，不复制该项目代码或技能正文；上游 pstack 声明 MIT，本包权利与其他许可保持分立。
 - DSH 复用已有小内核、只读实时发现和检查点，不额外移植 Qoder hook、SQLite governor、自动续跑或后台监听。已有压缩插件的阈值与行为仍须现场核对；不声称扩大 provider 原生上下文。
 
 Qoder 方法来源采用以下 MIT 声明：
