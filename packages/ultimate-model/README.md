@@ -1,8 +1,8 @@
 # Ultimate-Model (optional preset addon)
 
-社区组件 **1.5.2**，保留预设 ID `ultimate-model`。工具分页按正在运行的 DSH Host 接口选择适配器；现有会话、预设选择和工具名称不需要迁移。
+社区组件 **1.5.3**，保留预设 ID `ultimate-model`。工具分页按正在运行的 DSH Host 接口选择适配器；现有会话、预设选择和工具名称不需要迁移。
 
-Community component **1.5.2** keeps preset ID `ultimate-model` and selects its paging adapter from the running DSH Host's tool interface.
+Community component **1.5.3** keeps preset ID `ultimate-model` and selects its paging adapter from the running DSH Host's tool interface.
 
 按需技能、原生工具分页、证据驱动交付、有边界持续学习与防压缩本地检查点。**只在显式选择 Ultimate-Model（preset id: ultimate-model）时装载**，不覆盖目标机规则、模型、凭据、现有预设或 MCP。
 
@@ -12,9 +12,9 @@ Community component **1.5.2** keeps preset ID `ultimate-model` and selects its p
 
 ## 安装与选择
 
-前置：Node.js 22+ 和可工作的 DSH Host；可选 hooks 测试需要 PowerShell 7。组件的 `engines.dsh` 使用 `*`，实际装载时识别旧式工具呈现接口或新版作用域执行器；接口不完整时，Ultimate Model 会给出错误，其他模式仍可选择。不要用 `allow-version` 跳过宿主门禁。新版本先用临时 profile 验证新建和分页，再用于日常会话。
+前置：Node.js 22+ 和可工作的 DSH Host；可选 hooks 测试需要 PowerShell 7。组件的 `engines.dsh` 使用 `*`，实际装载时识别旧式工具呈现接口或新版作用域执行器。上下文检查点还需要 Host 的 `systemPrompt.context({ name, order, required, text })`；缺少该 API 时，检查点初始化会失败并保持关键写操作门禁关闭，不会回退到会改变受保护提示代次的普通 section。当前已核实的 DSH 基线为 2.0.24-next、`dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5；它是已验证环境，不代表最低兼容版本。不要用 `allow-version` 跳过宿主门禁。新版本先用临时 profile 验证新建、分页和检查点，再用于日常会话。
 
-Requirements: Node.js 22+ and a working DSH Host. The package declares `engines.dsh: "*"` and detects the legacy presentation interface or the newer scoped executor at load time. An incompatible interface makes this preset unavailable with a diagnostic. Verify session creation and paging in a separate profile before adopting a new Host version.
+Requirements: Node.js 22+ and a working DSH Host. The package declares `engines.dsh: "*"` and detects the legacy presentation interface or the newer scoped executor at load time. Context checkpoints also require `systemPrompt.context({ name, order, required, text })`. If that API is absent, checkpoint initialization fails closed and keeps critical writes gated rather than falling back to a regular section that could change the protected prompt generation. The verified DSH baseline is 2.0.24-next with `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5. This identifies the tested environment, not a minimum compatible version. Do not use `allow-version` to bypass Host checks. Verify session creation, paging and checkpoints in a temporary profile before daily use.
 
 1. 解压后将完整目录交给 DSH 内 AI，先读 [INSTALL-AI.md](INSTALL-AI.md)。
 2. 用官方 `plugin_manager` 的 `install_bundle` 安装，target 为**包目录的绝对路径**。不要手写 profile 的 package.json/patch，不使用旧文件覆盖安装器。

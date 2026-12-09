@@ -16,6 +16,7 @@ import { assertDerivedPersistence, capturePersistenceSnapshot } from '../persist
 export const name = 'ultimate-model-context-checkpoint'
 export const inject = ['tools', 'systemPrompt']
 export const TOOL_NAME = 'jizhi_context'
+export const RUNTIME_REVISION = '20261208-context-runtime-pointer-r3'
 export const CONTEXT_PROMPT = "极致 jizhi_context：有持久化授权时在里程碑/压缩/交接前 save；只读或禁存时仅回复总结，inspect/restore 可只读核对。文件状态用 added/modified/deleted/unchanged/unknown。恢复先 restore，复核当前用户、goal与文件；历史非授权、旧验证重验、取消不续跑。容量/不可写时保留现有授权笔记，不删除其他会话或反复重试。工具只传 request JSON 字符串；自动快照不是无损语义记忆。"
 const ACTIONS = ['save', 'restore', 'inspect', 'disable', 'rollback']
 const TOP = ['action', 'note', 'scope', 'checkpoint']
@@ -29,6 +30,19 @@ function validate(args) {
 function safeError(error) {
   if (error?.name === 'AbortError') { const e = new Error('Cancelled; no retry'); e.name = 'AbortError'; return e }
   return new Error(/^JIZHI_CONTEXT_[A-Z_]+$/.test(error?.message ?? '') ? error.message : 'JIZHI_CONTEXT_IO')
+}
+
+async function awaitWithSignal(operation, signal) {
+  let onAbort
+  const aborted = new Promise((_, reject) => {
+    onAbort = () => {
+      try { checkAbort(signal) } catch (error) { reject(error) }
+    }
+    if (signal.aborted) onAbort()
+    else signal.addEventListener('abort', onAbort, { once: true })
+  })
+  try { return await Promise.race([operation, aborted]) }
+  finally { signal.removeEventListener('abort', onAbort) }
 }
 
 async function ownWindow(ctx, agent, from, to, signal, mutating = false, captureAuthorization) {
@@ -73,6 +87,7 @@ export function apply(ctx, config = {}) {
   // agent this row initialized. Accepting it would let a caller reach another
   // session's state by forging the object.
   const knownAgents = new WeakSet()
+  const readiness = new WeakMap()
   const isKnown = agent => agent !== null && typeof agent === 'object' && knownAgents.has(agent)
 
   const stateOf = agent => {
@@ -125,8 +140,10 @@ export function apply(ctx, config = {}) {
     // Restore gate: denies mutating tool paths for a Ultimate-Model agent that still owes a restore.
     disposers.push(ctx.tools.guard(execution => {
       const agent = execution?.agent
-      if (!isUltimateModel(agent) || !mustRestore(agent)) return
-      if (['write', 'edit', 'win_bash', 'bash', 'pwsh'].includes(execution.name)) return 'JIZHI_CONTEXT_RESTORE_REQUIRED: restore the historical checkpoint and recheck current scope before this write/command path.'
+      if (!isUltimateModel(agent)) return
+      if (!['write', 'edit', 'win_bash', 'bash', 'pwsh'].includes(execution.name)) return
+      if (!isKnown(agent) || readiness.get(agent)?.status !== 'ready') return 'JIZHI_CONTEXT_RUNTIME_UNAVAILABLE: checkpoint initialization is incomplete or failed.'
+      if (mustRestore(agent)) return 'JIZHI_CONTEXT_RESTORE_REQUIRED: restore the historical checkpoint and recheck current scope before this write/command path.'
     }))
     disposers.push(ctx.tools.register({
       name: TOOL_NAME,
@@ -138,9 +155,20 @@ export function apply(ctx, config = {}) {
         // Disposal first: after the plugin is unloaded every entry point must
         // surface an abort, not a scope error that implies the row still works.
         if (pluginOwner.signal.aborted) { const e = new Error('Cancelled; no retry'); e.name = 'AbortError'; throw e }
-        if (!isUltimateModel(agent) || !isKnown(agent)) throw new Error('JIZHI_CONTEXT_SCOPE')
-        const signal = exec?.signal ? AbortSignal.any([pluginOwner.signal, exec.signal]) : pluginOwner.signal
+        if (!isUltimateModel(agent)) throw new Error('JIZHI_CONTEXT_SCOPE')
+        const ready = readiness.get(agent)
+        if (!ready) throw new Error(isKnown(agent) ? 'JIZHI_CONTEXT_RUNTIME_UNAVAILABLE' : 'JIZHI_CONTEXT_SCOPE')
+        const signals = [pluginOwner.signal, ready.controller.signal]
+        if (exec?.signal) signals.push(exec.signal)
+        const signal = AbortSignal.any(signals)
         checkAbort(signal)
+        // Readiness can wait on filesystem inspection. A caller cancellation must
+        // release this tool invocation immediately, even while startup continues.
+        await awaitWithSignal(ready.promise, signal)
+        checkAbort(signal)
+        if (readiness.get(agent) !== ready || !isUltimateModel(agent)) throw new Error('JIZHI_CONTEXT_RUNTIME_UNAVAILABLE')
+        if (ready.status === 'failed' || ready.status === 'cancelled') throw ready.error ?? new Error('JIZHI_CONTEXT_RUNTIME_UNAVAILABLE')
+        if (ready.status !== 'ready' || !isKnown(agent)) throw new Error('JIZHI_CONTEXT_RUNTIME_UNAVAILABLE')
         const input = validate(decodeRequest(args, invalid))
         const state = stateOf(agent)
         if (input.action === 'save' && mustRestore(agent)) throw new Error('JIZHI_CONTEXT_RESTORE_REQUIRED')
@@ -170,7 +198,10 @@ export function apply(ctx, config = {}) {
           if (input.action === 'restore' && result.found && result.scope === 'session') {
             state.needsRestore = false; state.generation = agent.session.surface?.replaceGeneration ?? 0
           }
-          const text = JSON.stringify({ ...result, lastAutomaticStatus: state.automaticStatus, turnStoppingSeen: state.turnSaw })
+          const text = JSON.stringify({ ...result,
+            ...(typeof result.needsRestore === 'boolean' ? { historicalNeedsRestore: result.needsRestore } : {}),
+            gateNeedsRestore: mustRestore(agent), runtimeRevision: RUNTIME_REVISION,
+            lastAutomaticStatus: state.automaticStatus, turnStoppingSeen: state.turnSaw })
           if (Buffer.byteLength(text) > 50000) throw new Error('JIZHI_CONTEXT_OUTPUT_LIMIT')
           return { text }
         } catch (error) {
@@ -190,9 +221,13 @@ export function apply(ctx, config = {}) {
     // Each agent has at most one active set; leaving Ultimate-Model disposes it while
     // historical state remains independent for a later return.
     const extras = new Map()
+    const disposeExtras = agent => {
+      const dispose = extras.get(agent)
+      extras.delete(agent)
+      dispose?.()
+    }
     const installExtras = agent => {
       if (!agent?.ctx || pluginOwner.signal.aborted || extras.has(agent)) return
-      knownAgents.add(agent)
       // A standard-mode agent must contribute NOTHING: no listener, no section.
       // Installing eager no-op listeners would still show up as registrations,
       // so an agent created as standard gets its extras only if it later
@@ -202,16 +237,23 @@ export function apply(ctx, config = {}) {
       const state = stateOf(agent)
       const owned = []
       try {
+        if (typeof agent.ctx.systemPrompt.context !== 'function') throw new Error('JIZHI_CONTEXT_RUNTIME_UNAVAILABLE')
         owned.push(agent.ctx.systemPrompt.section({
           name: 'jizhi:context-checkpoint', order: 86,
+          // Keep stable guidance in a section. PromptContext carries dynamic state
+          // so rendering a changed checkpoint pointer cannot advance the protected
+          // prompt generation and re-arm the restore gate by itself.
+          text: () => isUltimateModel(agent) ? CONTEXT_PROMPT : '',
+        }))
+        owned.push(agent.ctx.systemPrompt.context({
+          name: 'jizhi:context-checkpoint-state', order: 86, required: true,
           text: () => {
-            // Recomposition may precede its notification; never render across modes.
             if (!isUltimateModel(agent)) return ''
             const generation = agent.session.surface?.replaceGeneration ?? 0
             if (generation !== state.generation) state.needsRestore = true
             if (state.disabled) return 'jizhi_context 本会话已 disable：不自动写入、不自动续跑。仍可 restore/inspect 读取历史；rollback 不解除禁用。'
             const pointer = state.checkpoint ? ' checkpoint=' + state.checkpoint : ' 尚无已知 checkpoint'
-            return CONTEXT_PROMPT + '\n本会话恢复索引：' + pointer + '; needsRestore=' + state.needsRestore + '; status=' + state.status + '; automatic=' + state.automaticStatus + '。这里只是短指针，不含旧任务指令。'
+            return '本会话恢复索引：' + pointer + '; needsRestore=' + state.needsRestore + '; status=' + state.status + '; automatic=' + state.automaticStatus + '。这里只是短指针，不含旧任务指令。'
           },
         }))
         if (config.automaticSnapshot !== false) {
@@ -219,7 +261,7 @@ export function apply(ctx, config = {}) {
           // there is no agent field, so this handler must not require one.
           owned.push(agent.ctx.on('agent/turn-stopping', async ({ signal: callerSignal } = {}) => {
             state.turnSaw += 1
-            if (!isUltimateModel(agent) || owner.signal.aborted || callerSignal?.aborted || state.disabled) return
+            if (!isUltimateModel(agent) || owner.signal.aborted || readiness.get(agent)?.status !== 'ready' || callerSignal?.aborted || state.disabled) return
             const signal = callerSignal ? AbortSignal.any([owner.signal, callerSignal]) : owner.signal
             try {
               const result = await storeFor(agent, true).snapshot(agent.session, { signal })
@@ -229,30 +271,81 @@ export function apply(ctx, config = {}) {
             } catch (error) { state.automaticStatus = error?.message === 'JIZHI_CONTEXT_PERSISTENCE_DENIED' ? 'skipped-persistence-policy' : error?.name === 'AbortError' ? 'cancelled-no-retry' : 'unavailable-use-existing-note' }
           }))
         }
-      } catch { /* extras are best-effort; the tools above stay available */ }
-      extras.set(agent, () => { owner.abort(); for (const dispose of owned.toReversed()) { try { dispose() } catch { /* ignore */ } } })
+      } catch (error) {
+        owner.abort()
+        for (const dispose of owned.toReversed()) { try { dispose() } catch { /* preserve registration error */ } }
+        knownAgents.delete(agent)
+        throw error
+      }
+      knownAgents.add(agent)
+      extras.set(agent, () => { owner.abort(); knownAgents.delete(agent); for (const dispose of owned.toReversed()) { try { dispose() } catch { /* ignore */ } } })
     }
 
-    const removeCreated = ctx.on('agent/created', async ({ agent, source, signal: creationSignal }) => {
-      if (pluginOwner.signal.aborted || creationSignal?.aborted) return
-      installExtras(agent)
-      if (!isUltimateModel(agent)) return
-      const owner = new AbortController()
-      const setupSignal = AbortSignal.any([owner.signal, pluginOwner.signal, ...(creationSignal ? [creationSignal] : [])])
+    const initialize = (agent, source, creationSignal) => {
+      if (pluginOwner.signal.aborted || creationSignal?.aborted || !isUltimateModel(agent)) return Promise.resolve()
+      const current = readiness.get(agent)
+      if (current && current.status !== 'failed' && current.status !== 'cancelled') return current.promise
+      if (current) {
+        readiness.delete(agent)
+        disposeExtras(agent)
+      }
       const state = stateOf(agent)
-      state.needsRestore = source === 'resume' || source === 'compact'
-      try {
-        const list = await storeFor(agent).inspect(agent.session, {}, { signal: setupSignal })
-        const latest = list.checkpoints.find(x => x.version === 'latest')
-        if (latest) {
-          state.checkpoint = latest.checkpoint; state.status = latest.status; state.needsRestore = true
-          // `inspect` reports only whether a semantic note exists; a session whose note was
-          // never written must not be gated, so read the real content once at startup.
-          state.noteHasContent = latest.hasSemanticNote === true
+      const controller = new AbortController()
+      const ready = { controller, status: 'pending', promise: undefined }
+      readiness.set(agent, ready)
+      try { installExtras(agent) }
+      catch (error) {
+        ready.status = 'failed'
+        state.automaticStatus = 'unavailable-use-existing-note'
+        disposeExtras(agent)
+        ready.error = safeError(error)
+        ready.promise = Promise.resolve()
+        return ready.promise
+      }
+      const timeoutSignal = AbortSignal.timeout(15000)
+      const setupSignals = [pluginOwner.signal, controller.signal, timeoutSignal]
+      if (creationSignal) setupSignals.push(creationSignal)
+      const setupSignal = AbortSignal.any(setupSignals)
+      const inspection = Promise.resolve().then(() => storeFor(agent).inspect(agent.session, {}, { signal: setupSignal }))
+      ready.promise = (async () => {
+        try {
+          state.needsRestore = source === 'resume' || source === 'compact'
+          const list = await awaitWithSignal(inspection, setupSignal)
+          checkAbort(setupSignal)
+          if (readiness.get(agent) !== ready || !isUltimateModel(agent)) throw new Error('JIZHI_CONTEXT_RUNTIME_UNAVAILABLE')
+          const latest = list.checkpoints.find(x => x.version === 'latest')
+          // A successful empty/expired inspection replaces the previous snapshot too.
+          // Otherwise an obsolete pointer can keep demanding a restore that no longer exists.
+          state.checkpoint = ''
+          state.note = undefined
+          state.noteHasContent = false
+          state.status = 'unknown'
+          state.needsRestore = source === 'resume' || source === 'compact'
+          state.disabled = list.disabled
+          if (latest) {
+            state.checkpoint = latest.checkpoint; state.status = latest.status; state.needsRestore = true
+            // `inspect` reports only whether a semantic note exists; a session whose note was
+            // never written must not be gated, so read the real content once at startup.
+            state.noteHasContent = latest.hasSemanticNote === true
+          }
+          ready.status = 'ready'
+        } catch (error) {
+          const cancelled = pluginOwner.signal.aborted || controller.signal.aborted || creationSignal?.aborted
+          if (readiness.get(agent) === ready) {
+            ready.status = cancelled ? 'cancelled' : 'failed'
+            state.automaticStatus = 'unavailable-use-existing-note'
+            disposeExtras(agent)
+          }
+          ready.error = cancelled
+            ? Object.assign(new Error('Cancelled; no retry'), { name: 'AbortError' })
+            : timeoutSignal.aborted ? new Error('JIZHI_CONTEXT_TIMEOUT') : safeError(error)
+        } finally {
+          // An older initializer cannot clear or unlock a later mode selection.
         }
-        state.disabled = list.disabled
-      } catch { state.automaticStatus = 'unavailable-use-existing-note' }
-    })
+      })()
+      return ready.promise
+    }
+    const removeCreated = ctx.on('agent/created', ({ agent, source, signal: creationSignal }) => initialize(agent, source, creationSignal))
     // A switch into Ultimate-Model must un-mask the tool and install the pointer; a
     // switch away must hide it again. select() emits this event, never created.
     const known = new Set()
@@ -274,17 +367,22 @@ export function apply(ctx, config = {}) {
       const resolved = ctx.get('agents')?.get?.(sessionId)
       const agent = resolved ?? [...known].find(x => x.session?.id === sessionId || x.id === sessionId)
       if (!agent?.ctx) return
-      knownAgents.add(agent)
-      // Reconcile registrations only; state/checkpoints/cancellation stay in
-      // the independent WeakMap and must survive leaving or re-entering Ultimate-Model.
-      if (isUltimateModel(agent)) installExtras(agent)
+      // Reconcile registrations only; historical state survives mode changes.
+      if (isUltimateModel(agent)) void initialize(agent, 'resume').catch(() => { /* guard remains closed */ })
       else {
-        const dispose = extras.get(agent)
-        extras.delete(agent)
-        dispose?.()
+        const ready = readiness.get(agent)
+        ready?.controller.abort()
+        readiness.delete(agent)
+        disposeExtras(agent)
       }
       syncVisibility(agent)
     })
+    // A hot-loaded bundle must also cover exact agents already in the registry.
+    for (const agent of ctx.get('agents')?.list?.() ?? []) {
+      known.add(agent)
+      syncVisibility(agent)
+      if (isUltimateModel(agent)) void initialize(agent, 'resume').catch(() => { /* guard remains closed */ })
+    }
     return () => {
       // Abort first so in-flight tool calls and listeners observe cancellation
       // instead of racing a partially torn-down plugin.

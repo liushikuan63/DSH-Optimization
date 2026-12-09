@@ -57,7 +57,7 @@ async function blank(file) {
 const MODES = { 'agent/created': 'serial', 'agent/turn-stopping': 'serial', 'session/event': 'emit', 'agent-preset/selected': 'emit' }
 
 function context(preset = 'ultimate-model') {
-  const effects = [], listeners = new Map(), tools = new Map(), sections = new Map(), guards = new Set()
+  const effects = [], listeners = new Map(), tools = new Map(), sections = new Map(), contexts = new Map(), guards = new Set()
   const sessions = new Map(), identities = new Map()
   const ctx = {
     preset,
@@ -68,7 +68,10 @@ function context(preset = 'ultimate-model') {
       guard(fn) { guards.add(fn); return () => guards.delete(fn) },
       restrict() { return () => {} },
     },
-    systemPrompt: { section(v) { sections.set(v.name, v); return () => sections.delete(v.name) } },
+    systemPrompt: {
+      section(v) { sections.set(v.name, v); return () => sections.delete(v.name) },
+      context(v) { contexts.set(v.name, v); return () => contexts.delete(v.name) },
+    },
     agentPresets: { composedPreset(o) { return o.preset } },
     sessionQuery: { async observeSession(id) {
       const s = sessions.get(id); assert.ok(s, 'only a registered exact session is observed')
@@ -87,7 +90,7 @@ function context(preset = 'ultimate-model') {
       if (name === 'agent/created') { const a = args[0].agent; identities.set(a.id, a); sessions.set(a.id, a.session) }
       for (const l of listeners.get(name) ?? []) { const r = l(...args); if (MODES[name] === 'serial') await r }
     },
-    prompt() { return [...sections.values()].map(x => typeof x.text === 'function' ? x.text({}) : x.text).join('\n') },
+    prompt() { return [...sections.values(), ...contexts.values()].map(x => typeof x.text === 'function' ? x.text({}) : x.text).filter(Boolean).join('\n') },
     dispose() { for (const d of effects.toReversed()) d() },
   }
 }

@@ -6,7 +6,7 @@
 
 ## 源码验证
 
-2026-12-08 在 Windows x64、Node.js 24.19.0 和 PowerShell 7.7.0 上执行。组件测试使用 `D:\UserData\pstack-delivery-20261208-01a255d0\dsh\source-tests` 下的独立临时目录，不读取或修改真实 DSH Home。原始日志和退出码保存在交付证据目录。
+2026-12-08 在 Windows x64、Node.js 24.19.0 和 PowerShell 7.7.0 上执行。组件测试使用仓库外的独立临时目录，不读取或修改真实 DSH Home。原始日志和退出码保存在本地交付证据目录，具体路径不随分享包分发。
 
 | 检查 | 本轮实际结果 |
 | --- | --- |

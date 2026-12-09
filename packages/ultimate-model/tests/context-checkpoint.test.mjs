@@ -258,14 +258,17 @@ test('no writes on inspect/empty restore; exclusive lock refuses concurrent/stal
 const MODES = { 'agent/created': 'serial', 'agent/turn-stopping': 'serial', 'session/event': 'emit', 'agent-preset/selected': 'emit' }
 const contextStates = new WeakMap()
 function context(preset = 'ultimate-model') {
-  const effects = [], listeners = new Map(), tools = new Map(), sections = new Map(), sessions = new Map(), guards = new Set(), identities = new Map()
+  const effects = [], listeners = new Map(), tools = new Map(), sections = new Map(), contexts = new Map(), sessions = new Map(), guards = new Set(), identities = new Map()
   const leases = { opened: 0, disposed: 0 }
   const ctx = {
     preset,
     effect(factory) { const dispose = runEffect(factory); effects.push(dispose); return dispose },
     on(name, fn) { assert.ok(MODES[name], 'event must exist in inspected Host contract'); const bucket = listeners.get(name) ?? new Set(); bucket.add(fn); listeners.set(name, bucket); return () => { bucket.delete(fn); if (!bucket.size) listeners.delete(name) } },
     tools: { register(value) { assert.equal(tools.has(value.name), false); tools.set(value.name, value); return () => tools.delete(value.name) }, guard(fn) { guards.add(fn); return () => guards.delete(fn) } },
-    systemPrompt: { section(value) { sections.set(value.name, value); return () => sections.delete(value.name) } },
+    systemPrompt: {
+      section(value) { sections.set(value.name, value); return () => sections.delete(value.name) },
+      context(value) { contexts.set(value.name, value); return () => contexts.delete(value.name) },
+    },
     agentPresets: { composedPreset(other) { return other.preset } },
     sessionQuery: { async observeSession(id, options) {
       assert.equal(options.projectionMode, 'none')
@@ -283,17 +286,23 @@ function context(preset = 'ultimate-model') {
     if (name === 'sandboxPolicy') return { resolve: () => ({ mode: 'workspace-write' }) }
     if (name === 'agentPresets') return { composedPreset: (scope) => scope.preset }
     if (name === 'sessionQuery') return this.sessionQuery
-    if (name === 'agents') return { get: id => identities.get(id) }
+    if (name === 'agents') return { get: id => identities.get(id), list: () => [...identities.values()] }
     return undefined
   }
   ctx.tools.restrict = (filter) => { restricted.push(filter); return () => { const i = restricted.indexOf(filter); if (i >= 0) restricted.splice(i, 1) } }
   contextStates.set(ctx, sessions)
-  return { ctx, listeners, tools, sections, leases, guards, restricted,
+  const registerAgent = a => {
+    identities.set(a.id, a)
+    contextStates.get(a.ctx)?.set(a.id, a.session)
+    sessions.set(a.id, a.session)
+    Object.defineProperty(a.ctx, 'sessionQuery', { configurable: true, get() { throw Error('cannot get property "sessionQuery" without inject') } })
+  }
+  return { ctx, listeners, tools, sections, contexts, leases, guards, restricted, registerAgent,
     async dispatch(name, ...args) {
-      if (name === 'agent/created') { const a = args[0].agent; identities.set(a.id, a); contextStates.get(a.ctx)?.set(a.id, a.session); sessions.set(a.id, a.session); Object.defineProperty(a.ctx, 'sessionQuery', { configurable: true, get() { throw Error('cannot get property "sessionQuery" without inject') } }) }
+      if (name === 'agent/created') registerAgent(args[0].agent)
       for (const listener of listeners.get(name) ?? []) { const result = listener(...args); if (MODES[name] === 'serial') await result }
     },
-    prompt() { return [...sections.values()].map(x => typeof x.text === 'function' ? x.text({}) : x.text).join('\n') },
+    prompt() { return [...sections.values(), ...contexts.values()].map(x => typeof x.text === 'function' ? x.text({}) : x.text).filter(Boolean).join('\n') },
     dispose() { for (const remove of effects.toReversed()) remove() },
   }
 }
@@ -336,7 +345,7 @@ test('audited real event wiring is agent-owned, serial stop saves, standard cont
   await active.dispatch('agent/turn-stopping', { agent: a, turn: 1, signal: abort.signal })
   assert.equal(await fs.readFile(f.file, 'utf8'), bytes)
   host.dispose()
-  assert.equal(active.tools.size, 0); assert.equal(active.sections.size, 0); assert.equal(active.listeners.size, 0); assert.equal(host.listeners.size, 0)
+  assert.equal(active.tools.size, 0); assert.equal(active.sections.size, 0); assert.equal(active.contexts.size, 0); assert.equal(active.listeners.size, 0); assert.equal(host.listeners.size, 0)
   await assert.rejects(tool.execute({ action: 'inspect' }, { agent: a }), { name: 'AbortError' })
 })
 
@@ -357,6 +366,213 @@ test('restore reminder follows real surface generation/resume, rejects foreign e
   host.dispose()
 })
 
+test('critical write guards stay closed until startup checkpoint inspection completes', async t => {
+  const f = await fixture(t), host = context(), active = context(), s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
+  t.after(() => host.dispose())
+  apply(host.ctx)
+  const starting = host.dispatch('agent/created', { agent: a, source: 'startup' })
+  const guard = [...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean)
+  assert.match(guard ?? '', /JIZHI_CONTEXT_RUNTIME_UNAVAILABLE/)
+  await starting
+  assert.equal([...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean), undefined)
+})
+
+test('automatic snapshots stay closed while startup checkpoint inspection is pending', async t => {
+  const f = await fixture(t), host = context(), active = context(), s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
+  const originalLstat = fs.lstat
+  let releaseInspection
+  let signalInspectionStarted
+  const inspectionStarted = new Promise(resolve => { signalInspectionStarted = resolve })
+  let intercepted = false
+  fs.lstat = (target, ...args) => {
+    if (!intercepted && String(target).includes(path.join(f.root, '.dsh'))) {
+      intercepted = true
+      signalInspectionStarted()
+      return new Promise(resolve => { releaseInspection = () => resolve(originalLstat(target, ...args)) })
+    }
+    return originalLstat(target, ...args)
+  }
+
+  apply(host.ctx)
+  const startup = host.dispatch('agent/created', { agent: a, source: 'startup' })
+  try {
+    await inspectionStarted
+    await active.dispatch('agent/turn-stopping', { signal: new AbortController().signal })
+
+    assert.equal(intercepted, true)
+    await assert.rejects(fs.stat(f.file), { code: 'ENOENT' })
+  } finally {
+    releaseInspection?.()
+    fs.lstat = originalLstat
+    await startup
+    host.dispose()
+  }
+})
+
+test('a checkpoint path integrity failure keeps the critical write guard closed', async t => {
+  const f = await fixture(t, { now: () => Date.now() }), s = session(f.root)
+  await f.store.save(s, note('stored milestone'))
+  const alias = path.join(f.root, 'checkpoint-alias.json')
+  f.registerFile(alias)
+  await fs.link(f.file, alias)
+
+  const host = context(), active = context(), a = { id: s.id, session: s, ctx: active.ctx }
+  t.after(() => host.dispose())
+  apply(host.ctx)
+  await host.dispatch('agent/created', { agent: a, source: 'startup' })
+  assert.match([...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean) ?? '', /JIZHI_CONTEXT_RUNTIME_UNAVAILABLE/)
+  await assert.rejects(host.tools.get(TOOL_NAME).execute({ request: '{"action":"inspect"}' }, { agent: a }), /JIZHI_CONTEXT_LINK/)
+})
+
+test('a Host without PromptContext keeps agent creation available and blocks unsafe writes', async t => {
+  const f = await fixture(t), host = context(), active = context(), s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
+  delete active.ctx.systemPrompt.context
+  t.after(() => host.dispose())
+  apply(host.ctx)
+
+  await host.dispatch('agent/created', { agent: a, source: 'startup' })
+  assert.match([...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean) ?? '', /JIZHI_CONTEXT_RUNTIME_UNAVAILABLE/)
+  assert.equal(active.sections.size, 0)
+  await assert.rejects(host.tools.get(TOOL_NAME).execute({ request: '{"action":"inspect"}' }, { agent: a }), /JIZHI_CONTEXT_RUNTIME_UNAVAILABLE/)
+})
+
+test('a failed startup can retry in the same mode after the checkpoint path is repaired', async t => {
+  const f = await fixture(t, { now: () => Date.now() }), s = session(f.root)
+  await f.store.save(s, note('stored milestone'))
+  const alias = path.join(f.root, 'checkpoint-alias.json')
+  f.registerFile(alias)
+  await fs.link(f.file, alias)
+
+  const host = context(), active = context(), a = { id: s.id, session: s, ctx: active.ctx }
+  t.after(() => host.dispose())
+  apply(host.ctx)
+  await host.dispatch('agent/created', { agent: a, source: 'startup' })
+  await assert.rejects(host.tools.get(TOOL_NAME).execute({ request: '{"action":"inspect"}' }, { agent: a }), /JIZHI_CONTEXT_LINK/)
+  await fs.unlink(alias)
+  await host.dispatch('agent-preset/selected', a.id, 'ultimate-model')
+
+  const result = await host.tools.get(TOOL_NAME).execute({ request: '{"action":"inspect"}' }, { agent: a })
+  assert.equal(JSON.parse(result.text).checkpoints.length, 1)
+  assert.match([...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean) ?? '', /JIZHI_CONTEXT_RESTORE_REQUIRED/)
+})
+
+test('an empty successful inspection clears an expired checkpoint pointer and restore gate', async t => {
+  const f = await fixture(t, { now: () => Date.now() }), host = context(), active = context()
+  t.after(() => host.dispose())
+  apply(host.ctx)
+  const s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
+  await host.dispatch('agent/created', { agent: a, source: 'startup' })
+  const tool = host.tools.get(TOOL_NAME)
+  const saved = JSON.parse((await tool.execute({ request: JSON.stringify({ action: 'save', note: note('expired milestone') }) }, { agent: a })).text)
+  assert.ok(active.prompt().includes(saved.checkpoint))
+
+  active.ctx.preset = 'standard'
+  await host.dispatch('agent-preset/selected', a.id, 'standard')
+  await envelope(f.file, raw => {
+    raw.payload.updatedAt = Date.now() - LIMITS.ttlMs - 1
+    reseal(raw)
+  })
+  active.ctx.preset = 'ultimate-model'
+  await host.dispatch('agent-preset/selected', a.id, 'ultimate-model')
+  await tool.execute({ request: '{"action":"inspect"}' }, { agent: a })
+
+  assert.doesNotMatch(active.prompt(), new RegExp(saved.checkpoint))
+  assert.match(active.prompt(), /尚无已知 checkpoint/)
+  assert.equal([...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean), undefined)
+})
+
+test('a non-responsive startup inspection times out, keeps writes closed, and permits retry', async t => {
+  const f = await fixture(t), host = context(), active = context(), s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
+  const originalLstat = fs.lstat
+  const originalTimeout = AbortSignal.timeout
+  let intercepted = false
+  fs.lstat = (target, ...args) => {
+    if (!intercepted && String(target).includes(path.join(f.root, '.dsh'))) {
+      intercepted = true
+      return new Promise(() => {})
+    }
+    return originalLstat(target, ...args)
+  }
+  AbortSignal.timeout = () => originalTimeout(20)
+  try {
+    apply(host.ctx)
+    await host.dispatch('agent/created', { agent: a, source: 'startup' })
+    assert.equal(intercepted, true)
+    assert.match([...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean) ?? '', /JIZHI_CONTEXT_RUNTIME_UNAVAILABLE/)
+    await assert.rejects(host.tools.get(TOOL_NAME).execute({ request: '{"action":"inspect"}' }, { agent: a }), /JIZHI_CONTEXT_TIMEOUT/)
+  } finally {
+    fs.lstat = originalLstat
+    AbortSignal.timeout = originalTimeout
+  }
+
+  await host.dispatch('agent-preset/selected', a.id, 'ultimate-model')
+  await host.tools.get(TOOL_NAME).execute({ request: '{"action":"inspect"}' }, { agent: a })
+  assert.equal([...host.guards].map(fn => fn({ agent: a, name: 'write', arguments: {} })).find(Boolean), undefined)
+  host.dispose()
+})
+
+test('a cancelled tool call stops waiting for pending readiness immediately', async t => {
+  const f = await fixture(t), host = context(), active = context(), s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
+  const originalLstat = fs.lstat
+  let releaseInspection
+  let signalInspectionStarted
+  const inspectionStarted = new Promise(resolve => { signalInspectionStarted = resolve })
+  let intercepted = false
+  fs.lstat = (target, ...args) => {
+    if (!intercepted && String(target).includes(path.join(f.root, '.dsh'))) {
+      intercepted = true
+      signalInspectionStarted()
+      return new Promise(resolve => {
+        releaseInspection = () => resolve(originalLstat(target, ...args))
+      })
+    }
+    return originalLstat(target, ...args)
+  }
+
+  apply(host.ctx)
+  const startup = host.dispatch('agent/created', { agent: a, source: 'startup' })
+  try {
+    await inspectionStarted
+    const abort = new AbortController()
+    const execution = host.tools.get(TOOL_NAME).execute({ request: '{"action":"inspect"}' }, { agent: a, signal: abort.signal })
+      .then(() => undefined, error => error)
+    abort.abort(new Error('caller cancelled this execution'))
+
+    const cancellation = await Promise.race([
+      execution,
+      new Promise(resolve => setTimeout(() => resolve(undefined), 100)),
+    ])
+    assert.equal(cancellation?.name, 'AbortError', 'cancelled execution must not wait for initialization timeout')
+    assert.equal(cancellation?.message, 'Cancelled; no retry', 'caller cancellation uses the Host-facing error contract')
+  } finally {
+    releaseInspection?.()
+    fs.lstat = originalLstat
+    await startup
+    host.dispose()
+  }
+})
+
+test('hot-loaded agents register the context pointer separately from stable guidance', async t => {
+  const f = await fixture(t), host = context(), active = context(), s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
+  host.registerAgent(a)
+  apply(host.ctx)
+  t.after(() => host.dispose())
+
+  const tool = host.tools.get(TOOL_NAME)
+  const status = await tool.execute({ request: '{"action":"inspect"}' }, { agent: a })
+  assert.equal(active.sections.size, 1)
+  assert.equal(active.contexts.size, 1)
+  assert.equal(active.contexts.get('jizhi:context-checkpoint-state').required, true)
+  assert.equal(active.sections.get('jizhi:context-checkpoint').text(), CONTEXT_PROMPT)
+  assert.equal(JSON.parse(status.text).found, undefined)
+  const saved = JSON.parse((await tool.execute({ request: JSON.stringify({ action: 'save', note: note('hot-loaded checkpoint') }) }, { agent: a })).text)
+  const generation = s.surface.replaceGeneration
+  const prompt = active.prompt()
+  assert.ok(prompt.includes('checkpoint=' + saved.checkpoint))
+  assert.ok(prompt.includes('极致 jizhi_context'))
+  assert.equal(s.surface.replaceGeneration, generation, 'rendering the dynamic pointer must not change protected prompt generation')
+})
+
 test('disposing while agent initialization awaits disk cannot leak later registrations', async t => {
   const f = await fixture(t), host = context(), c = context(), s = session(f.root), a = { id: s.id, session: s, ctx: c.ctx }
   apply(host.ctx)
@@ -365,6 +581,7 @@ test('disposing while agent initialization awaits disk cannot leak later registr
   await starting
   assert.equal(c.tools.size, 0)
   assert.equal(c.sections.size, 0)
+  assert.equal(c.contexts.size, 0)
   assert.equal(c.listeners.size, 0)
 })
 
@@ -419,6 +636,7 @@ test('mode switch removes context prompt and listener, preserves state, and rein
   apply(host.ctx)
   const s = session(f.root), a = { id: s.id, session: s, ctx: active.ctx }
   await host.dispatch('agent/created', { agent: a, source: 'startup' })
+  assert.equal(active.contexts.size, 1)
   const tool = host.tools.get(TOOL_NAME)
   const saved = JSON.parse((await tool.execute({ request: JSON.stringify({ action: 'save', note: note('preserve across mode switch') }) }, { agent: a })).text)
   const before = await fs.readFile(f.file, 'utf8')
@@ -426,6 +644,7 @@ test('mode switch removes context prompt and listener, preserves state, and rein
   assert.equal(active.prompt(), '', 'MODE_BOUNDARY_PROMPT_MUST_NOT_WAIT_FOR_SELECTION_NOTIFICATION')
   await host.dispatch('agent-preset/selected', a.id, 'standard')
   assert.equal(active.sections.size, 0, 'MODE_SWITCH_MUST_DISPOSE_CONTEXT_SECTION')
+  assert.equal(active.contexts.size, 0, 'MODE_SWITCH_MUST_DISPOSE_DYNAMIC_CONTEXT')
   assert.equal(active.listeners.size, 0, 'MODE_SWITCH_MUST_DISPOSE_AUTOMATIC_LISTENER')
   assert.ok(active.restricted.some(filter => filter.deny?.includes(TOOL_NAME)))
   await active.dispatch('agent/turn-stopping', { signal: new AbortController().signal })
@@ -434,6 +653,7 @@ test('mode switch removes context prompt and listener, preserves state, and rein
   await host.dispatch('agent-preset/selected', a.id, 'ultimate-model')
   await host.dispatch('agent-preset/selected', a.id, 'ultimate-model')
   assert.equal(active.sections.size, 1)
+  assert.equal(active.contexts.size, 1)
   assert.equal(active.listeners.get('agent/turn-stopping').size, 1)
   assert.equal(active.restricted.length, 0)
   assert.ok(active.prompt().includes(saved.checkpoint))

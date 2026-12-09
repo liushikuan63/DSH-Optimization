@@ -4,17 +4,17 @@
 
 Start with the full distribution, install the plugin, and then choose whether to add the optional global workflow. This guide uses only entry points provided by this package. It does not install DSH itself, model accounts, MCP services, or Qoder components.
 
-You need a running DSH Host and **Node.js 22+**. Ultimate-Model 1.5.2 selects its paging adapter by the Host's APIs. Check the preset and its tool behavior in a separate profile after upgrading to an untested Host. See [current acceptance](acceptance-1.1.2.md).
+You need a running DSH Host and **Node.js 22+**. Ultimate-Model 1.5.3 selects its paging adapter by the Host's APIs. Context checkpoints require `systemPrompt.context({ name, order, required, text })`. The verified environment is DSH NEXT 2.0.24-next with `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5. This is not a minimum version claim. On an older Host without that API, checkpoints remain unavailable and critical writes stay gated. Verify the preset, tools and checkpoints in a separate profile after upgrading to an untested Host. See [current acceptance](acceptance-1.1.3.md).
 
 ## 1. Choose, verify, and place the package
 
-Download `DSH-Optimization-1.1.2.zip` and its matching `.zip.sha256` file from [this release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.2). If you only need the preset, choose the standalone `Ultimate-Model-1.5.2.zip`. That standalone archive does not contain the root-level global-workflow installer or this guide; follow its own README and INSTALL-AI instead.
+Download `DSH-Optimization-1.1.3.zip` and its matching `.zip.sha256` file from [this release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3). If you only need the preset, choose the standalone `Ultimate-Model-1.5.3.zip`. That standalone archive does not contain the root-level global-workflow installer or this guide; follow its own README and INSTALL-AI instead.
 
 In Windows PowerShell, run these commands from the download directory:
 
 ```powershell
-Get-FileHash -LiteralPath '.\DSH-Optimization-1.1.2.zip' -Algorithm SHA256
-Get-Content -LiteralPath '.\DSH-Optimization-1.1.2.zip.sha256'
+Get-FileHash -LiteralPath '.\DSH-Optimization-1.1.3.zip' -Algorithm SHA256
+Get-Content -LiteralPath '.\DSH-Optimization-1.1.3.zip.sha256'
 node --version
 ```
 
@@ -23,7 +23,7 @@ Compare the 64 hexadecimal digits; letter case does not matter. Stop if the hash
 Extract the full distribution into a directory you intend to keep, on any writable local drive. Quote paths that contain spaces. Do not extract over an existing installation. The layout should include:
 
 ```text
-DSH-Optimization-1.1.2/
+DSH-Optimization-1.1.3/
   README.md
   VERSION
   docs/                         # Installation, usage, recovery, acceptance, and history

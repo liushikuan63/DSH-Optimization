@@ -1,3 +1,12 @@
+# 1.5.3（2026-12-08）
+
+- 检查点初始化增加显式 readiness 状态；初始化期间拒绝关键写操作，IO、超时与注册失败保留诊断且不让串行 `agent/created` listener 拒绝宿主创建。修复后可在同模式重试。
+- 将稳定指引保留在 section，动态检查点指针放入必需的 PromptContext，避免普通提示渲染推进受保护提示代次。工具调用在等待初始化时响应调用取消，不取消共享初始化。
+- Host 缺少 `systemPrompt.context` 时检查点标记为不可用并保持写门禁关闭。已核实 DSH NEXT 2.0.24-next / `dsh-system-prompt` 与 `dsh-agent` 0.2.2-rc.5；不声明更低版本下限或未经验证的平台。
+- Explicit readiness state keeps critical writes gated during checkpoint initialization. I/O, timeout and registration failures retain diagnostics without rejecting the serial `agent/created` listener, and the same mode can retry after repair.
+- Stable guidance remains in a section while the dynamic checkpoint pointer uses required PromptContext, so rendering that pointer does not advance the protected prompt generation. A caller cancellation ends its tool wait without cancelling shared initialization.
+- Hosts without `systemPrompt.context` report checkpoint unavailability and keep the write gate closed. Verified baseline: DSH NEXT 2.0.24-next with `dsh-system-prompt` and `dsh-agent` 0.2.2-rc.5. No lower version floor or untested platform is claimed.
+
 # 1.5.2（2026-12-08）
 
 - 在现有 verify-before-claim / task-selftest 闭环中增加按需的变更影响与功能路径参考：追踪真实消费者、复用既有验收入口、在入口变更后查回最终路径，并将复发问题收敛到最近的契约/测试/守卫层。

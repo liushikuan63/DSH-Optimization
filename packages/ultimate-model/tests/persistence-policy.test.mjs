@@ -23,7 +23,7 @@ async function fixture(t, apply, { mode = 'read-only', text = '请实施本任�
   const add = (map, name, handler) => { const set = map.get(name) || new Set(); map.set(name, set); set.add(handler); return () => { set.delete(handler); if (!set.size) map.delete(name) } }
   const emit = async (map, name, ...args) => { for (const f of [...(map.get(name) || [])]) await f(...args) }
   const toolService = { register: tool => { tools.set(tool.name, tool); return () => tools.delete(tool.name) }, guard: guard => { guards.add(guard); return () => guards.delete(guard) }, restrict: () => () => {} }
-  const prompt = { section: () => () => {} }
+  const prompt = { section: () => () => {}, context: () => () => {} }
   const scoped = { tools: toolService, systemPrompt: prompt, on: (name, handler) => add(scopedEvents, name, handler) }
   const agent = { id, session, ctx: scoped }
   const services = {

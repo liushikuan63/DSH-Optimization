@@ -1,6 +1,6 @@
 # 部署、升级与恢复
 
-分享包 1.1.2 内含 Ultimate-Model 1.5.2，保留 `ultimate-model` ID。本版为现有证据闭环补充按需的功能路径与影响边界参考，不改变 Host 装载、权限或安装步骤。升级既有 profile 前仍需核对同 ID 的覆盖行、实际链接目录及自定义工具配置；用独立 profile 验证加载。完成用户授权的重启后，以真实模式列表和新建会话核对现场生效。源码改动与本版未覆盖范围见[本版验收](acceptance-1.1.2.md)；[1.1.1](acceptance-1.1.1.md)、[1.1.0](acceptance-1.1.0.md)和[1.0.0](acceptance.md)验收仅归属各自原版产物。
+分享包 1.1.3 内含 Ultimate-Model 1.5.3，保留 `ultimate-model` ID。本版加强上下文检查点初始化门禁、诊断与同模式重试，并让工具等待响应调用取消。Host 需要支持 `systemPrompt.context({ name, order, required, text })` 才能使用动态检查点提示；缺少此 API 时检查点不可用且关键写操作继续受门禁保护。已核实基线为 DSH NEXT 2.0.24-next 和 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5，不声明最低兼容版本。升级既有 profile 前仍需核对同 ID 的覆盖行、实际链接目录及自定义工具配置；用独立 profile 验证加载。需要重启采用时安排维护窗口，不重启有活跃任务的实例。源码改动与本版未覆盖范围见[本版验收](acceptance-1.1.3.md)；[1.1.2](acceptance-1.1.2.md)、[1.1.1](acceptance-1.1.1.md)、[1.1.0](acceptance-1.1.0.md)和[1.0.0](acceptance.md)验收仅归属各自原版产物。
 
 [English](en/deployment.md) | 简体中文
 

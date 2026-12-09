@@ -4,6 +4,12 @@
 
 仓库版本描述完整分享包；插件版本单独维护。插件未改字节时保留原版本及原ZIP，不为报告变化重发一个不同内容的同名插件。所有日期按Asia/Shanghai。
 
+## 1.1.3 — 2026-12-08
+
+- Ultimate-Model 1.5.3 保留 `ultimate-model` ID。上下文检查点加入显式 readiness 生命周期，初始化期间关键写入保持 fail-closed，IO/注册/超时异常返回诊断并可在同模式重试。
+- 稳定提示与动态检查点状态分开使用 Host 的 section 和 PromptContext；检查点渲染不推进受保护提示代次。`jizhi_context` 等待 readiness 时响应调用取消，不取消共享初始化。
+- 核实的 Host 基线为 DSH NEXT 2.0.24-next、`dsh-system-prompt` 与 `dsh-agent` 0.2.2-rc.5。没有推断最低 Host 版本；缺失 PromptContext 时检查点不可用并保留关键写门禁。完整证据见[本版验收](acceptance-1.1.3.md)。
+
 ## 1.1.2 — 2026-12-08
 
 - Ultimate-Model 1.5.2 保留 `ultimate-model` ID。在现有 verify-before-claim / task-selftest 流程中增补按需的变更影响边界与功能路径验收参考。

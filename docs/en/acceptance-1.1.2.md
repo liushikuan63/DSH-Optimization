@@ -6,7 +6,7 @@ Share pack **1.1.2** includes Ultimate-Model **1.5.2** and keeps preset ID `ulti
 
 ## Source verification
 
-Executed on December 8, 2026, on Windows x64 with Node.js 24.19.0 and PowerShell 7.7.0. Component tests used independent temporary directories under `D:\UserData\pstack-delivery-20261208-01a255d0\dsh\source-tests`. They did not read or modify the real DSH Home. Original logs and exit codes are retained in the delivery evidence directory.
+Executed on December 8, 2026, on Windows x64 with Node.js 24.19.0 and PowerShell 7.7.0. Component tests used an isolated temporary directory outside the repository. They did not read or modify the real DSH Home. Original logs and exit codes are retained in local delivery evidence, whose path is excluded from the share pack.
 
 | Check | Actual result in this run |
 | --- | --- |

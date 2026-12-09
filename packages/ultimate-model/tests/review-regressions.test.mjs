@@ -16,7 +16,7 @@ const patch = JSON.parse(fs.readFileSync(path.join(root, 'cordis.patch.template.
 const preset = patch[0].insert.find(row => row.id === 'preset-ultimate-model').config.id
 
 function scope(preset) {
-  const tools = new Map(), sections = new Map(), listeners = new Map(), masks = new Set(), effects = [], sessions = new Map()
+  const tools = new Map(), sections = new Map(), contexts = new Map(), listeners = new Map(), masks = new Set(), effects = [], sessions = new Map()
   const ctx = {
     preset,
     effect(fn) { const dispose = runEffect(fn); effects.push(dispose); return dispose },
@@ -26,7 +26,10 @@ function scope(preset) {
       guard() { return () => {} },
       restrict(filter) { masks.add(filter); return () => masks.delete(filter) },
     },
-    systemPrompt: { section(value) { sections.set(value.name, value); return () => sections.delete(value.name) } },
+    systemPrompt: {
+      section(value) { sections.set(value.name, value); return () => sections.delete(value.name) },
+      context(value) { contexts.set(value.name, value); return () => contexts.delete(value.name) },
+    },
     get(name) {
       if (name === 'agentPresets') return { composedPreset: other => other.preset }
       if (name === 'sessionQuery') return { async observeSession(id) {
@@ -36,7 +39,7 @@ function scope(preset) {
       return undefined
     },
   }
-  return { ctx, tools, sections, listeners, masks, sessions,
+  return { ctx, tools, sections, contexts, listeners, masks, sessions,
     async emit(name, ...args) { for (const fn of [...(listeners.get(name) ?? [])]) await fn(...args) },
     dispose() { for (const fn of effects.toReversed()) fn() },
   }
@@ -128,6 +131,7 @@ for (const plugin of [context, experience]) {
       await host.emit('agent-preset/selected', agent.id, selected)
       const enabled = selected === preset
       assert.equal(active.sections.size, enabled ? 1 : 0, `prompt ownership in ${selected}`)
+      assert.equal(active.contexts.size, plugin === context && enabled ? 1 : 0, `dynamic context ownership in ${selected}`)
       assert.equal(active.masks.size, enabled ? 0 : 1, `tool visibility in ${selected}`)
       assert.equal(active.listeners.get('agent/turn-stopping')?.size ?? 0, enabled ? 1 : 0, `automatic listener in ${selected}`)
       if (enabled) assert.equal(typeof (await call()).text, 'string')
@@ -135,6 +139,7 @@ for (const plugin of [context, experience]) {
     }
     host.dispose()
     assert.equal(active.sections.size, 0)
+    assert.equal(active.contexts.size, 0)
     assert.equal(active.masks.size, 0)
   })
 }

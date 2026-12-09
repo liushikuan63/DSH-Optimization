@@ -4,6 +4,12 @@
 
 The repository version describes the full distribution; the plugin has its own version. When plugin bytes do not change, retain its version and original ZIP. A report update must not replace a same-named plugin archive with different content. All dates use Asia/Shanghai.
 
+## 1.1.3 — 2026-12-08
+
+- Ultimate-Model 1.5.3 keeps the `ultimate-model` ID. Context checkpoints now have an explicit readiness lifecycle. Critical writes stay fail-closed during initialization, and I/O, registration or timeout failures produce diagnostics and can retry in the same mode.
+- Stable guidance and dynamic checkpoint state use the Host's section and PromptContext APIs separately. Rendering checkpoint state does not advance the protected prompt generation. `jizhi_context` responds to caller cancellation while waiting for readiness without cancelling shared initialization.
+- Verified Host baseline: DSH NEXT 2.0.24-next with `dsh-system-prompt` and `dsh-agent` 0.2.2-rc.5. No minimum Host version is inferred. Without PromptContext, checkpoints remain unavailable and the critical write gate stays closed. See [current acceptance](acceptance-1.1.3.md).
+
 ## 1.1.2 — 2026-12-08
 
 - Ultimate-Model 1.5.2 keeps the `ultimate-model` ID and adds an on-demand change-impact and functional-path reference to the existing verify-before-claim / task-selftest workflow.

@@ -45,14 +45,17 @@ const note = (objective, status = 'active') => ({ objective, acceptance: ['a'], 
 
 const MODES = { 'agent/created': 'serial', 'agent/turn-stopping': 'serial', 'session/event': 'emit', 'agent-preset/selected': 'emit' }
 function context(preset = 'ultimate-model') {
-  const effects = [], listeners = new Map(), tools = new Map(), sections = new Map(), guards = new Set()
+  const effects = [], listeners = new Map(), tools = new Map(), sections = new Map(), contexts = new Map(), guards = new Set()
   const sessions = new Map(), identities = new Map()
   const ctx = {
     preset,
     effect(f) { const d = runEffect(f); effects.push(d); return d },
     on(n, fn) { const b = listeners.get(n) ?? new Set(); b.add(fn); listeners.set(n, b); return () => { b.delete(fn); if (!b.size) listeners.delete(n) } },
     tools: { register(v) { tools.set(v.name, v); return () => tools.delete(v.name) }, guard(fn) { guards.add(fn); return () => guards.delete(fn) }, restrict() { return () => {} } },
-    systemPrompt: { section(v) { sections.set(v.name, v); return () => sections.delete(v.name) } },
+    systemPrompt: {
+      section(v) { sections.set(v.name, v); return () => sections.delete(v.name) },
+      context(v) { contexts.set(v.name, v); return () => contexts.delete(v.name) },
+    },
     agentPresets: { composedPreset(o) { return o.preset } },
     sessionQuery: { async observeSession(id) {
       const s = sessions.get(id); assert.ok(s)
@@ -71,7 +74,7 @@ function context(preset = 'ultimate-model') {
       if (name === 'agent/created') { const a = args[0].agent; identities.set(a.id, a); sessions.set(a.id, a.session) }
       for (const l of listeners.get(name) ?? []) { const r = l(...args); if (MODES[name] === 'serial') await r }
     },
-    prompt() { return [...sections.values()].map(x => typeof x.text === 'function' ? x.text({}) : x.text).join('\n') },
+    prompt() { return [...sections.values(), ...contexts.values()].map(x => typeof x.text === 'function' ? x.text({}) : x.text).filter(Boolean).join('\n') },
     pointer() { return /checkpoint=([a-f0-9:]+)/.exec(this.prompt())?.[1] },
     status() { return /status=([a-z]+)/.exec(this.prompt())?.[1] },
     dispose() { for (const d of effects.toReversed()) d() },
