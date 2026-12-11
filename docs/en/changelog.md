@@ -4,6 +4,13 @@
 
 The repository version describes the full distribution; the plugin has its own version. When plugin bytes do not change, retain its version and original ZIP. A report update must not replace a same-named plugin archive with different content. All dates use Asia/Shanghai.
 
+## 1.1.4 — 2026-12-11 (candidate)
+
+- Ultimate-Model 1.5.4 keeps the `ultimate-model` ID. Every local-knowledge recall carries an untrusted-data handling marker. Advisory patterns cover instruction override, forged role/message boundaries, authority claims, secret exfiltration, tool/network directives, cross-workspace access, link directives, persistence poisoning and audit evasion, with normalization for full-width forms and common invisible format characters. Matches do not delete or rewrite records, and no match does not establish safety.
+- Add the bilingual on-demand `memory-security` skill, reusing existing experience, checkpoint, database-discipline and Host authorization paths for writes, merges, imports, retrieval, corrections, freshness and tool results. The component store is workspace-scoped JSON, separate from DSH Host Node.js SQLite, Host summaries and unconnected sources.
+- Add bilingual on-demand `benign-request-triage` for suspected false refusals, using the actual target, operation, authorization and real-world facilitation. The selected mode mounts `skills/library` in its native skill filesystem. Bundle search returns a candidate path for explicit reading.
+- This is a source/test/documentation candidate. Final artifacts, official manager installation, Host-internal SQLite, automatic summaries and actual model adoption require separate checks in [candidate acceptance](acceptance-1.1.4.md).
+
 ## 1.1.3 — 2026-12-08
 
 - Ultimate-Model 1.5.3 keeps the `ultimate-model` ID. Context checkpoints now have an explicit readiness lifecycle. Critical writes stay fail-closed during initialization, and I/O, registration or timeout failures produce diagnostics and can retry in the same mode.

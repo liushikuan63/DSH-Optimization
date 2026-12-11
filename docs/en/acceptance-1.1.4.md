@@ -1,0 +1,63 @@
+# DSH-Optimization 1.1.4 Candidate Acceptance
+
+[简体中文](../acceptance-1.1.4.md) · English
+
+Candidate pack **1.1.4** contains Ultimate-Model **1.5.4** and retains the `ultimate-model` preset ID. Development began at `bf512856fb7517ba0be90c1bb6351655acb67d51`. The release builder extracts whitelisted files from a fixed Git commit. Its build JSON records the actual `sourceCommit`, archive sizes, member counts and SHA256 values. Final archive and isolated execution results are recorded per artifact. Current Host acceptance is listed below.
+
+## Controls and coverage
+
+- Every `local_memory` tool response explicitly carries `handling=untrusted-data-only` and a limited advisory risk assessment. Each page, search result and bounded history revision is marked from its own content. The scanner never changes stored content.
+- Advisory patterns cover instruction override, forged role/message boundaries, authority claims, secret exfiltration, tool/network calls, cross-workspace access, external-link directions, safety bypass, persistence/summary poisoning and audit concealment. Detection normalizes NFKC and removes common invisible format characters. These heuristics are signals only. A clean scan does not prove safety, and matches do not automatically delete legitimate security-research samples.
+- The bilingual `memory-security` skill covers writes, summary merging, cross-store import, retrieval delivery, tool output, corrections, stale/conflicting claims and provenance. It routes to existing experience-loop, checkpoint and database-discipline practices. It provides on-demand human guidance, not a resident classifier or automatic approval system.
+- Bilingual `benign-request-triage` examines the actual target, operation, authorization and real-world facilitation behind suspected false refusals, including the boundary between quoted material and current instructions. The selected mode, capability map and selection matrix provide on-demand entry points. Its native Cordis skill filesystem mounts `skills/library`. `jizhi_skill_search` and offline `skill-load.mjs --bundle-root` return candidate paths for explicit reading.
+- The actual plugin entry is ESM. `package.json` declares `type=module`, `exports["./local-memory"]` points to `plugins/local-memory/index.mjs`, and Cordis row `ultimate-model-local-memory` uses `@local/ultimate-model/local-memory` with `disabled=true` by default. Import, registration and tool execution use that export. The earlier CJS entry assumption has been corrected.
+- The component's `local_memory` uses only workspace-scoped JSON files. It is not connected to DSH Host-internal Node.js SQLite, native summary writes, other plugins or model-internal memory. Those paths are outside this patch's interception and were not read or modified. No active SQLite/WAL data was accessed.
+- The current JSON store has no TTL, automatic stale-state detector, review-quarantine state or cross-source provenance fields. The skill guides source/time/scope revalidation. Forget creates a tombstone, not physical erasure, and bounded history may retain previous text.
+- The public actions are `health/list/search/read/remember/forget`. Archive import, restore and quarantine use the relevant store's existing tools and authorization. This plugin exposes no such actions. Host automatic summaries, SQLite recovery, third-party plugin writes and model adoption require acceptance in their corresponding environments.
+- New security guidance is independently written. OWASP's LLM Prompt Injection Prevention Cheat Sheet is listed as a conceptual reference with adaptation boundaries in `packages/ultimate-model/SOURCES.md`. No third-party skill or code was copied, and existing package licensing boundaries remain unchanged.
+- Sessions sharing the same workspace directory can read the same JSON knowledge pages. `sourceSessionHash` is provenance metadata, not per-session access control or authentication. Ordinary UI interactions, layout and aesthetics stay on existing UI acceptance paths. This skill does not take over visual-equivalence routing.
+
+## Candidate asset inventory
+
+| Scope | Files | Purpose |
+|---|---|---|
+| Runtime | `packages/ultimate-model/plugins/local-memory/index.mjs`, `store.mjs` | Untrusted-data tool/system prompt boundary; advisory risk markers on recalls and bounded history; normalized finite-pattern scanning |
+| Regressions | `packages/ultimate-model/tests/local-memory/store.test.mjs`, `integration.test.mjs`, `security-contract.test.mjs`, `host-adoption-contract.test.mjs`, `tests/on-demand.test.mjs` | Risk examples, normalization, recall-surface markers, unchanged historical content, Host write policy, ESM export and triage discovery contracts |
+| Capability entry points | `packages/ultimate-model/skills/library/memory-security/SKILL.md`, `skills/library/benign-request-triage/SKILL.md`, `skills/core/experience-loop/SKILL.md`, `skills/core/skill-router/references/capability-selection.md`, `preset/skills/jizhi-mode/SKILL.md`, `preset/skills/jizhi-mode/references/capability-map.md` | Bilingual lifecycle review and false-refusal triage, reusing experience, checkpoint and database boundaries |
+| Host composition | `packages/ultimate-model/cordis.patch.template.yml`, `cordis.patch.yml`, `preset/agent.cordis.yml.tpl` | Native skill discovery includes library, local-memory retains its disabled-by-default exported row, and archived patch bytes match the portable template |
+| Component guidance | `packages/ultimate-model/plugins/local-memory/README.md`, `packages/ultimate-model/README.md`, `packages/ultimate-model/CHANGELOG.md`, `packages/ultimate-model/SOURCES.md` | Store scope, lifecycle gaps, change history, external reference and licensing boundary |
+| Pack versions and guides | `VERSION`, `README.md`, `docs/changelog.md`, `docs/en/changelog.md`, `docs/deployment.md`, `docs/en/deployment.md`, `docs/getting-started.md`, `docs/en/getting-started.md`, `packages/ultimate-model/package.json`, `packages/ultimate-model/manifest.json` | Candidate versions, bilingual download/deployment guidance and component metadata |
+| Candidate acceptance | `docs/acceptance-1.1.4.md`, `docs/en/acceptance-1.1.4.md` | Coverage, assets, executed checks and unverified paths |
+
+## Verification status
+
+| Check | Result |
+|---|---|
+| Latest `origin/main` baseline | `git fetch --no-tags origin main` succeeded. Candidate started at `bf512856fb7517ba0be90c1bb6351655acb67d51`, which matched `origin/main` at fetch time |
+| Memory, authorization and triage regressions | The full suite includes store, integration, facade, domain, persistence-directives, security-contract, host-adoption-contract and on-demand coverage for read-only denial, Host policy revocation, forged tool authorization, workspace isolation, entry registration/unload and triage discovery |
+| Initial reds and fixes | Development runs exposed missed English and Chinese instruction patterns and a static contract mismatch. The final run passes; new cases cover forged role boundaries and hostile tool output attempting to lift an existing read-only restriction |
+| Full plugin selfcheck and all tests | `node scripts/selfcheck.mjs --tests` exited 0, reporting 57 skills, 25 plugin rows, `223` files, `88` documents and `85` local references, with **369 passed / 0 failed / 0 cancelled / 0 skipped / 0 todo** |
+| Package hash manifest | `node scripts/build-manifest.mjs --check` exited 0, with 223 distributed files covered by `FILES.sha256` |
+| Portable resources and triage lookup | `node materialize.mjs --check` validated 10 paths. `node scripts/skill-load.mjs --bundle-root . "过度拒答"` found `benign-request-triage` |
+| Fixed source and artifacts | Pinned commit and package SHA/size/member count are recorded in the immutable build record outside the repository. Both ZIPs were independently extracted and checked against the commit's file bytes, member set and SHA256 |
+| Isolated standalone preparation | Ran `node scripts/prepare-install.mjs --tests` from the extracted plugin ZIP and checked its selfcheck, materialized resources and ESM package export. The Host manager was not called |
+| Isolated DSH official `plugin_manager` installation and startup | Not performed. The current environment has no callable official manager, DSH CLI or running Host. Acceptance requires a compatible DSH profile |
+| DSH Host-internal SQLite, WAL and automatic summaries | Not read, modified or tested. They are not wired to this plugin |
+| Actual Host tool delivery and model adherence to untrusted-data markers | Not tested. Skill or prompt presence does not establish model adoption |
+
+### Reproduction
+
+Run from `packages/ultimate-model`:
+
+```text
+node scripts/build-manifest.mjs --check
+node materialize.mjs --check
+node scripts/selfcheck.mjs --tests
+node scripts/skill-load.mjs --bundle-root . "过度拒答"
+```
+
+The complete candidate selfcheck ran on Windows x64 with Node.js 24.19.0 and PowerShell 7.7.0. `SKILL_INDEX_TEST_TMPDIR` pointed to a task-specific temporary directory outside the user Home in the test process. Raw logs remain in the local delivery evidence directory.
+
+## Version and rollback
+
+The full share pack version is **1.1.4** and component version is **1.5.4**. Before upgrading, compare the trusted old archive, installed copy and fixed new archive, including the actual linked directory and local customization. Recovery requires checking object identity, current hashes and backup mappings while preserving later edits. Adopt through the official plugin manager and read back adoption and runtime state in the target Host.

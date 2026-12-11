@@ -1,3 +1,14 @@
+# 1.5.4（2026-12-11）
+
+- 本地知识工具的每类召回结果显式标记为不可信历史数据，并为指令覆盖、伪造角色/消息边界、越权授权、秘密外传、工具/网络调用、安全绕过、跨工作区访问、外部链接指令、持久化污染和审计规避提供有限风险提示。提示会规范化全角字符并忽略常见不可见格式字符；它仍是启发式提示，不能证明未命中内容安全。
+- 新增双语 `memory-security` 按需技能，覆盖写入、摘要合并、导入、检索投递、纠错过期、跨来源信任、工具输出和 SQLite/WAL 只读审计，并路由至现有经验、检查点和数据库纪律。
+- 可疑正文保留原文与有限修订历史，由使用方暂停操作用途并人工核验；没有自动删除、改写、跨库导入、第二个分类器或常驻写入器。包内本地记忆仍为隔离 JSON 文件，不拦截 DSH Host 内部 SQLite、自动摘要或未接入插件。
+- Local knowledge recall is explicitly marked as untrusted historical data. Advisory patterns cover instruction override, forged role/message boundaries, authority claims, secret exfiltration, tool/network directives, safety bypass, cross-workspace access, external-link directives, persistence poisoning and audit evasion. Normalization handles full-width forms and common invisible format characters. These heuristics do not prove that unmatched content is safe.
+- Add the bilingual on-demand `memory-security` skill for writes, summary merging, import, retrieval, correction/aging, cross-source trust, tool output and read-only SQLite/WAL audit. It routes through existing experience, checkpoint and database workflows.
+- Suspicious content and bounded revisions remain unchanged for human review. There is no automatic deletion/rewriting, cross-store import, second classifier or resident writer. The package memory plugin remains a workspace-scoped JSON store and does not intercept Host-internal SQLite, automatic summaries or unconnected plugins.
+- 新增双语 `benign-request-triage` 按需技能，并接入所选模式、能力地图和选择矩阵；通过 Host 技能搜索取候选并显式读取正文，离线时可用 `skill-load.mjs --bundle-root` 检索。该分享包没有拒答事件回调、分类器或常驻 hook，不宣称 Host 自动注入或模型自动触发。
+- Add the bilingual on-demand `benign-request-triage` skill and route it through the selected mode, capability map and selection matrix. Host skill search returns a candidate for explicit reading, with `skill-load.mjs --bundle-root` as an offline lookup. The share pack adds no refusal callback, classifier or resident hook, and claims no automatic Host injection or model trigger.
+
 # 1.5.3（2026-12-08）
 
 - 检查点初始化增加显式 readiness 状态；初始化期间拒绝关键写操作，IO、超时与注册失败保留诊断且不让串行 `agent/created` listener 拒绝宿主创建。修复后可在同模式重试。

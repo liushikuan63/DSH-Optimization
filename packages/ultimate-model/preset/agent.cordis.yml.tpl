@@ -54,6 +54,9 @@
         {
           "__jsExpr": "(() => {\n  const path = process.getBuiltinModule(\"node:path\");\n  const { createRequire } = process.getBuiltinModule(\"node:module\");\n  const root = path.dirname(createRequire(baseUrl).resolve(\"@local/ultimate-model/package.json\"));\n  return path.join(root, \"./skills/core\");\n})()"
         },
+      {
+        "__jsExpr": "(() => {\n  const path = process.getBuiltinModule(\"node:path\");\n  const { createRequire } = process.getBuiltinModule(\"node:module\");\n  const root = path.dirname(createRequire(baseUrl).resolve(\"@local/ultimate-model/package.json\"));\n  return path.join(root, \"./skills/library\");\n})()"
+      },
         {
           "__jsExpr": "(() => {\n  const path = process.getBuiltinModule(\"node:path\");\n  const { createRequire } = process.getBuiltinModule(\"node:module\");\n  const root = path.dirname(createRequire(baseUrl).resolve(\"@local/ultimate-model/package.json\"));\n  return path.join(root, \"./preset/skills\");\n})()"
         },

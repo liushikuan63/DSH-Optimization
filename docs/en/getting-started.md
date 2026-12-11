@@ -4,11 +4,11 @@
 
 Start with the full distribution, install the plugin, and then choose whether to add the optional global workflow. This guide uses only entry points provided by this package. It does not install DSH itself, model accounts, MCP services, or Qoder components.
 
-You need a running DSH Host and **Node.js 22+**. Ultimate-Model 1.5.3 selects its paging adapter by the Host's APIs. Context checkpoints require `systemPrompt.context({ name, order, required, text })`. The verified environment is DSH NEXT 2.0.24-next with `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5. This is not a minimum version claim. On an older Host without that API, checkpoints remain unavailable and critical writes stay gated. Verify the preset, tools and checkpoints in a separate profile after upgrading to an untested Host. See [current acceptance](acceptance-1.1.3.md).
+You need a running DSH Host and **Node.js 22+**. Candidate Ultimate-Model 1.5.4 selects its paging adapter by the Host's APIs. Context checkpoints require `systemPrompt.context({ name, order, required, text })`. The verified environment is DSH NEXT 2.0.24-next with `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5. This is not a minimum version claim. On an older Host without that API, checkpoints remain unavailable and critical writes stay gated. Verify a new candidate or untested Host in a separate profile. This candidate is unpublished. See [candidate acceptance](acceptance-1.1.4.md).
 
 ## 1. Choose, verify, and place the package
 
-Download `DSH-Optimization-1.1.3.zip` and its matching `.zip.sha256` file from [this release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3). If you only need the preset, choose the standalone `Ultimate-Model-1.5.3.zip`. That standalone archive does not contain the root-level global-workflow installer or this guide; follow its own README and INSTALL-AI instead.
+The fixed v1.1.4 candidate's full pack and standalone component have passed archive acceptance, but public release awaits coordination. For a currently published version, use [v1.1.3](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3) to download `DSH-Optimization-1.1.3.zip` and its `.zip.sha256` sidecar. If you only need the preset, choose the standalone `Ultimate-Model-1.5.3.zip`. That archive does not contain the root-level workflow installer or this guide; follow its own README and INSTALL-AI. Static checks do not replace official-manager installation in a separate target profile.
 
 In Windows PowerShell, run these commands from the download directory:
 

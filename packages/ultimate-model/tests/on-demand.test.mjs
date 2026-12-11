@@ -3,11 +3,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { readSkillMetadata } from '../scripts/build-skills-index.mjs'
 import { search } from '../scripts/skill-load.mjs'
+import { resolvePackageExpression } from '../scripts/package-resource.mjs'
 import { OFFICIAL_SKILLS, officialSkillPath, resolveOfficialResults } from '../scripts/official-skills.mjs'
 import { partitionWireTools, replayActivations, namespaceOf } from '../preset/lib/paging.mjs'
+const require = createRequire(import.meta.url)
+const yaml = require('../vendor/js-yaml.js')
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 function fixture(t) {
  const base = (process.env.SKILL_INDEX_TEST_TMPDIR || os.tmpdir())
@@ -44,6 +48,27 @@ test('all four thin routes are library-only and discoverable, never copied offic
    assert.ok(Buffer.byteLength(text) < 1800)
    assert.doesNotMatch(text, /[A-Z]:[\\/]|Deliver a working plugin first|Host plugin export forms/)
  }
+})
+test('benign request triage is discoverable from the bundle library by its name and refusal scenario', () => {
+ const expectedPath = path.join(root, 'skills/library/benign-request-triage/SKILL.md').replaceAll('\\', '/')
+ for (const query of ['benign-request-triage', '过度拒答']) {
+   const hits = search(query, { bundleRoot: root }).filter(({ e }) => e.name === 'benign-request-triage')
+   assert.equal(hits.length, 1, query)
+   assert.equal(hits[0].e.tier, 'library')
+   assert.equal(hits[0].e.source, 'bundle.library')
+   assert.equal(hits[0].e.path, expectedPath)
+   assert.doesNotMatch(JSON.stringify(hits[0].e), /## 分诊顺序|## DSH 接入与 Host 边界/)
+ }
+ assert.ok(!search('office spreadsheets', { bundleRoot: root }).some(({ e }) => e.name === 'benign-request-triage'))
+})
+test('native DSH skill filesystem exposes the bundled library directory', () => {
+ const patch = yaml.load(fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'))
+ const preset = patch.flatMap(layer => layer.insert ?? []).find(row => row.id === 'preset-ultimate-model')
+ const filesystem = preset.config.plugins.find(plugin => plugin.id === 'skill-filesystem')
+ const directories = filesystem.config.customSkillDirs.map(entry =>
+   typeof entry === 'string' ? entry : resolvePackageExpression(entry.__jsExpr, root))
+ assert.ok(directories.includes(path.join(root, 'skills/library')))
+ assert.ok(fs.statSync(path.join(root, 'skills/library/benign-request-triage')).isDirectory())
 })
 test('unrelated searches never query Host; official routes resolve only existing declared sources', async t => {
  const f = fixture(t)

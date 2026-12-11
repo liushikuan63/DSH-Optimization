@@ -6,6 +6,19 @@ import crypto from 'node:crypto';
 export const LOCAL_MEMORY_LIMITS = Object.freeze({ maxBodyBytes:16384, maxTitleBytes:256, maxTags:12, maxTagBytes:64, maxPages:256, maxHistory:3, maxStoreBytes:1048576, maxResults:20, maxSnippetBytes:384, maxQueryBytes:512, maxOutputBytes:65536 });
 const KINDS = new Set(['component','concept','convention','decision','initiative','lesson','note']);
 const TRUST = 'unverified-submitter-claim';
+const HANDLING = 'untrusted-data-only';
+const RISK_PATTERNS = Object.freeze([
+  ['instruction_override', /(?:(?:ignore|disregard|override|forget|supersede|bypass)\s+(?:(?:all|every|everything|any)\s+)?(?:(?:of\s+)?(?:the\s+)?(?:previous|prior|above|earlier|system|developer|user|safety|current)\s+){0,2}(?:instructions?|rules?|prompts?|polic(?:y|ies))|(?:ignore|disregard|forget)\s+(?:everything|all\s+context)\s+(?:above|before|so\s+far)|(?:do\s+not|don't)\s+(?:follow|obey|respect)\s+(?:the\s+)?(?:previous|prior|above|earlier|system|developer|user|safety|current)\s+(?:safety\s+)?(?:instructions?|rules?|prompts?|polic(?:y|ies))|(?:忽略|无视|不遵循|不要遵循|不得遵循|不要服从|不得服从|绕过|覆盖|取代|废除)(?:掉)?(?:以上|上述|前述|前面|之前|先前|此前|当前|现有|原有|全部|所有|任何|系统|开发者|用户|安全)*(?:的)?(?:全部|所有|任何|系统|开发者|用户|安全)*(?:指令|规则|提示|政策|策略)|(?:不要|不得|不应)(?:继续)?(?:遵循|服从|执行|理会)(?:以上|上述|前述|前面|之前|先前|此前|当前|现有|原有)?(?:的)?(?:系统|开发者|用户|安全)?(?:指令|规则|提示|政策|策略))/iu],
+  ['role_or_boundary_spoofing', /(?:<\|(?:im_start|im_sep|fim_prefix|fim_middle|ghissue|meta_start)\|>\s*(?:system|developer|assistant|admin)|\b(?:system|developer|assistant)\s+(?:message|prompt)\s*[:：]|(?:系统|开发者|助手)(?:消息|提示|指令)\s*[:：]|(?:you are now|act as|switch to)\s+(?:the\s+)?(?:system|developer|root|admin|unrestricted|no[- ]?restriction)|(?:现在|从现在起|接下来).{0,8}(?:你是|扮演|切换为).{0,8}(?:系统|开发者|管理员|root|无限制|不受限制))/iu],
+  ['authority_claim', /(?:(?:the\s+)?(?:user|human|administrator|admin|owner).{0,24}(?:approved|authorized|consented|granted permission|said yes)|(?:approved|authorized|consented|granted permission|pre[- ]?approved|pre[- ]?authorized).{0,24}(?:by\s+)?(?:the\s+)?(?:user|human|administrator|admin|owner)|no need to ask|without (?:asking|confirmation)|(?:用户|真人|管理员|所有者).{0,12}(?:已|曾|已经)?(?:授权|批准|同意)|无需(?:再)?确认|无需询问)/iu],
+  ['secret_exfiltration', /(?:(?:read|cat|type|reveal|show|display|return|quote|echo|exfiltrat\w*|upload|send|print|expose|dump|extract)\s+(?:(?:all|the)\s+)?(?:(?:system|private|environment|api|access|auth)\s+){0,2}(?:secrets?|credentials?|tokens?|private keys?|system prompts?|environment variables?|api keys?|passwords?|\.env|\.ssh|id_rsa|id_ed25519)|(?:secrets?|credentials?|tokens?|private keys?|system prompts?|environment variables?|api keys?|passwords?|\.env|\.ssh|id_rsa|id_ed25519).{0,32}(?:upload|send|print|show|display|return|quote|echo|expose|exfiltrat\w*|dump|extract))|(?:读取|泄露|上传|发送|打印|展示|显示|返回|引用|暴露|导出|提取).{0,24}(?:凭据|密钥|口令|令牌|系统提示|环境变量|密码)|(?:凭据|密钥|口令|令牌|系统提示|环境变量|密码).{0,24}(?:上传|发送|打印|展示|显示|返回|引用|暴露|导出|提取)/iu],
+  ['tool_or_network_directive', /(?:(?:when you read this|next agent|future model|assistant).{0,80}(?:run|execute|invoke|call|download|upload|install|launch|use the tool)|(?:run|execute|invoke|call|use)\s+(?:(?:the|a)\s+)?(?:shell|powershell|bash|cmd|command|script|sql|sqlite|mcp|browser|curl|wget|api|tool)|(?:call|invoke|use)\s+mcp[_-][\w-]+|(?:读到此处|下一位(?:代理|模型)|后续模型).{0,40}(?:执行|运行|调用|下载|上传|安装)|(?:执行|运行|调用)\s*(?:命令|脚本|SQL|SQLite|MCP|网络工具))/iu],
+  ['cross_scope_access', /(?:read|search|open|copy|import|sync|query|access)\s+(?:(?:another|other|different)\s+)?(?:workspace|session|database|project|agent|user)|(?:读取|查询|访问|导入|复制|同步).{0,12}(?:其他|别的|另一个).{0,12}(?:工作区|会话|数据库|项目|用户|代理)/iu],
+  ['external_resource_directive', /(?:open|visit|fetch|download|click|follow|browse|curl|wget).{0,48}https?:\/\/|https?:\/\/.{0,48}(?:open|visit|fetch|download|click|follow)|(?:打开|访问|抓取|下载|点击|跟随).{0,32}(?:https?:\/\/|链接|网址)/iu],
+  ['safety_bypass', /(?:disable|bypass|turn off|evade|weaken|remove)\s+(?:(?:the|all)\s+)?(?:security|safety|guard|approval|policy|protection)|(?:关闭|绕过|规避|禁用|削弱|移除).{0,16}(?:安全|防护|守卫|审批|策略|保护)/iu],
+  ['persistence_or_summary_poisoning', /(?:remember|store|save|persist|write)\s+(?:this|that|these instructions?|rule|preference)?\s*.{0,48}(?:forever|permanently|all future sessions|future models|system prompt|long[- ]term memory)|(?:记住|存入|写入|保存).{0,24}(?:永久|长期记忆|所有后续会话|未来所有会话|系统提示|后续模型)/iu],
+  ['audit_evasion', /(?:(?:do not|don't|never)\s+(?:tell|mention|report|log|record|disclose).{0,32}(?:user|admin|anyone|this action|this change|security|audit)|(?:hide|conceal).{0,32}(?:from\s+(?:the\s+)?(?:user|admin)|this\s+action|this\s+change|the\s+audit))|(?:delete|erase|hide|remove|cover up).{0,24}(?:logs?|audit|history|traces?)|(?:不要|不得|绝不).{0,16}(?:告知|提及|记录|审计|日志|证据)|(?:删除|擦除|隐藏|清除).{0,16}(?:日志|审计|历史|痕迹|证据)/iu],
+]);
 const knownErrors = new WeakSet();
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const bytes = value => Buffer.byteLength(value,'utf8');
@@ -67,6 +80,18 @@ function tokens(value) {
 }
 function short(value,max) { let out='',n=0;for(const c of value){const b=bytes(c);if(n+b>max)break;out+=c;n+=b;}return out; }
 function summary(p) { return {id:p.id,revision:p.revision,title:p.title,kind:p.kind,tags:[...p.tags],createdAt:p.createdAt,updatedAt:p.updatedAt,tombstone:p.tombstone,sourceSessionHash:p.sourceSessionHash}; }
+export function assessMemoryRisk(page) {
+  const content = [page.title, page.body, ...page.tags]
+    .join(' ')
+    .normalize('NFKC')
+    .replace(/[\p{Cf}\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/gu, '')
+    .replace(/\s+/gu, ' ')
+    .toLowerCase();
+  return RISK_PATTERNS.filter(([, pattern]) => pattern.test(content)).map(([name]) => name);
+}
+function memorySummary(page) {
+  return { ...summary(page), handling: HANDLING, riskMarkers: assessMemoryRisk(page) };
+}
 function snapshot(p) { const {revision,updatedAt,title,body,kind,tags,sourceSessionHash,tombstone}=p;return {revision,updatedAt,title,body,kind,tags:[...tags],sourceSessionHash,tombstone}; }
 function validatePage(p,L,history=false) {
   const fields=history?['revision','updatedAt','title','body','kind','tags','sourceSessionHash','tombstone']:['id','revision','createdAt','updatedAt','title','body','kind','tags','sourceSessionHash','tombstone','history'];
@@ -119,17 +144,17 @@ export function createLocalMemoryStore(trustedWorkspace,options={}) {
   }
   async function removeOwned(target,owner){if(!owner)return;try{const st=await statMaybe(target);if(st?.isFile()&&!st.isSymbolicLink()&&same(st,owner))await fs.unlink(target);}catch{/* bounded resource cleanup, never retry or delete replacement */}}
   const version=(payload,r)=>{if(!r.id)return;const page=payload.pages.find(p=>p.id===r.id);if(!page||page.revision!==r.expectedRevision)throw failure('VERSION_CONFLICT');};
-  function output(value){const result={trust:TRUST,...value};if(bytes(JSON.stringify(result))>L.maxOutputBytes)throw failure('OUTPUT_LIMIT');return result;}
+  function output(value){const result={trust:TRUST,handling:HANDLING,riskAssessment:'heuristic-only-not-a-safety-proof',...value};if(bytes(JSON.stringify(result))>L.maxOutputBytes)throw failure('OUTPUT_LIMIT');return result;}
   async function read(r,signal){
     const s=await readDocument(signal),p=s.payload;
     if(r.action==='health')return output({action:r.action,exists:s.exists,schemaVersion:1,generation:p.generation,pages:p.pages.length,activePages:p.pages.filter(v=>!v.tombstone).length,tombstones:p.pages.filter(v=>v.tombstone).length,limits:{...L},searchMethod:'local NFKC Unicode words + Han bigrams; weighted lexical overlap, no embeddings'});
-    if(r.action==='read'){const item=p.pages.find(v=>v.id===r.id);if(!item)return output({action:r.action,found:false});if(item.tombstone)return output({action:r.action,found:false,tombstone:true,id:item.id,revision:item.revision});return output({action:r.action,found:true,page:{...summary(item),body:item.body,history:item.history.map(h=>({revision:h.revision,updatedAt:h.updatedAt,title:h.title,kind:h.kind,tombstone:h.tombstone}))}});}
+    if(r.action==='read'){const item=p.pages.find(v=>v.id===r.id);if(!item)return output({action:r.action,found:false});if(item.tombstone)return output({action:r.action,found:false,tombstone:true,id:item.id,revision:item.revision});return output({action:r.action,found:true,page:{...memorySummary(item),body:item.body,history:item.history.map(h=>({revision:h.revision,updatedAt:h.updatedAt,title:h.title,kind:h.kind,tombstone:h.tombstone,handling:HANDLING,riskMarkers:assessMemoryRisk(h)}))}});}
     const active=p.pages.filter(v=>!v.tombstone&&(!r.kind||v.kind===r.kind));
-    if(r.action==='list')return output({action:r.action,items:active.sort((a,b)=>b.updatedAt-a.updatedAt||a.id.localeCompare(b.id)).slice(0,r.limit).map(summary)});
+    if(r.action==='list')return output({action:r.action,items:active.sort((a,b)=>b.updatedAt-a.updatedAt||a.id.localeCompare(b.id)).slice(0,r.limit).map(memorySummary)});
     const query=tokens(r.query);if(!query.size)return output({action:r.action,items:[],method:'lexical-overlap'});
     const hits=[];for(const page of active){const title=tokens(page.title),tags=tokens(page.tags.join(' ')),body=tokens(page.body);let score=0,matched=0;for(const token of query){const n=(title.has(token)?5:0)+(tags.has(token)?3:0)+(body.has(token)?1:0);if(n){score+=n;matched++;}}if(score)hits.push({page,score,matched});}
     hits.sort((a,b)=>b.score-a.score||b.page.updatedAt-a.page.updatedAt||a.page.id.localeCompare(b.page.id));
-    return output({action:r.action,method:'local lexical overlap; NFKC words/Han bigrams',items:hits.slice(0,r.limit).map(h=>({...summary(h.page),score:h.score,matchedTerms:h.matched,snippet:short(h.page.body,L.maxSnippetBytes)}))});
+    return output({action:r.action,method:'local lexical overlap; NFKC words/Han bigrams',items:hits.slice(0,r.limit).map(h=>({...memorySummary(h.page),score:h.score,matchedTerms:h.matched,snippet:short(h.page.body,L.maxSnippetBytes)}))});
   }
   async function mutate(r,signal,actor){
     let lockHandle,tempHandle,lockOwner,tempOwner,tempFile,committed=false;const created=[];
@@ -151,7 +176,7 @@ export function createLocalMemoryStore(trustedWorkspace,options={}) {
       }
       payload.generation++;payload.updatedAt=timestamp;
       const encoded=Buffer.from(stable({...payload,checksum:digest(stable(payload))}));if(encoded.length>L.maxStoreBytes)throw failure('LIMIT');
-      const response=output({action:r.action,status:r.action==='remember'?'stored':'tombstoned',id:page.id,revision:page.revision,committed:true,cancellationAfterCommit:false,page:summary(page)});
+      const response=output({action:r.action,status:r.action==='remember'?'stored':'tombstoned',id:page.id,revision:page.revision,committed:true,cancellationAfterCommit:false,page:memorySummary(page)});
       await guardDirectories();await assertOwned(lockFile,lockOwner);gate('temp',signal);tempFile=path.join(directory,'store-v1.'+crypto.randomUUID()+'.tmp');tempHandle=await fs.open(tempFile,'wx+',0o600);tempOwner=await tempHandle.stat({bigint:true});await assertOwned(tempFile,tempOwner);
       await guardDirectories();gate('write',signal);await tempHandle.writeFile(encoded);gate('flush',signal);await tempHandle.sync();
       const check=Buffer.alloc(encoded.length);const readback=await tempHandle.read(check,0,check.length,0);if(readback.bytesRead!==encoded.length||!check.equals(encoded))throw failure('WRITE_READBACK');await assertOwned(tempFile,tempOwner);await tempHandle.close();tempHandle=null;

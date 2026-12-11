@@ -4,11 +4,11 @@
 
 推荐先用完整分享包，安装插件后再按需选择通用工作规则。本指南仅使用本包实际提供的入口，不安装DSH本体、模型账号、MCP或Qoder组件。
 
-需要 **Node.js 22+** 和可运行的 DSH Host。Ultimate-Model 1.5.3 按实际宿主接口选择分页；上下文检查点要求 Host 提供 `systemPrompt.context({ name, order, required, text })`。已核实环境为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5，这不是最低版本声明。旧 Host 缺少该 API 时检查点保持不可用且关键写操作门禁关闭。更新到未知 Host 后先用独立 profile 核验模式、工具与检查点。参见[本版验收](acceptance-1.1.3.md)。
+需要 **Node.js 22+** 和可运行的 DSH Host。候选 Ultimate-Model 1.5.4 按实际宿主接口选择分页；上下文检查点要求 Host 提供 `systemPrompt.context({ name, order, required, text })`。已核实环境为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5，这不是最低版本声明。旧 Host 缺少该 API 时检查点保持不可用且关键写操作门禁关闭。新候选和未知 Host 先在独立 profile 核验模式、工具与检查点；当前候选尚未发布，详见[候选验收](acceptance-1.1.4.md)。
 
 ## 1. 选包、校验和放置
 
-从[本版Release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3)下载 `DSH-Optimization-1.1.3.zip` 和同名 `.zip.sha256`。只需要预设的用户可选独立 `Ultimate-Model-1.5.3.zip`；独立包没有根目录的通用工作规则安装器和本指南，安装步骤沿用包内README/INSTALL-AI。
+固定 v1.1.4 候选的完整包与独立组件已经验收，但公开发布仍待协同。当前已发布版本请从 [v1.1.3](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3) 获取 `DSH-Optimization-1.1.3.zip` 和同名 `.zip.sha256`。只需要预设时可选独立 `Ultimate-Model-1.5.3.zip`；独立包没有根目录通用工作规则安装器和本指南，安装步骤沿用包内 README/INSTALL-AI。静态检查不替代在独立目标 profile 通过官方管理器实装。
 
 Windows PowerShell可在下载目录执行：
 
