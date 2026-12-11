@@ -6,6 +6,8 @@ Qoder-Optimization v0.0.30 方法适配来源：<https://github.com/liushikuan63
 
 包内 js-yaml 沿 MIT 许可，见 [js-yaml 许可](packages/ultimate-model/vendor/LICENSE.js-yaml)。预设、分页来源见 [分页来源声明](packages/ultimate-model/preset/lib/NOTICE)。引用的官方 DSH、第三方插件与服务均不随本仓库重新许可，不暗示官方背书。
 
+DSH 1.1.4 的误拒分诊和修复分诊适配自 Qoder-Optimization 提交 `150c86a1d099911ccb38c83b002cee8ce2d2890d`。The two on-demand triage skills adapt MIT-licensed Qoder material, copyright (c) 2026 liushikuan63. The standalone plugin retains both source pointers, file hashes and the full license. [组件来源与 MIT 声明 / Component sources and notice](packages/ultimate-model/SOURCES.md)
+
 ## billion-context 兼容修复 / Compatibility repair
 
 本分享包的可选状态接口修复工具使用了已安装 `billion-context@0.1.212` 的响应头构造逻辑，原作者为 ranxianglei，来源：[billion-context](https://github.com/ranxianglei/billion-context)。完整第三方包及其 acp-kernel 未随此工具重新分发；用户没有安装该组件时无需安装或使用本修复工具。修复仅接受文档所列的精确已审前像，不将本机安装字节冒称为重新核验过的所有官方发行版本。

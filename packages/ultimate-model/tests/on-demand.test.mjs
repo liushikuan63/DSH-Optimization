@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
+import { apply as applyMode } from '@local/ultimate-model'
 import { readSkillMetadata } from '../scripts/build-skills-index.mjs'
 import { search } from '../scripts/skill-load.mjs'
 import { resolvePackageExpression } from '../scripts/package-resource.mjs'
@@ -60,6 +61,33 @@ test('benign request triage is discoverable from the bundle library by its name 
    assert.doesNotMatch(JSON.stringify(hits[0].e), /## 分诊顺序|## DSH 接入与 Host 边界/)
  }
  assert.ok(!search('office spreadsheets', { bundleRoot: root }).some(({ e }) => e.name === 'benign-request-triage'))
+})
+test('the selected mode returns the repair contract for repair questions and keeps adjacent routes distinct', async t => {
+ const tools = new Map()
+ applyMode({
+   effect(setup) { const dispose = setup(); t.after(dispose); return dispose },
+   tools: { register(tool) { tools.set(tool.name, tool); return () => tools.delete(tool.name) } },
+ })
+ const tool = tools.get('jizhi_skill_search')
+ assert.ok(tool)
+ const expectedPath = path.join(root, 'skills/library/repair-contract/SKILL.md').replaceAll('\\', '/')
+ for (const query of ['repair-contract', '这是症状还是根因，决定改多大范围', '这个 bug 该先止血还是修根因，给我三个方案', '同一模块反复打补丁，帮我做重构评估', 'repair triage']) {
+   const { text } = await tool.execute({ query }, {})
+   const [name, file] = text.split('\n')
+   assert.equal(name, 'repair-contract [library] source=bundle.library', query)
+   assert.equal(file, expectedPath)
+   assert.doesNotMatch(text, /^## /m, 'search returns metadata before an explicit body read')
+   assert.match(fs.readFileSync(file, 'utf8'), /## English/)
+ }
+ for (const [query, neighbor] of [['过度拒答', 'benign-request-triage'], ['对话任务自测', 'verify-before-claim'], ['ship-clean-pr', 'ship-clean-pr']]) {
+   const { text } = await tool.execute({ query }, {})
+   assert.ok(text.startsWith(neighbor + ' ['), query)
+   assert.doesNotMatch(text, /^repair-contract \[/m, query)
+ }
+ for (const query of ['只读评审，不改实现', 'review this diff', '发布这个现成的安装包']) {
+   const { text } = await tool.execute({ query }, {})
+   assert.doesNotMatch(text, /^repair-contract \[/m, query)
+ }
 })
 test('native DSH skill filesystem exposes the bundled library directory', () => {
  const patch = yaml.load(fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'))

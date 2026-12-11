@@ -1,6 +1,6 @@
 # 部署、升级与恢复
 
-固定候选分享包 1.1.4 内含 Ultimate-Model 1.5.4，保留 `ultimate-model` ID。本候选为本地知识检索增加不可信数据提示和有限风险标记，并提供双语记忆生命周期审查技能。两个 ZIP 均由固定提交构建，并通过独立归档、成员和哈希检查。公开发布仍待协同完成。标记是启发式提示；Host 需单独核验工具执行权限、内部 SQLite 写入和自动摘要接线，不能从该组件推断这些宿主路径受保护。已核实的 Host/API 基线仍为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5，不声明最低兼容版本。官方管理器实装与运行模型采用未验收。源码范围见[候选验收](acceptance-1.1.4.md)；[1.1.3](acceptance-1.1.3.md)与更早报告只归属各自原版产物。
+分享包 1.1.4 内含 Ultimate-Model 1.5.4，沿用 `ultimate-model` ID。两个 ZIP 随同一固定提交交付，按发布页的构建记录和 SHA256 识别具体字节。选用模式后，可用 `jizhi_skill_search` 查询 `repair triage`，读取返回的 `skills/library/repair-contract/SKILL.md`，用“过度拒答”查询相邻分诊。记忆召回的风险标记是启发式提示，宿主内部 SQLite 和自动摘要需要独立验证。已核实的 Host/API 基线为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5。当前版本的官方管理器实装与模型采用待验。[1.1.4 验收](acceptance-1.1.4.md) · [1.1.3 历史验收](acceptance-1.1.3.md)
 
 [English](en/deployment.md) | 简体中文
 

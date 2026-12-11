@@ -35,6 +35,7 @@ Requirements: Node.js 22+ and a working DSH Host. The package declares `engines.
 - **持续学习**：经验模块随选择该模式启用，按工作区隔离、去重、有界保存并按需召回；派发成功事实、明确反馈与待评估候选区分，语义教训仍待审。详见 [持续学习入口](skills/core/experience-loop/SKILL.md)。安全、权限、凭据、模型及MCP访问范围不自动改写；代码型升级仍需验证与适当授权。
 - **记忆投毒防护**：本地知识结果标为 `untrusted-data-only`，提供有限指令覆盖、伪造角色/消息边界、越权授权、秘密外传、工具/网络和安全绕过风险标记；无标记不等于安全。审查、跨来源导入与陈旧/冲突知识沿用 [memory-security](skills/library/memory-security/SKILL.md)，不自动采集/导入或改变 Host 自动摘要路径。
 - **过度拒答分诊**：仅在敏感词误拒疑虑、改写要求或双用途边界不清时，按需读取 [benign-request-triage](skills/library/benign-request-triage/SKILL.md)。DSH 入口沿用 `jizhi_skill_search` 后显式 read；离线备用 `skill-load.mjs --bundle-root` 只返回本包技能元数据和路径。分享包没有拒答事件回调、分类器或常驻分诊 hook，不能覆盖 DSH Host 或平台策略；实际 Host 注入和模型自动触发未由这些静态/fixture 检查证明。
+- 缺陷复发、需要决定恢复或修复范围时，可通过 `jizhi_skill_search` 查询“症状还是根因”或 `repair triage`，再读取候选正文。For recurrent failures, use the returned path to check recovery authorization, affected callers and system-level evidence. [修复分诊 / Repair triage](skills/library/repair-contract/SKILL.md)
 - **防压缩**：自动回合快照＋里程碑结构化 save＋恢复指针；restore 对比真实文件 SHA，历史数据不提供授权、取消不复活。已知检查点未恢复前阻止语义覆盖与明确关键写路径。无公开等待式压缩前hook，不承诺零损失；见 [恢复指南](RESTORE.md)。
 - **hooks/兼容插件**：源码在包内；默认不注册旧进程桥，不叠加自动续跑链，也不启用超时自动选择。Goal/Plan使用宿主能力。历史代理是 [提示资产](agents)，不是已注册新代理。
 
@@ -43,6 +44,7 @@ Requirements: Node.js 22+ and a working DSH Host. The package declares `engines.
 ```text
 node scripts/selfcheck.mjs
 node scripts/skill-load.mjs --bundle-root . benign-request-triage
+node scripts/skill-load.mjs --bundle-root . "repair triage"
 node scripts/skill-load.mjs --bundle-root . office
 ```
 

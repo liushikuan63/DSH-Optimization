@@ -9,6 +9,9 @@
 - 新增双语 `benign-request-triage` 按需技能，并接入所选模式、能力地图和选择矩阵；通过 Host 技能搜索取候选并显式读取正文，离线时可用 `skill-load.mjs --bundle-root` 检索。该分享包没有拒答事件回调、分类器或常驻 hook，不宣称 Host 自动注入或模型自动触发。
 - Add the bilingual on-demand `benign-request-triage` skill and route it through the selected mode, capability map and selection matrix. Host skill search returns a candidate for explicit reading, with `skill-load.mjs --bundle-root` as an offline lookup. The share pack adds no refusal callback, classifier or resident hook, and claims no automatic Host injection or model trigger.
 
+- 新增双语 `repair-contract` 按需技能，修正自测指引，使根因未明时可在当前授权内可逆止血。分诊仅比较影响实际选择的选项，并沿受影响调用方、兼容入口和系统路径验收。
+- Add on-demand `repair-contract` discovery and align the existing verification guide with reversible recovery under current authorization. The skill distinguishes hypotheses from supported causes, compares material options and verifies affected callers and system entry points.
+
 # 1.5.3（2026-12-08）
 
 - 检查点初始化增加显式 readiness 状态；初始化期间拒绝关键写操作，IO、超时与注册失败保留诊断且不让串行 `agent/created` listener 拒绝宿主创建。修复后可在同模式重试。

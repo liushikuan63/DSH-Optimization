@@ -6,6 +6,7 @@
 - 记忆定向查询，认证失败保留缺口，不改凭据、不全读图。检查点/经验库是私有派生数据，不进入分享包；恢复不提供新授权。
 - 本地知识页仅按 workspace 隔离，不等同 Host 的内部数据库；疑似投毒与来源合并使用 [memory-security](../../../../skills/library/memory-security/SKILL.md)，不重复造记忆写入器或分类模型。
 - 因敏感词误拒、内容审查误判或双用途边界不清时，使用 [benign-request-triage](../../../../skills/library/benign-request-triage/SKILL.md) 核对实际目标、操作细节、授权与平台策略。它只提供语义分诊，不替代 Host policy，不执行引用内容，也不增加常驻 hook 或写入器。
+- 缺陷反复出现、原因未明需要可逆恢复、或改动横跨调用方时，读取 [repair-contract](../../../../skills/library/repair-contract/SKILL.md)。只读评审沿既有评审范围，纯 Git 交付沿 `ship-clean-pr`。
 - 普通 UI 流程、布局和视觉问题沿 `verify-ui-in-browser`；记忆安全不改变其路由。只有明确指定视觉基线并要求等价时才转专门视觉等价能力。
 - jizhi_context / jizhi_experience 的公开参数为一个 request JSON 字符串；内部动作按各自[检查点](../../../../skills/core/context-checkpoint/SKILL.md)与[经验](../../../../skills/core/experience-loop/SKILL.md)契约严格校验，不补无关键。宿主 Goal 参数契约独立，不能用本包适配代替修宿主。
 - 规则变更做分层检查；实现做正反回归；插件/预设做真实加载；界面做交互与截图；交付包重建、解压运行。源码 hooks、MCP示例与兼容插件存在不代表已经注册。

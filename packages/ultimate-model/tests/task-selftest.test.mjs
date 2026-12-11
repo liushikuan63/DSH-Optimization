@@ -170,6 +170,8 @@ test('existing skill discovery and adaptive checkpoint documentation remain conn
   const source = await fs.readFile(path.join(root, 'skills/core/verify-before-claim/references/task-selftest.md'), 'utf8')
   assert.match(source, /## 入口：先按任务与风险分流/)
   assert.match(source, /## 循环控制：证据决定下一格/)
+  assert.match(source, /\[修复分诊\]\([^)]*repair-contract\/SKILL\.md\)/)
+  assert.doesNotMatch(source, /根因未明不进入修复|只有证据支持根因后才修改/)
   const names = ['声明核对', '分层取证', '隔离变量', '正负对照', '最小修复', '回归验证']
   let previous = -1
   for (let i = 0; i < names.length; i++) {

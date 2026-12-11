@@ -26,6 +26,8 @@
 
 按需发现及语义选择见[能力选择](../packages/ultimate-model/skills/core/skill-router/references/capability-selection.md)，具体流程见[插件能力入口](../packages/ultimate-model/README.md)。
 
+例如，问“这是症状还是根因，决定改多大范围”时，所选模式可用 `jizhi_skill_search` 提取 `repair-contract` 路径并读取正文。先列出已知原因和仍需证实的环节，按当前授权实施可逆恢复，再用原失败入口、相邻正常样例和受影响调用方验收。[修复分诊](../packages/ultimate-model/skills/library/repair-contract/SKILL.md)
+
 ## 提示词与需求：保留目标，澄清关键缺口
 
 > 保留我的目标和限制，先核实项目能查到的事实。若需求存在会影响正确性、成本或范围的缺口，给出最少必要问题及推荐理由；其余按现有项目习惯推进。复杂实现先整理完成条件，不把每个常规可逆选择都变成审批。

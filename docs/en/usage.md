@@ -26,6 +26,8 @@ A path returned by `jizhi_skill_search` must actually be read before the skill b
 
 See [capability selection](../../packages/ultimate-model/skills/core/skill-router/references/capability-selection.md) for discovery and semantic selection, and the [plugin capability entry points](../../packages/ultimate-model/README.md) for the concrete workflow.
 
+For a recurring bug, query `jizhi_skill_search` with `repair triage` and read the returned `repair-contract` path. State the evidence for the cause and what is still uncertain. When authorized, verify a reversible recovery and exercise the original failure, an adjacent working case and affected callers. [Repair triage](../../packages/ultimate-model/skills/library/repair-contract/SKILL.md)
+
 ## Prompts and requirements: preserve the goal and clarify critical gaps
 
 > Keep my goal and constraints intact. First verify the facts that the project can answer. If a requirement gap would affect correctness, cost, or scope, ask the fewest necessary questions and explain your recommendation. Otherwise, follow the project's existing conventions and continue. For complex implementation, establish completion conditions first; do not turn every normal reversible choice into another approval step.

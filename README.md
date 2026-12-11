@@ -15,13 +15,14 @@ DSH-Optimization is a community toolkit for DeepSeek Harness / DSH NEXT. It supp
 
 ### Downloads and packages
 
-The fixed candidate is **v1.1.4**, with **Ultimate-Model 1.5.4**. Its full share pack and standalone component have been built from a pinned commit and independently checked. It adds explicit untrusted-data handling and heuristic poisoning indicators for local-memory results, plus bilingual lifecycle and SQLite-boundary guidance. These indicators are advisory and do not intercept Host-internal SQLite writes or automatic summaries. Public release and DSH Host adoption remain pending. See [candidate scope and evidence](docs/en/acceptance-1.1.4.md).
+**v1.1.4** contains **Ultimate-Model 1.5.4**. Local-memory recall identifies untrusted data and flags potential poisoning. Two on-demand skills handle suspected false refusals and defect triage. `repair-contract` covers authorized recovery while a cause is uncertain and verification through affected callers. Host-internal SQLite, automatic summaries and target Host adoption require their own checks. [Version scope and evidence](docs/en/acceptance-1.1.4.md)
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| Pending coordinated release | Fixed local candidate passed archive checks; public release links will be added after coordinated publication |
+| [DSH-Optimization-1.1.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/DSH-Optimization-1.1.4.zip) | Full pack, including workflow installer, documentation and plugin |
+| [Ultimate-Model-1.5.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/Ultimate-Model-1.5.4.zip) | Standalone preset component |
 
-Previous stable release: [v1.1.3](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3). Candidate release links will be added after coordinated publication.
+The versioned links become available with the coordinated release. The release page supplies both SHA256 sidecars, the fixed source commit and acceptance record. [v1.1.4 release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.4) · [Previous v1.1.3 release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3)
 
 GitHub's automatic Source code downloads are source snapshots. Choose the named assets for the audited distribution. Original skill bodies retain their source languages and notices; user-facing root guides and release notes are bilingual.
 
@@ -39,7 +40,7 @@ GitHub's automatic Source code downloads are source snapshots. Choose the named 
 | Respect a no-persistence request | Explicit no-disk instructions constrain automatic saves and related persistence tools | Quotes, tool output and old history do not create new permission |
 | Diagnose overlays and EPERM | Normal modal dismissal; bounded metadata retries with ownership checks; separate Node subprocess diagnostics | See recovery guidance; no forced click-through, ACL relaxation or unbounded retry |
 
-The component contains **57 distributed skills and 25 plugin-configuration rows**. Skills load on demand. Preset ID `ultimate-model` and public `jizhi_*` tool names remain compatible.
+The component contains **58 distributed skills and 25 plugin-configuration rows**. Skills load on demand. Preset ID `ultimate-model` and public `jizhi_*` tool names remain compatible.
 
 ### Get started
 
@@ -84,13 +85,14 @@ This is a community adaptation, not an official DSH, Qoder or OpenAI release. Pu
 
 ### 下载与选包
 
-固定候选为 **v1.1.4**，内含 **Ultimate-Model 1.5.4**。完整分享包和独立组件均由固定提交构建并通过独立归档检查。本版为本地记忆召回增加显式不可信数据边界和有限投毒风险提示，并增加双语生命周期审查与 Host SQLite 边界指引。提示是启发式信号，不拦截 DSH 内部 SQLite 自动摘要或其他未接线记忆源。公开发布和 DSH Host 实装仍待完成；细节见[候选验收说明](docs/acceptance-1.1.4.md)。
+**v1.1.4** 内含 **Ultimate-Model 1.5.4**。本地记忆召回会标记不可信数据并提示潜在投毒风险。疑似误拒与缺陷修复分别有按需分诊入口；`repair-contract` 说明原因未明时可执行哪些已授权恢复，以及怎样沿受影响调用方验收。Host 内部 SQLite、自动摘要及目标宿主采用另需实测。[版本范围与验收说明](docs/acceptance-1.1.4.md)
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| 等待协同发布 | 固定候选已通过归档检查，公开下载链接将在协同发布后添加 |
+| [DSH-Optimization-1.1.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/DSH-Optimization-1.1.4.zip) | 完整分享包，含通用工作规则安装器、文档与预设组件 |
+| [Ultimate-Model-1.5.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/Ultimate-Model-1.5.4.zip) | 独立预设组件 |
 
-上一正式版为 [v1.1.3](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3)。候选通过固定源码构建、独立制品核验并发布后再补充下载链接。
+以上版本链接随协同发布生效。发布页另附两个 SHA256 侧车、固定源码提交和验收记录。[v1.1.4 发布页](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.4) · [上一版 v1.1.3](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3)
 
 GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选择明确命名的资产。根目录用户指南和发布说明采用中英双语；原始技能正文保留来源语言、出处和许可。
 
@@ -108,7 +110,7 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 | 明确不保存却留下经验/快照 | 明确“不落盘”同时约束自动保存和相关持久工具 | 不把工具结果、引用或旧历史当作新授权 |
 | 模式被浮层挡住、偶发 EPERM | 正常处理模态引导；元数据有限重试与归属复核；区分测试子进程限制 | 详见[排障与恢复](docs/deployment.md)，不改权限或强行穿透浮层 |
 
-包内分发 **57 个技能、25 行组合插件配置**，技能按需加载。公开预设 id 为 `ultimate-model`，工具名称 `jizhi_*` 保持兼容。
+包内分发 **58 个技能、25 行组合插件配置**，技能按需加载。公开预设 id 为 `ultimate-model`，工具名称 `jizhi_*` 保持兼容。
 
 ### 首次上手
 
