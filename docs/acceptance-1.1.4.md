@@ -15,7 +15,7 @@
 - 本组件 `local_memory` 只使用工作区隔离 JSON 文件。它不接入 DSH Host 内部 Node.js SQLite、原生摘要写入、其他插件或模型内部记忆。因此这些路径未由本补强拦截，也未读取或修改任何活动 SQLite/WAL 数据。
 - 当前 JSON 实现没有 TTL、自动陈旧判定、审核隔离状态或跨来源溯源字段。来源/时间/适用范围的复核由技能指导完成。忘记操作是墓碑，不是物理擦除；有界历史可能继续保留旧正文。
 - 插件公开动作为 `health/list/search/read/remember/forget`。归档导入、恢复和隔离操作须按各存储的既有工具与授权处理，本插件公开接口没有这些动作。Host 内部自动摘要、SQLite 恢复、第三方插件写入和模型采用均待对应环境验收。
-- 新增安全指导为独立撰写，外部参考为 OWASP LLM Prompt Injection Prevention Cheat Sheet，来源与适配边界记于 `packages/ultimate-model/SOURCES.md`。没有复制第三方技能或代码，既有包许可边界不变。
+- 记忆安全指导独立撰写，参考 OWASP LLM Prompt Injection Prevention Cheat Sheet。两项分诊技能适配自 Qoder 固定提交 `150c86a1d099911ccb38c83b002cee8ce2d2890d`，保留上游 MIT 声明。原文 SHA256、来源和适配边界记于 `packages/ultimate-model/SOURCES.md`，原包与其他第三方内容各自保留许可边界。
 - 工作区内同一目录的不同会话可共享这套 JSON 知识页；`sourceSessionHash` 是来源线索，不提供逐会话访问控制或认证。界面普通交互、布局与美观沿既有 UI 验收；本技能不接管视觉等价路由。
 
 ## 候选资产清单
@@ -43,8 +43,9 @@
 | 包内哈希清单 | `FILES.sha256` 覆盖 224 个分发文件。用 `node scripts/build-manifest.mjs --check` 复核 |
 | 便携资源及分诊检索 | `node materialize.mjs --check` 验证 10 条路径，`node scripts/skill-load.mjs --bundle-root . "过度拒答"` 命中 `benign-request-triage` |
 | 固定源码与制品 | 固定 commit 与包 SHA/字节数/成员数见仓库外不可变构建记录；完整包与独立插件 ZIP 均独立解压并逐项对照 Git commit 文件、成员集合和 SHA256 |
-| 独立插件隔离准备 | 从解压后的插件 ZIP 运行 `node scripts/prepare-install.mjs --tests`，核对自检、资源物化和 ESM 包导出；未调用 Host 管理器 |
-| DSH 官方 `plugin_manager` 隔离安装及启动 | 未执行。当前环境没有可调用的官方管理器、DSH CLI 或运行宿主，需在兼容 DSH profile 中验收 |
+| 独立插件隔离准备 | 从解压后的插件 ZIP 新建准备副本，运行 `node scripts/prepare-install.mjs --tests`，核对自检、资源物化、实际 ESM 包导出与修复分诊搜索。原始解压目录保留归档字节 |
+| DSH 官方管理器隔离安装及状态读回 | DSH CLI 与 `@deepseek-ai/dsh-plugin-manager` 0.2.1-rc.3，在全新隔离 HOME/profile 中通过 `profile-boot.runProfile` 启动最小 Cordis Host，调用真实 `pluginManager.installBundle`。进程与离线 pnpm 均退出 0；`listBundles` 读回 1.5.4、installed/enabled，manifest 选择与链接真实路径一致，技能正文可读 |
+| 完整预设启动与会话采用 | 管理器返回 `application=restart-required`、`restartReason=no-hmr`，warnings 与 pendingBuilds 均为空。上述最小 Host 完成安装和保存状态读回，完整预设重启、当前会话工具与检查点、模型采用仍待兼容 Host 验收 |
 | DSH 内部 SQLite、WAL、宿主自动摘要 | 未读取、未改写、未实测；不在本插件接线范围 |
 | 宿主实际工具投递和模型是否遵守不可信标记 | 未实测；技能与提示词存在不证明模型采用 |
 
@@ -60,7 +61,7 @@ node scripts/skill-load.mjs --bundle-root . "过度拒答"
 node scripts/skill-load.mjs --bundle-root . "repair triage"
 ```
 
-完整候选自检在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行。`SKILL_INDEX_TEST_TMPDIR` 仅在测试进程中指向用户 Home 外的任务临时目录。原始日志保存在本机交付证据目录。
+完整候选自检在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行。`SKILL_INDEX_TEST_TMPDIR` 仅在测试进程中指向用户 Home 外的任务临时目录。官方管理器探针使用全新 DSH_HOME、USERPROFILE、APPDATA、LOCALAPPDATA、缓存和临时目录，禁用遥测并使用离线 pnpm。探针退出时正常关闭其独占 Host。原始日志与命令、退出码、源码和包 SHA 关联记录保存在本机交付证据目录。
 
 ## 决策与回退
 

@@ -15,7 +15,7 @@ Candidate pack **1.1.4** contains Ultimate-Model **1.5.4** and retains the `ulti
 - The component's `local_memory` uses only workspace-scoped JSON files. It is not connected to DSH Host-internal Node.js SQLite, native summary writes, other plugins or model-internal memory. Those paths are outside this patch's interception and were not read or modified. No active SQLite/WAL data was accessed.
 - The current JSON store has no TTL, automatic stale-state detector, review-quarantine state or cross-source provenance fields. The skill guides source/time/scope revalidation. Forget creates a tombstone, not physical erasure, and bounded history may retain previous text.
 - The public actions are `health/list/search/read/remember/forget`. Archive import, restore and quarantine use the relevant store's existing tools and authorization. This plugin exposes no such actions. Host automatic summaries, SQLite recovery, third-party plugin writes and model adoption require acceptance in their corresponding environments.
-- New security guidance is independently written. OWASP's LLM Prompt Injection Prevention Cheat Sheet is listed as a conceptual reference with adaptation boundaries in `packages/ultimate-model/SOURCES.md`. No third-party skill or code was copied, and existing package licensing boundaries remain unchanged.
+- Memory-security guidance is independently written with OWASP's LLM Prompt Injection Prevention Cheat Sheet as a conceptual reference. The two triage skills adapt Qoder commit `150c86a1d099911ccb38c83b002cee8ce2d2890d` and retain its MIT notice. `packages/ultimate-model/SOURCES.md` records upstream hashes, sources and adaptation boundaries. The original bundle and other third-party content retain their respective license scopes.
 - Sessions sharing the same workspace directory can read the same JSON knowledge pages. `sourceSessionHash` is provenance metadata, not per-session access control or authentication. Ordinary UI interactions, layout and aesthetics stay on existing UI acceptance paths. This skill does not take over visual-equivalence routing.
 
 ## Candidate asset inventory
@@ -43,8 +43,9 @@ Candidate pack **1.1.4** contains Ultimate-Model **1.5.4** and retains the `ulti
 | Package hash manifest | `FILES.sha256` covers 224 distributed files. Verify with `node scripts/build-manifest.mjs --check` |
 | Portable resources and triage lookup | `node materialize.mjs --check` validated 10 paths. `node scripts/skill-load.mjs --bundle-root . "过度拒答"` found `benign-request-triage` |
 | Fixed source and artifacts | Pinned commit and package SHA/size/member count are recorded in the immutable build record outside the repository. Both ZIPs were independently extracted and checked against the commit's file bytes, member set and SHA256 |
-| Isolated standalone preparation | Ran `node scripts/prepare-install.mjs --tests` from the extracted plugin ZIP and checked its selfcheck, materialized resources and ESM package export. The Host manager was not called |
-| Isolated DSH official `plugin_manager` installation and startup | Not performed. The current environment has no callable official manager, DSH CLI or running Host. Acceptance requires a compatible DSH profile |
+| Isolated standalone preparation | Created a preparation copy from the extracted plugin ZIP and ran `node scripts/prepare-install.mjs --tests`. Checks covered selfcheck, materialized resources, actual ESM package exports and repair-triage search. The original extraction retains archive bytes |
+| Official DSH manager installation and state readback | DSH CLI and `@deepseek-ai/dsh-plugin-manager` 0.2.1-rc.3 ran a minimal Cordis Host through `profile-boot.runProfile` in a fresh isolated HOME/profile. The real `pluginManager.installBundle` call and offline pnpm exited 0. `listBundles` reported 1.5.4 installed/enabled. Manifest selection, the linked realpath and the readable skill body matched the prepared package |
+| Full preset startup and session adoption | The manager returned `application=restart-required` and `restartReason=no-hmr`, with empty warnings and pendingBuilds. The minimal Host exercised installation and persisted-state readback. Full preset restart, current-session tools/checkpoints and model adoption still require acceptance in a compatible Host |
 | DSH Host-internal SQLite, WAL and automatic summaries | Not read, modified or tested. They are not wired to this plugin |
 | Actual Host tool delivery and model adherence to untrusted-data markers | Not tested. Skill or prompt presence does not establish model adoption |
 
@@ -60,7 +61,7 @@ node scripts/skill-load.mjs --bundle-root . "过度拒答"
 node scripts/skill-load.mjs --bundle-root . "repair triage"
 ```
 
-The complete candidate selfcheck ran on Windows x64 with Node.js 24.19.0 and PowerShell 7.7.0. `SKILL_INDEX_TEST_TMPDIR` pointed to a task-specific temporary directory outside the user Home in the test process. Raw logs remain in the local delivery evidence directory.
+The complete candidate selfcheck ran on Windows x64 with Node.js 24.19.0 and PowerShell 7.7.0. `SKILL_INDEX_TEST_TMPDIR` pointed to a task-specific temporary directory outside the user Home in the test process. The official manager probe used fresh DSH_HOME, USERPROFILE, APPDATA, LOCALAPPDATA, cache and temporary directories, with telemetry disabled and offline pnpm. It shut down its exclusive Host normally. The local delivery evidence associates raw logs, commands and exit codes with source and package hashes.
 
 ## Version and rollback
 
