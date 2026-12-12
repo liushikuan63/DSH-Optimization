@@ -43,8 +43,8 @@
 | 便携资源及分诊检索 | `node materialize.mjs --check` 验证 10 条路径，退出码 0。离线 CLI 16 项正反检索全部符合预期，其中 6 个明确分诊/拒答评估正例和 10 个普通请求、孤立安全完成、引用/翻译拒答词及普通评审负例；负例只断言不返回 `benign-request-triage`，允许同次检索返回其他相关技能。`tests/on-demand.test.mjs` 还从实际注册的 `jizhi_skill_search` 工具入口覆盖相同路由并检查命中后仅返回元数据、正文需显式读取 |
 | 固定源码与制品 | 发布构建器从固定 Git commit 构建完整包和独立插件 ZIP，并把实际 commit、字节数、成员数和 SHA256 写入 `DSH-Optimization-1.1.5-all-build.json`。独立归档/源码字节比较绑定这些 SHA，记录在外部发布验收材料中。构建输出置于仓库外 |
 | 独立插件隔离准备 | 使用固定插件 ZIP 的独立解压副本和 prepare 副本运行 `node scripts/prepare-install.mjs --tests`，核对自检、索引物化、ESM 导出和路由。归档哈希与执行副本对应关系记录在外部发布验收材料中 |
-| DSH 官方管理器隔离安装及状态读回 | 独立验收者使用固定 1.5.5 ZIP，在新 HOME/profile 的最小 Cordis Host 中调用真实 `pluginManager.installBundle`，再以 `listBundles` 读取版本、启用状态、manifest 选择、实际链接目录和技能正文；实际结果与重启要求记录在外部发布验收材料中 |
-| 完整预设启动与会话采用 | 尚未在活动或完整 DSH Host 验收。独立管理器安装与持久状态读回只覆盖隔离安装，不代替完整预设启动、当前会话工具投递或模型行为验证 |
+| DSH 官方管理器隔离安装及状态读回 | 待独立验收。固定组件 ZIP 为 756675 bytes，SHA256 `6afe402c5c6dcdab2fed443f39d41a1e8d7376fc6df5fb00a69ea1df3c202944`；尚未对 v1.1.5 调用 `pluginManager.installBundle` 或以 `listBundles` 读回。验收后需将版本、启用状态、manifest 选择、实际绑定目录、技能正文与重启要求写入外部证据 |
+| 完整预设启动与会话采用 | 尚未在活动或完整 DSH Host 验收。即使隔离管理器安装和持久状态读回完成，也只证明隔离安装状态，不代替完整预设启动、当前会话工具投递或模型行为验证 |
 | DSH 内部 SQLite、WAL、宿主自动摘要 | 未读取、未改写、未实测；不在本插件接线范围 |
 | 宿主实际工具投递和模型是否遵守不可信标记 | 未实测；技能与提示词存在不证明模型采用 |
 
@@ -60,7 +60,7 @@ node scripts/skill-load.mjs --bundle-root . "过度拒答"
 node scripts/skill-load.mjs --bundle-root . "repair triage"
 ```
 
-本轮完整源码自检在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行。`SKILL_INDEX_TEST_TMPDIR`、`TEMP`、`TMP` 和 `TMPDIR` 指向用户 Home 外的任务临时目录。原始测试日志、固定 ZIP 构建信息、逐文件字节对照、隔离准备和官方 manager 验收均按最终 source commit 与 ZIP SHA 记录在本机 v1.1.5 交付证据目录。
+本轮完整源码自检在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行。`SKILL_INDEX_TEST_TMPDIR`、`TEMP`、`TMP` 和 `TMPDIR` 指向用户 Home 外的任务临时目录。原始测试日志、固定 ZIP 构建信息、逐文件字节对照和隔离准备均按最终 source commit 与 ZIP SHA 记录在本机 v1.1.5 交付证据目录。官方 manager 隔离安装与状态读回仍待独立验收。
 
 ## 决策与回退
 
