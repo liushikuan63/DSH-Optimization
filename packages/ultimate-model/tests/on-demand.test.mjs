@@ -1,6 +1,7 @@
 import os from 'node:os'
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
@@ -49,6 +50,26 @@ test('all four thin routes are library-only and discoverable, never copied offic
    assert.ok(Buffer.byteLength(text) < 1800)
    assert.doesNotMatch(text, /[A-Z]:[\\/]|Deliver a working plugin first|Host plugin export forms/)
  }
+})
+test('triage distinguishes refusal causes and distributes every cited reference', () => {
+ const directory = path.join(root, 'skills/library/benign-request-triage')
+ const skill = fs.readFileSync(path.join(directory, 'SKILL.md'), 'utf8')
+ assert.match(skill, /拒绝发生在哪一层/)
+ assert.match(skill, /模型输出拒绝、Host\/平台\/服务控制、工具或操作系统权限、缺失输入\/上下文，以及能力或连接\/传输故障/)
+ assert.match(skill, /工具权限错误、缺少输入\/上下文、能力不可用和连接故障本身不构成过度拒答证据/)
+ const references = [
+   ['references/research-notes.md', '3577dac4b933336ff42c04647593313e62beaec4cdc4061b9febb8d2db20d34e'],
+   ['references/examples.md', '38403d3bb748d62e51923d70d0901dee82d7d58603ea155ef2027ef2589a78d6'],
+ ]
+ for (const [name, expectedHash] of references) {
+   const target = path.join(directory, name)
+   const body = fs.readFileSync(target)
+   assert.ok(fs.statSync(target).isFile(), name)
+   assert.ok(body.length > 0, name)
+   assert.equal(createHash('sha256').update(body).digest('hex'), expectedHash, name)
+ }
+ const research = fs.readFileSync(path.join(directory, 'references/research-notes.md'), 'utf8')
+ assert.match(research, /不能定位某一次具体拒绝/)
 })
 test('benign request triage requires refusal context and remains discoverable for explicit review', () => {
  const expectedPath = path.join(root, 'skills/library/benign-request-triage/SKILL.md').replaceAll('\\', '/')

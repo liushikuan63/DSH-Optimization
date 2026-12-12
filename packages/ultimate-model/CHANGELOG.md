@@ -2,12 +2,12 @@
 
 - 收窄 `benign-request-triage` 的按需检索：孤立“安全完成”、普通 request/benign 词和翻译任务里的拒答词不再触发，包括旧安装描述中的历史词；完整技能名、明确 triage 查询和要求评估拒答的语境仍返回该技能候选。
 - 保持候选搜索只读元数据，命中后由调用方显式读取技能正文；不增加拒答回调、分类器、新 hook 或自动触发，不改变 Host 与平台策略边界。
-- 固定 Qoder v0.4.1 上游正文和研究笔记来源，补充 XSTest NAACL 2024 原论文链接，并保留 MIT 来源声明。
+- 固定 Qoder v0.4.2 完整源码提交来源，完善拒绝层级、工具权限、上下文缺失与连接故障分诊；随包补齐研究笔记、正反例和来源哈希。基准研究只支持群体层面判据，不推断单次拒绝根因。
 - 修正官方 bundle 安装规格：prepare 输出 `file:<绝对目录>`，绕开裸目录被 pnpm 保存为 `link:` 后官方卸载残留 junction 的问题；只读安装预演同步显示该规格。
 - 补充 prepare 路径（含空格）回归与官方管理器禁用、移除、fresh boot 和 Host 退出后 package 消失的隔离验收。
 - Narrow on-demand `benign-request-triage` lookup. Isolated safety-completion wording, ordinary request/benign terms and refusal words used for translation no longer trigger it, including through legacy descriptions. The exact skill name, explicit triage queries and requests to assess a refusal still return the candidate.
 - Keep candidate search metadata-only with explicit body reading by callers. Add no refusal callback, classifier, hook or automatic trigger, and preserve Host and platform-policy boundaries.
-- Pin the Qoder v0.4.1 source body and research note, add the original XSTest NAACL 2024 paper link, and retain the MIT notice.
+- Pin the complete Qoder v0.4.2 source commit, add refusal-layer, tool-permission, missing-context and connection-failure triage, and bundle its research notes and positive/negative examples. Benchmark findings do not diagnose an individual refusal.
 - Correct the official bundle install spec to `file:<absolute directory>` in prepare output and the read-only install preview. Bare directories were saved as `link:` and left a junction after official removal.
 - Add prepare-path regression coverage for directories containing spaces and isolated manager acceptance for disable/remove, fresh boot and package disappearance after Host exit.
 

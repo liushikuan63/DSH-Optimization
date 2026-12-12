@@ -8,7 +8,7 @@
 
 - Ultimate-Model 1.5.5 修正 `benign-request-triage` 的检索边界：孤立“安全完成”、普通 request/benign 词及翻译任务中的拒答词不再召回，包括遗留安装描述；完整技能名、明确 triage 查询和要求评估拒答的语境仍可发现。
 - 离线 `skill-load.mjs` 与 `jizhi_skill_search` 沿相同元数据检索路径验证显式分诊正例、普通任务负例、引号引用负例和原拒答正例。命中仍只返回候选路径，正文须显式读取。
-- 更新 Qoder v0.4.1 固定来源和 XSTest NAACL 2024 原论文链接，保留 MIT 声明、Host 与平台策略边界、不自动触发语义、无新 hook。固定包及隔离实装范围见[验收记录](acceptance-1.1.5.md)。
+- 固定 Qoder v0.4.2 完整源码提交和共享 ZIP 哈希，完善拒绝层级、工具权限、上下文缺失与连接故障分诊，并随包补齐研究笔记、正反例和来源哈希。基准研究不推断单次拒绝根因；MIT 声明、Host 与平台策略边界、不自动触发语义及无新 hook 均保留。制品及隔离实装范围见[验收记录](acceptance-1.1.5.md)。
 - 修复官方本地 bundle 安装规格：prepare 给出 `file:<绝对目录>`，避免裸目录保存成 `link:` 并在管理器卸载后残留 junction。新增含空格路径回归和官方 disable/remove/fresh boot/Host 退出后清理的隔离复验。
 
 ## 1.1.4 — 2026-12-11（候选）
