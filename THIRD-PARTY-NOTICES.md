@@ -6,7 +6,7 @@ Qoder-Optimization v0.0.30 方法适配来源：<https://github.com/liushikuan63
 
 包内 js-yaml 沿 MIT 许可，见 [js-yaml 许可](packages/ultimate-model/vendor/LICENSE.js-yaml)。预设、分页来源见 [分页来源声明](packages/ultimate-model/preset/lib/NOTICE)。引用的官方 DSH、第三方插件与服务均不随本仓库重新许可，不暗示官方背书。
 
-DSH 1.1.4 的误拒分诊和修复分诊适配自 Qoder-Optimization 提交 `150c86a1d099911ccb38c83b002cee8ce2d2890d`。The two on-demand triage skills adapt MIT-licensed Qoder material, copyright (c) 2026 liushikuan63. The standalone plugin retains both source pointers, file hashes and the full license. [组件来源与 MIT 声明 / Component sources and notice](packages/ultimate-model/SOURCES.md)
+DSH 1.1.5 的误拒分诊和修复分诊适配自 Qoder-Optimization 提交 `a70012e9f35a5144ca4fd53640b456288e4d0ad9`。The two on-demand triage skills adapt MIT-licensed Qoder material, copyright (c) 2026 liushikuan63. The standalone plugin retains both source pointers, file hashes and the full license. The XSTest research note includes the original NAACL 2024 paper link. [组件来源与 MIT 声明 / Component sources and notice](packages/ultimate-model/SOURCES.md)
 
 ## billion-context 兼容修复 / Compatibility repair
 

@@ -4,6 +4,12 @@
 
 The repository version describes the full distribution; the plugin has its own version. When plugin bytes do not change, retain its version and original ZIP. A report update must not replace a same-named plugin archive with different content. All dates use Asia/Shanghai.
 
+## 1.1.5 — 2026-12-12 (candidate)
+
+- Ultimate-Model 1.5.5 corrects `benign-request-triage` lookup boundaries. Isolated safety-completion wording, ordinary request/benign terms and refusal words used for translation no longer recall the skill, including through legacy descriptions. The exact skill name, explicit triage queries and requests to assess a refusal remain discoverable.
+- Offline `skill-load.mjs` and `jizhi_skill_search` use the same metadata lookup path and are checked for explicit triage positives, ordinary-task negatives, quoted-cue negatives and the original refusal positive. A hit still returns only a candidate path for explicit body reading.
+- Updated the pinned Qoder v0.4.1 source and original XSTest NAACL 2024 paper link while retaining the MIT notice, Host and platform-policy boundaries, on-demand behavior and no-new-hook contract. See [acceptance](acceptance-1.1.5.md) for fixed-package and isolated-install scope.
+
 ## 1.1.4 — 2026-12-11 (candidate)
 
 - Ultimate-Model 1.5.4 keeps the `ultimate-model` ID. Every local-knowledge recall carries an untrusted-data handling marker. Advisory patterns cover instruction override, forged role/message boundaries, authority claims, secret exfiltration, tool/network directives, cross-workspace access, link directives, persistence poisoning and audit evasion, with normalization for full-width forms and common invisible format characters. Matches do not delete or rewrite records, and no match does not establish safety.

@@ -1,6 +1,6 @@
 # 部署、升级与恢复
 
-分享包 1.1.4 内含 Ultimate-Model 1.5.4，沿用 `ultimate-model` ID。两个 ZIP 随同一固定提交交付，按发布页的构建记录和 SHA256 识别具体字节。选用模式后，可用 `jizhi_skill_search` 查询 `repair triage`，读取返回的 `skills/library/repair-contract/SKILL.md`，用“过度拒答”查询相邻分诊。记忆召回的风险标记是启发式提示，宿主内部 SQLite 和自动摘要需要独立验证。已核实的 Host/API 基线为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5。本轮使用官方 CLI/管理器 0.2.1-rc.3 在全新隔离 profile 完成离线安装及保存状态读回，结果为 `restart-required/no-hmr`。完整预设启动、当前会话采用与模型行为待兼容 Host 验收。[1.1.4 验收](acceptance-1.1.4.md) · [1.1.3 历史验收](acceptance-1.1.3.md)
+分享包 1.1.5 内含 Ultimate-Model 1.5.5，沿用 `ultimate-model` ID。两个 ZIP 随同一固定提交交付，按发布页的构建记录和 SHA256 识别具体字节。选用模式后，可用 `jizhi_skill_search` 查询 `repair triage`，读取返回的 `skills/library/repair-contract/SKILL.md`，用“过度拒答”查询相邻分诊；普通“安全完成”、request/benign 词和翻译任务中的拒答词不得单独召回 `benign-request-triage`，完整技能名及明确要求评估拒答的查询仍可发现该候选。记忆召回的风险标记是启发式提示，宿主内部 SQLite 和自动摘要需要独立验证。已核实的 Host/API 基线为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5。1.5.5 的官方管理器隔离安装与保存状态读回尚待固定 ZIP 后独立验收；v1.1.4 的安装证据不代表本版已安装。完整预设启动、当前会话采用与模型行为待兼容 Host 验收。[1.1.5 验收](acceptance-1.1.5.md) · [1.1.4 历史验收](acceptance-1.1.4.md)
 
 [English](en/deployment.md) | 简体中文
 

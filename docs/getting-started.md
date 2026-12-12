@@ -4,17 +4,17 @@
 
 推荐先用完整分享包，安装插件后再按需选择通用工作规则。本指南仅使用本包实际提供的入口，不安装DSH本体、模型账号、MCP或Qoder组件。
 
-需要 **Node.js 22+** 和可运行的 DSH Host。Ultimate-Model 1.5.4 按实际宿主接口选择分页；上下文检查点要求 Host 提供 `systemPrompt.context({ name, order, required, text })`。已核实环境为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5，这不是最低版本声明。旧 Host 缺少该 API 时检查点保持不可用且关键写操作门禁关闭。新组件和未知 Host 先在独立 profile 核验模式、工具与检查点。[1.1.4 验收](acceptance-1.1.4.md)
+需要 **Node.js 22+** 和可运行的 DSH Host。Ultimate-Model 1.5.5 按实际宿主接口选择分页；上下文检查点要求 Host 提供 `systemPrompt.context({ name, order, required, text })`。已核实环境为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5，这不是最低版本声明。旧 Host 缺少该 API 时检查点保持不可用且关键写操作门禁关闭。新组件和未知 Host 先在独立 profile 核验模式、工具与检查点。[1.1.5 验收](acceptance-1.1.5.md)
 
 ## 1. 选包、校验和放置
 
-协同发布后，从 v1.1.4 发布页获取 `DSH-Optimization-1.1.4.zip` 和同名 `.zip.sha256`。只需要预设时选择 `Ultimate-Model-1.5.4.zip` 和对应侧车，按其 README 和 INSTALL-AI 安装。两个 ZIP 均包含按需的修复分诊技能。安装后可在显式选择的模式中查询 `repair triage` 并读取返回的路径。[v1.1.4 发布页](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.4)
+协同发布后，从 v1.1.5 发布页获取 `DSH-Optimization-1.1.5.zip` 和同名 `.zip.sha256`。只需要预设时选择 `Ultimate-Model-1.5.5.zip` 和对应侧车，按其 README 和 INSTALL-AI 安装。两个 ZIP 均包含按需的修复分诊技能。安装后可在显式选择的模式中查询 `repair triage` 并读取返回的路径。[v1.1.5 发布页](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.5)
 
 Windows PowerShell可在下载目录执行：
 
 ```powershell
-Get-FileHash -LiteralPath '.\DSH-Optimization-1.1.4.zip' -Algorithm SHA256
-Get-Content -LiteralPath '.\DSH-Optimization-1.1.4.zip.sha256'
+Get-FileHash -LiteralPath '.\DSH-Optimization-1.1.5.zip' -Algorithm SHA256
+Get-Content -LiteralPath '.\DSH-Optimization-1.1.5.zip.sha256'
 node --version
 ```
 
@@ -23,7 +23,7 @@ node --version
 把完整包解压到自己的长期目录，可以是任意可写本地盘，路径有空格时加引号。不要直接覆盖旧安装目录。结构应为：
 
 ```text
-DSH-Optimization-1.1.4/
+DSH-Optimization-1.1.5/
   README.md
   VERSION
   docs/                         # 本指南、使用、恢复、验收及历史

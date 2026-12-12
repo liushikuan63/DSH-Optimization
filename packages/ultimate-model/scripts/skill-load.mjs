@@ -6,23 +6,42 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { collect, parseCli } from './build-skills-index.mjs'
 
+const TRIAGE_CUES = ['误拒', '过度拒答', '过度拒绝', '拒答原因', '拒绝原因', '内容审查误判', 'over-refusal', 'false refusal', 'refusal triage', 'triage']
+const routeText = value => value
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/`[^`\n]*`/g, ' ')
+  .replace(/“[^”\n]*”|‘[^’\n]*’|「[^」\n]*」|『[^』\n]*』/g, ' ')
+  .replace(/"[^"\n]*"|'[^'\n]*'/g, ' ')
+
 export function search(query, options = {}) {
   if (typeof query !== 'string' || !query.trim()) throw new Error('用法: node skill-load.mjs [选项] "<关键词…>"')
   const full = query.trim().toLowerCase()
   const tokens = full.split(/[\s,，、/|]+/).filter(Boolean)
   if (!tokens.length) throw new Error('关键词不能仅由分隔符组成')
+  const route = routeText(full)
+  const mentionsRefusal = /拒答|拒绝|驳回/.test(route) ||
+    /\b(?:refusal|refuse|refuses|refused|refusing|denial|deny|denies|denied|decline|declines|declined|declining)\b/.test(route)
+  const asksForTriage = /授权|判断|评估|审查|复核|核查|政策|规则|误判|合理|正当|良性|无害|正常|安全/.test(route) ||
+    /\b(?:review|assess|evaluate|judge|policy|authorized?|correct|appropriate|benign|harmless|legitimate|safe|false)\b/.test(route)
+  const triageContext = TRIAGE_CUES.some((cue) => route.includes(cue)) ||
+    (mentionsRefusal && asksForTriage)
   // Validate every discovered skill before returning even the first matching one.
   return collect(options).map((e) => {
     const n = e.name.toLowerCase()
     const d = e.description.toLowerCase()
+    const isTriage = n === 'benign-request-triage'
+    const exactTriageName = isTriage && (full === n || full.replace(/\s+/g, '-') === n)
+    const allowTriageName = !isTriage || triageContext || exactTriageName
+    const allowTriageDescription = !isTriage || triageContext
     let s = 0
-    if (n === full) s += 20
-    if (n.includes(full.replace(/\s+/g, '-'))) s += 6
-    if (d.includes(full)) s += 5
+    if (n === full || exactTriageName) s += 20
+    if (allowTriageName && n.includes(full.replace(/\s+/g, '-'))) s += 6
+    if (d.includes(full) && allowTriageDescription) s += 5
     for (const token of tokens) {
-      if (n.includes(token)) s += 4
-      if (d.includes(token)) s += 1
+      if (n.includes(token) && allowTriageName) s += 4
+      if (d.includes(token) && allowTriageDescription) s += 1
     }
+    if (isTriage && triageContext) s += 3
     return { e, s }
   }).filter((item) => item.s > 0).sort((a, b) => b.s - a.s || a.e.name.localeCompare(b.e.name) || a.e.path.localeCompare(b.e.path)).slice(0, 6)
 }

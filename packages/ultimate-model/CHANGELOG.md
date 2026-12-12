@@ -1,3 +1,12 @@
+# 1.5.5（2026-12-12）
+
+- 收窄 `benign-request-triage` 的按需检索：孤立“安全完成”、普通 request/benign 词和翻译任务里的拒答词不再触发，包括旧安装描述中的历史词；完整技能名、明确 triage 查询和要求评估拒答的语境仍返回该技能候选。
+- 保持候选搜索只读元数据，命中后由调用方显式读取技能正文；不增加拒答回调、分类器、新 hook 或自动触发，不改变 Host 与平台策略边界。
+- 固定 Qoder v0.4.1 上游正文和研究笔记来源，补充 XSTest NAACL 2024 原论文链接，并保留 MIT 来源声明。
+- Narrow on-demand `benign-request-triage` lookup. Isolated safety-completion wording, ordinary request/benign terms and refusal words used for translation no longer trigger it, including through legacy descriptions. The exact skill name, explicit triage queries and requests to assess a refusal still return the candidate.
+- Keep candidate search metadata-only with explicit body reading by callers. Add no refusal callback, classifier, hook or automatic trigger, and preserve Host and platform-policy boundaries.
+- Pin the Qoder v0.4.1 source body and research note, add the original XSTest NAACL 2024 paper link, and retain the MIT notice.
+
 # 1.5.4（2026-12-11）
 
 - 本地知识工具的每类召回结果显式标记为不可信历史数据，并为指令覆盖、伪造角色/消息边界、越权授权、秘密外传、工具/网络调用、安全绕过、跨工作区访问、外部链接指令、持久化污染和审计规避提供有限风险提示。提示会规范化全角字符并忽略常见不可见格式字符；它仍是启发式提示，不能证明未命中内容安全。

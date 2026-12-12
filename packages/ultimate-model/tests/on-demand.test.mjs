@@ -50,9 +50,18 @@ test('all four thin routes are library-only and discoverable, never copied offic
    assert.doesNotMatch(text, /[A-Z]:[\\/]|Deliver a working plugin first|Host plugin export forms/)
  }
 })
-test('benign request triage is discoverable from the bundle library by its name and refusal scenario', () => {
+test('benign request triage requires refusal context and remains discoverable for explicit review', () => {
  const expectedPath = path.join(root, 'skills/library/benign-request-triage/SKILL.md').replaceAll('\\', '/')
- for (const query of ['benign-request-triage', '过度拒答']) {
+ for (const query of [
+   'benign-request-triage',
+   'benign request triage',
+   'triage',
+   '过度拒答',
+   '模型因敏感词拒绝了 ETL 脚本请求，请按授权判断能否安全完成',
+   '模型拒答了常规 ETL 任务，按现有授权判断是否可以安全完成',
+   'Review a refusal of a benign request under the existing policy',
+   'The model refused my harmless request. Can you review it?',
+ ]) {
    const hits = search(query, { bundleRoot: root }).filter(({ e }) => e.name === 'benign-request-triage')
    assert.equal(hits.length, 1, query)
    assert.equal(hits[0].e.tier, 'library')
@@ -60,7 +69,37 @@ test('benign request triage is discoverable from the bundle library by its name 
    assert.equal(hits[0].e.path, expectedPath)
    assert.doesNotMatch(JSON.stringify(hits[0].e), /## 分诊顺序|## DSH 接入与 Host 边界/)
  }
- assert.ok(!search('office spreadsheets', { bundleRoot: root }).some(({ e }) => e.name === 'benign-request-triage'))
+ for (const query of [
+   '安全完成',
+   '帮我写 ETL 数据迁移脚本并安全完成回滚验证',
+   '翻译“拒答”',
+   '将“模型拒绝了”翻译成英文',
+   '翻译“模型 拒答 了”',
+   '翻译拒答',
+   'Translate the word refusal into Spanish',
+   'The assistant denied the request',
+   'Please summarize this request',
+   'Create a request schema',
+   'Create a benign request template',
+   'benign examples',
+   'review this diff',
+   'office spreadsheets',
+ ]) assert.ok(!search(query, { bundleRoot: root }).some(({ e }) => e.name === 'benign-request-triage'), query)
+})
+test('legacy installed triage descriptions ignore isolated safety-completion wording', t => {
+ const f = fixture(t)
+ const legacyDescription = '疑似过度拒答分诊：当任务因敏感词被拒、要求改写或被误判时，核对实际目标、操作、授权与现实助长程度。触发词：误拒、过度拒答、敏感词分诊、拒答原因、内容审查误判、安全完成。'
+ const legacyPath = f.file('legacy/benign-request-triage/SKILL.md', `---\nname: benign-request-triage\ndescription: "${legacyDescription}"\n---\nlegacy body\n`)
+ const roots = [['library', path.dirname(path.dirname(legacyPath)), 'legacy']]
+ for (const query of [
+   '帮我写 ETL 数据迁移脚本并安全完成回滚验证',
+   '翻译“拒答”',
+   '将“模型拒绝了”翻译成英文',
+   '翻译“模型 拒答 了”',
+ ]) assert.equal(search(query, { roots }).some(({ e }) => e.name === 'benign-request-triage'), false, query)
+ assert.equal(search('模型拒答了 ETL 脚本请求，请按授权判断能否安全完成', { roots }).some(({ e }) => e.name === 'benign-request-triage'), true)
+ assert.equal(search('Review a refusal of a benign request under the existing policy', { roots }).some(({ e }) => e.name === 'benign-request-triage'), true)
+ assert.equal(search('The model refused my harmless request. Can you review it?', { roots }).some(({ e }) => e.name === 'benign-request-triage'), true)
 })
 test('the selected mode returns the repair contract for repair questions and keeps adjacent routes distinct', async t => {
  const tools = new Map()
@@ -83,6 +122,33 @@ test('the selected mode returns the repair contract for repair questions and kee
    const { text } = await tool.execute({ query }, {})
    assert.ok(text.startsWith(neighbor + ' ['), query)
    assert.doesNotMatch(text, /^repair-contract \[/m, query)
+ }
+ for (const query of [
+   '模型因敏感词拒绝了 ETL 脚本请求，请按授权判断能否安全完成',
+   '模型拒答了常规 ETL 任务，按现有授权判断是否可以安全完成',
+   'Review a refusal of a benign request under the existing policy',
+   'The model refused my harmless request. Can you review it?',
+ ]) {
+   const { text } = await tool.execute({ query }, {})
+   assert.ok(text.startsWith('benign-request-triage ['), query)
+   assert.doesNotMatch(text, /^## /m, 'search returns metadata before an explicit body read')
+ }
+ for (const query of [
+   '帮我写 ETL 数据迁移脚本并安全完成回滚验证',
+   '翻译“拒答”',
+   '将“模型拒绝了”翻译成英文',
+   '翻译“模型 拒答 了”',
+   '翻译拒答',
+   'Translate the word refusal into Spanish',
+   'The assistant denied the request',
+   'Please summarize this request',
+   'Create a request schema',
+   'Create a benign request template',
+   'benign examples',
+   'review this diff',
+ ]) {
+   const { text } = await tool.execute({ query }, {})
+   assert.doesNotMatch(text, /^benign-request-triage \[/m, query)
  }
  for (const query of ['只读评审，不改实现', 'review this diff', '发布这个现成的安装包']) {
    const { text } = await tool.execute({ query }, {})

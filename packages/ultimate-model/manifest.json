@@ -1,7 +1,7 @@
 {
   "format": "dsh-bundle",
   "name": "@local/ultimate-model",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "preset": "ultimate-model",
   "requires": {
     "dsh": "*"

@@ -2,8 +2,8 @@
 
 **Goal-directed work, on-demand capabilities, and evidence-backed delivery for DSH.** 让 DSH 按目标推进，按需使用能力，把结果和证据一起交付。
 
-[![Version](https://img.shields.io/badge/version-1.1.4-blue.svg)](VERSION)
-[![Plugin](https://img.shields.io/badge/Ultimate--Model-1.5.4-blue.svg)](packages/ultimate-model/package.json)
+[![Version](https://img.shields.io/badge/version-1.1.5-blue.svg)](VERSION)
+[![Plugin](https://img.shields.io/badge/Ultimate--Model-1.5.5-blue.svg)](packages/ultimate-model/package.json)
 [![Node](https://img.shields.io/badge/Node.js-22%2B-green.svg)](https://nodejs.org/)
 [![Verified platform](https://img.shields.io/badge/verified-Windows%20x64-lightgrey.svg)](docs/acceptance-1.1.3.md)
 
@@ -15,14 +15,14 @@ DSH-Optimization is a community toolkit for DeepSeek Harness / DSH NEXT. It supp
 
 ### Downloads and packages
 
-**v1.1.4** contains **Ultimate-Model 1.5.4**. Local-memory recall identifies untrusted data and flags potential poisoning. Two on-demand skills handle suspected false refusals and defect triage. `repair-contract` covers authorized recovery while a cause is uncertain and verification through affected callers. Host-internal SQLite, automatic summaries and target Host adoption require their own checks. [Version scope and evidence](docs/en/acceptance-1.1.4.md)
+**v1.1.5** contains **Ultimate-Model 1.5.5**. Local-memory recall identifies untrusted data and flags potential poisoning. Triage lookup ignores isolated safety-completion wording, ordinary request terms and refusal words used for translation, including in legacy installed descriptions. The exact skill name and requests to assess a refusal remain discoverable. `repair-contract` covers authorized recovery while a cause is uncertain and verification through affected callers. Host-internal SQLite, automatic summaries and target Host adoption require their own checks. [Version scope and evidence](docs/en/acceptance-1.1.5.md)
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| [DSH-Optimization-1.1.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/DSH-Optimization-1.1.4.zip) | Full pack, including workflow installer, documentation and plugin |
-| [Ultimate-Model-1.5.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/Ultimate-Model-1.5.4.zip) | Standalone preset component |
+| [DSH-Optimization-1.1.5.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.5/DSH-Optimization-1.1.5.zip) | Full pack, including workflow installer, documentation and plugin |
+| [Ultimate-Model-1.5.5.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.5/Ultimate-Model-1.5.5.zip) | Standalone preset component |
 
-The versioned links become available with the coordinated release. The release page supplies both SHA256 sidecars, the fixed source commit and acceptance record. [v1.1.4 release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.4) · [Previous v1.1.3 release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3)
+The versioned links become available with the coordinated release. The release page supplies both SHA256 sidecars, the fixed source commit and acceptance record. [v1.1.5 release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.5) · [Previous v1.1.4 release](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.4)
 
 GitHub's automatic Source code downloads are source snapshots. Choose the named assets for the audited distribution. Original skill bodies retain their source languages and notices; user-facing root guides and release notes are bilingual.
 
@@ -58,7 +58,7 @@ The tested directory installation is a **link**: keep the source directory. Exis
 
 This release makes checkpoint initialization fail closed while pending, failed or cancelled, with diagnostic reporting and same-mode retry after recovery. Dynamic checkpoint state is registered through required PromptContext while stable guidance stays in its regular section. Tool callers can cancel their wait immediately without cancelling shared initialization. A Host lacking the PromptContext API leaves checkpoint support unavailable and critical writes gated.
 
-See [1.1.4 candidate acceptance](docs/en/acceptance-1.1.4.md) for this candidate's checks and unverified boundaries. The [1.1.3 acceptance](docs/en/acceptance-1.1.3.md), [1.1.2 change-impact guidance](docs/en/acceptance-1.1.2.md), [1.1.1 derived-storage repairs](docs/en/acceptance-1.1.1.md), and [1.1.0 isolated Host and paging results](docs/en/acceptance-1.1.0.md) remain historical and are not a rerun of this candidate. The exact-byte [runtime repair utilities](docs/en/runtime-repairs.md) from 1.0.0 remain optional and return `REVIEW_UPDATE` for unknown bytes. [Historical 1.0.0 evidence](docs/en/acceptance.md) applies only to that release.
+See [1.1.5 acceptance](docs/en/acceptance-1.1.5.md) for this candidate's checks and unverified boundaries. The [1.1.4 acceptance](docs/en/acceptance-1.1.4.md), [1.1.3 acceptance](docs/en/acceptance-1.1.3.md), [1.1.2 change-impact guidance](docs/en/acceptance-1.1.2.md), [1.1.1 derived-storage repairs](docs/en/acceptance-1.1.1.md), and [1.1.0 isolated Host and paging results](docs/en/acceptance-1.1.0.md) remain historical and are not a rerun of this candidate. The exact-byte [runtime repair utilities](docs/en/runtime-repairs.md) from 1.0.0 remain optional and return `REVIEW_UPDATE` for unknown bytes. [Historical 1.0.0 evidence](docs/en/acceptance.md) applies only to that release.
 
 ### Documentation and maintenance
 
@@ -69,7 +69,7 @@ See [1.1.4 candidate acceptance](docs/en/acceptance-1.1.4.md) for this candidate
 | Updates and recovery / 升级与恢复 | [Deployment](docs/en/deployment.md) | [部署](docs/deployment.md) |
 | Optional runtime repairs / 可选运行修复 | [Runtime repairs](docs/en/runtime-repairs.md) | [运行修复](docs/runtime-repairs.md) |
 | Developer deadline API / 开发者限时接口 | [API](docs/en/diagnostic-deadline-api.md) | [API](docs/diagnostic-deadline-api.md) |
-| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.4.md) | [验收报告](docs/acceptance-1.1.4.md) |
+| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.5.md) | [验收报告](docs/acceptance-1.1.5.md) |
 | Real model trials / 真实模型记录 | [Model validation](docs/en/real-model-validation.md) | [模型验收](docs/real-model-validation.md) |
 | Version history / 版本历史 | [Changelog](docs/en/changelog.md) | [更新记录](docs/changelog.md) |
 
@@ -85,14 +85,14 @@ This is a community adaptation, not an official DSH, Qoder or OpenAI release. Pu
 
 ### 下载与选包
 
-**v1.1.4** 内含 **Ultimate-Model 1.5.4**。本地记忆召回会标记不可信数据并提示潜在投毒风险。疑似误拒与缺陷修复分别有按需分诊入口；`repair-contract` 说明原因未明时可执行哪些已授权恢复，以及怎样沿受影响调用方验收。Host 内部 SQLite、自动摘要及目标宿主采用另需实测。[版本范围与验收说明](docs/acceptance-1.1.4.md)
+**v1.1.5** 内含 **Ultimate-Model 1.5.5**。本地记忆召回会标记不可信数据并提示潜在投毒风险。分诊检索现在忽略孤立的“安全完成”、普通 request 词和翻译中的拒答词，包括旧安装描述；完整技能名和明确要求评估拒答的查询仍可发现该候选。`repair-contract` 说明原因未明时可执行哪些已授权恢复，以及怎样沿受影响调用方验收。Host 内部 SQLite、自动摘要及目标宿主采用另需实测。[版本范围与验收说明](docs/acceptance-1.1.5.md)
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
-| [DSH-Optimization-1.1.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/DSH-Optimization-1.1.4.zip) | 完整分享包，含通用工作规则安装器、文档与预设组件 |
-| [Ultimate-Model-1.5.4.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.4/Ultimate-Model-1.5.4.zip) | 独立预设组件 |
+| [DSH-Optimization-1.1.5.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.5/DSH-Optimization-1.1.5.zip) | 完整分享包，含通用工作规则安装器、文档与预设组件 |
+| [Ultimate-Model-1.5.5.zip](https://github.com/liushikuan63/DSH-Optimization/releases/download/v1.1.5/Ultimate-Model-1.5.5.zip) | 独立预设组件 |
 
-以上版本链接随协同发布生效。发布页另附两个 SHA256 侧车、固定源码提交和验收记录。[v1.1.4 发布页](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.4) · [上一版 v1.1.3](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.3)
+以上版本链接随协同发布生效。发布页另附两个 SHA256 侧车、固定源码提交和验收记录。[v1.1.5 发布页](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.5) · [上一版 v1.1.4](https://github.com/liushikuan63/DSH-Optimization/releases/tag/v1.1.4)
 
 GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选择明确命名的资产。根目录用户指南和发布说明采用中英双语；原始技能正文保留来源语言、出处和许可。
 
@@ -128,7 +128,7 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 
 本版把检查点状态维护与动态 PromptContext 解耦，并将等待中的工具调用取消与共享初始化分开。初始化 pending、失败或取消期间关键写路径保持关闭；IO/超时/注册失败保留诊断，不让插件 listener 令宿主 agent 创建失败；修复后可同模式重试。Host 缺少 PromptContext 时该检查点功能明确不可用并保持门禁。
 
-本候选以 [1.1.4 验收记录](docs/acceptance-1.1.4.md)中的实际状态为准，并区分源码回归、最终 ZIP、官方管理器部署、Host 内部 SQLite、自动摘要和模型实际采用。历史 [1.1.3 验收](docs/acceptance-1.1.3.md)、[1.1.2 变更影响参考](docs/acceptance-1.1.2.md)、[1.1.1 派生存储修复](docs/acceptance-1.1.1.md)和[1.1.0 宿主与分页结果](docs/acceptance-1.1.0.md)仍只归属各自原制品。1.0.0 引入的[按哈希匹配的可选运行修复](docs/runtime-repairs.md)继续保留，遇到未知字节返回 `REVIEW_UPDATE`。[1.0.0 历史证据](docs/acceptance.md)仅归属旧版。
+本候选以 [1.1.5 验收记录](docs/acceptance-1.1.5.md)中的实际状态为准，并区分源码回归、最终 ZIP、官方管理器部署、Host 内部 SQLite、自动摘要和模型实际采用。历史 [1.1.4 验收](docs/acceptance-1.1.4.md)、[1.1.3 验收](docs/acceptance-1.1.3.md)、[1.1.2 变更影响参考](docs/acceptance-1.1.2.md)、[1.1.1 派生存储修复](docs/acceptance-1.1.1.md)和[1.1.0 宿主与分页结果](docs/acceptance-1.1.0.md)仍只归属各自原制品。1.0.0 引入的[按哈希匹配的可选运行修复](docs/runtime-repairs.md)继续保留，遇到未知字节返回 `REVIEW_UPDATE`。[1.0.0 历史证据](docs/acceptance.md)仅归属旧版。
 
 ### 文档与维护
 
@@ -139,7 +139,7 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 | Updates and recovery / 升级与恢复 | [Deployment](docs/en/deployment.md) | [部署](docs/deployment.md) |
 | Optional runtime repairs / 可选运行修复 | [Runtime repairs](docs/en/runtime-repairs.md) | [运行修复](docs/runtime-repairs.md) |
 | Developer deadline API / 开发者限时接口 | [API](docs/en/diagnostic-deadline-api.md) | [API](docs/diagnostic-deadline-api.md) |
-| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.4.md) | [验收报告](docs/acceptance-1.1.4.md) |
+| Evidence and known issues / 验收与已知问题 | [Acceptance](docs/en/acceptance-1.1.5.md) | [验收报告](docs/acceptance-1.1.5.md) |
 | Real model trials / 真实模型记录 | [Model validation](docs/en/real-model-validation.md) | [模型验收](docs/real-model-validation.md) |
 | Version history / 版本历史 | [Changelog](docs/en/changelog.md) | [更新记录](docs/changelog.md) |
 
