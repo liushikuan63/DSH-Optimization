@@ -48,11 +48,11 @@ Requirements: a working DSH Host and **Node.js 22+**. The manifest uses `engines
 
 1. Download the ZIP and sidecar, verify SHA256, and extract to a directory you will keep.
 2. In `packages/ultimate-model` of the full pack (or the standalone plugin root), run `node scripts/prepare-install.mjs --check`, then `node scripts/prepare-install.mjs` to materialize the final location.
-3. Have DSH read `INSTALL-AI.md`, check existing bundles and same-ID overrides, and install the absolute component directory using official `plugin_manager.install_bundle`.
+3. Have DSH read `INSTALL-AI.md`, check existing bundles and same-ID overrides, and install the `file:<absolute-component-directory>` spec printed by prepare using official `plugin_manager.install_bundle`.
 4. Check `application`, warnings and pending builds; arrange a maintenance window if adoption requires restart. Bind the workspace, then explicitly select **Ultimate-Model** for that session.
 5. Optional shared rules: from the full-pack root, preview `node scripts/install-workflow.mjs --home "<ABSOLUTE_DSH_HOME>"`, then apply the reviewed plan with `--apply`.
 
-The tested directory installation is a **link**: keep the source directory. Existing rules are backed up and retained; customized managed blocks require review. Follow [Getting started](docs/en/getting-started.md) rather than replacing your Home/profile or copying Qoder installation commands. [Usage](docs/en/usage.md) includes complex-task, prompt, skill-selection, parallel-work and no-persistence examples.
+The tested `file:` directory installation installs a package directory inside the profile. Keep the prepared source directory because materialized plugin paths reference it. Check the actual package path, version and enabled state after installation, and verify that removal clears the package path. The optional rules installer backs up existing rules and preserves customized managed blocks for review. [Getting started](docs/en/getting-started.md) provides the installation steps. [Usage](docs/en/usage.md) includes complex-task, prompt, skill-selection, parallel-work and no-persistence examples.
 
 ### Runtime repairs and acceptance
 
@@ -118,11 +118,11 @@ GitHub 自动生成的 Source code 是源码快照，需精确验收字节时选
 
 1. 下载 ZIP 与对应 `.sha256`，核对哈希，解压到长期保留的目录。
 2. 在完整包的 `packages/ultimate-model`（或独立插件根目录）先运行 `node scripts/prepare-install.mjs --check`，再运行 `node scripts/prepare-install.mjs`，生成最终位置的实际资源路径。
-3. 让 DSH 先读 `INSTALL-AI.md`，核查现有 bundle 与同 id 覆盖，再用官方 `plugin_manager.install_bundle` 安装组件目录的绝对路径。
+3. 让 DSH 先读 `INSTALL-AI.md`，核查现有 bundle 与同 id 覆盖，再用官方 `plugin_manager.install_bundle` 安装 prepare 输出的 `file:<组件目录绝对路径>` 规格。
 4. 核查 `application`、warnings 和 pending builds；需重启时安排维护窗口。绑定工作区，再为该会话显式选择 **Ultimate-Model**。
 5. 如需通用规则，在完整包根运行 `node scripts/install-workflow.mjs --home "<DSH_HOME绝对路径>"` 预演，再按审查后的计划加 `--apply`。
 
-实测本地目录安装采用 **link**，安装后须保留源目录。已有规则先备份并保留，定制受管块转人工审查。具体命令见[首次安装](docs/getting-started.md)，不要整体覆盖 Home/profile 或套用 Qoder 安装命令。[使用指南](docs/usage.md)包含复杂任务、提示词、按需技能、并行与不落盘示例。
+实测 `file:` 目录安装在 profile 内生成实体副本。物化插件路径仍引用准备好的源目录，安装后须继续保留。安装后核对实际包目录、版本和启用状态，卸载后确认该包目录已清除。可选规则安装器会备份已有规则，已定制的受管块保留审查。具体命令见[首次安装](docs/getting-started.md)。[使用指南](docs/usage.md)包含复杂任务、提示词、按需技能、并行与不落盘示例。
 
 ### 运行修复与实际验收
 

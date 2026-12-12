@@ -8,6 +8,7 @@ Community component **1.5.5** keeps preset ID `ultimate-model` and selects its p
 
 > **换机安装必做一步**：归档内的 `cordis.patch.yml` 保持可移植表达式；导入宿主前必须生成**字面绝对路径**版（否则 bundle 行会被宿主兼容预检禁用）。把包放到新位置后运行
 > `node scripts/prepare-install.mjs --check` 再 `node scripts/prepare-install.mjs`。
+> 最后一行 `OFFICIAL_INSTALL_SPEC` 是正式管理器的安装规格。将完整 `file:<绝对组件目录>` 字符串传给 `plugin_manager.install_bundle`；不要传裸目录或 `link:`。
 > 可移植源是 `cordis.patch.template.yml`。
 
 ## 安装与选择
@@ -17,12 +18,12 @@ Community component **1.5.5** keeps preset ID `ultimate-model` and selects its p
 Requirements: Node.js 22+ and a working DSH Host. The package declares `engines.dsh: "*"` and detects the legacy presentation interface or the newer scoped executor at load time. Context checkpoints also require `systemPrompt.context({ name, order, required, text })`. If that API is absent, checkpoint initialization fails closed and keeps critical writes gated rather than falling back to a regular section that could change the protected prompt generation. The verified DSH baseline is 2.0.24-next with `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5. This identifies the tested environment, not a minimum compatible version. Do not use `allow-version` to bypass Host checks. Verify session creation, paging and checkpoints in a temporary profile before daily use.
 
 1. 解压后将完整目录交给 DSH 内 AI，先读 [INSTALL-AI.md](INSTALL-AI.md)。
-2. 用官方 `plugin_manager` 的 `install_bundle` 安装，target 为**包目录的绝对路径**。不要手写 profile 的 package.json/patch，不使用旧文件覆盖安装器。
+2. 用官方 `plugin_manager` 的 `install_bundle` 安装，规格为 prepare 末行给出的 **`file:<包目录绝对路径>`**。保留 `file:` 前缀；裸目录在已测 pnpm hoisted 环境中会生成卸载后残留的 `link:`。安装后读回实际实体副本目录、版本和启用状态。
 3. 以安装结果的 `application`、warnings 为准；新会话显式选择“Ultimate Model”。旧会话不会强行切换。若宿主要求重启，保留待验状态，不擅自重启当前实例。
 4. 电脑控制沿用宿主官方能力，本预设不重复创建 native driver/provider，也不覆写 profile 的显式关闭。需要 CUA 时，用官方管理器启用兼容的 registry/适配器 bundle，再核验真实工具投影和实际能力；缺少该可选能力不拖垮核心预设。
 5. 需要的 MCP 沿用宿主实际连接；[MCP参考](mcp/fragment.yml)不自动执行、安装或合并。
 
-`node install.mjs --dry-run` 只显示计划、不写文件；旧 `--apply`、覆盖和自动MCP入口拒绝并退出2。卸载先列出已安装bundle，再用官方 `remove_bundle`；不回写旧快照、不删除用户新增文件或经验数据。
+`node install.mjs --dry-run` 显示 `file:` 安装规格的只读计划；旧 `--apply`、覆盖和自动MCP入口拒绝并退出2。卸载先列出已安装 bundle，停用后用官方 `remove_bundle`，再核对依赖、选择项、列表与 package 路径均已清除。源目录含物化资源路径，安装后继续保留，移动时重新准备并核对实际绑定。
 
 ## 包内能力
 

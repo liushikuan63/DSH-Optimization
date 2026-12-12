@@ -2,7 +2,7 @@
 
 [English](en/acceptance-1.1.5.md) · 简体中文
 
-候选包 **1.1.5** 包含 Ultimate-Model **1.5.5**，保留预设 `ultimate-model`。发布构建器在构建记录中写入最终固定源码提交。发布构建器从固定 Git 提交提取白名单文件，随包构建 JSON 记录实际 `sourceCommit`、归档大小、成员数和 SHA256。最终归档及隔离执行结果按制品分别记录，当前 Host 实装范围见下表。
+候选包 **1.1.5** 包含 Ultimate-Model **1.5.5**，保留预设 `ultimate-model`。发布构建器从固定 Git 提交提取白名单文件，随包构建 JSON 记录实际 `sourceCommit`、归档大小、成员数和 SHA256。最终归档及隔离执行结果按制品分别记录，当前 Host 实装范围见下表。
 
 ## 防护与覆盖
 
@@ -38,13 +38,13 @@
 | 最新 `origin/main` 基线 | `git fetch --no-tags origin main` 成功；本轮基线 `bf512856fb7517ba0be90c1bb6351655acb67d51` 与抓取时远端 `main` 相同。候选另包含 v1.1.4 的两次已发布范围提交 |
 | 记忆、权限与分诊回归 | 全量测试包含 store、integration、facade、domain、persistence-directives、security-contract、host-adoption-contract 和 on-demand。覆盖只读拒写、Host policy 撤销、伪造工具授权、工作区隔离、入口注册卸载与分诊发现 |
 | 首轮红灯与修正 | 多词引号回归首轮定向测试为 6 通过、3 失败，失败查询为 `翻译“模型 拒答 了”`，根因是引号内词元仍参与描述评分。独立只读审查另复现 `request`/`benign` 技能名子串误命中和翻译裸词 `refusal`/`拒答` 误命中，并指出模型 `refused` 正例会在收窄名称匹配后漏掉。加入事件+评估语境判定、技能名精确匹配，以及普通 request/benign 和词语翻译负例后，定向套件最终 9/9 通过；两轮失败日志和最终日志保存在本机发布证据目录 |
-| 完整插件自检与全量测试 | 在最终分诊逻辑、文档和清单状态下，`node scripts/selfcheck.mjs --tests` 通过 371/371，0 failed、0 cancelled、0 skipped、0 todo，退出码 0。完整分享包根目录 `node --test scripts/tests/*.test.mjs` 通过 79/79，0 failed、0 cancelled、0 skipped、0 todo，退出码 0。原始日志在本机 v1.1.5 发布证据目录 |
+| 完整插件自检与全量测试 | 安装规格修复后，`node scripts/selfcheck.mjs --tests` 通过 373/373，0 failed、0 cancelled、0 skipped、0 todo，退出码 0。完整分享包根目录 `node --test scripts/tests/*.test.mjs` 通过 79/79，0 failed、0 cancelled、0 skipped、0 todo，退出码 0。原始日志在本机 v1.1.5 发布证据目录 |
 | 包内哈希清单 | 最终重算 `FILES.sha256` 后 `node scripts/build-manifest.mjs --check` 通过，覆盖 224 个文件，退出码 0 |
 | 便携资源及分诊检索 | `node materialize.mjs --check` 验证 10 条路径，退出码 0。离线 CLI 16 项正反检索全部符合预期，其中 6 个明确分诊/拒答评估正例和 10 个普通请求、孤立安全完成、引用/翻译拒答词及普通评审负例；负例只断言不返回 `benign-request-triage`，允许同次检索返回其他相关技能。`tests/on-demand.test.mjs` 还从实际注册的 `jizhi_skill_search` 工具入口覆盖相同路由并检查命中后仅返回元数据、正文需显式读取 |
 | 固定源码与制品 | 发布构建器从固定 Git commit 构建完整包和独立插件 ZIP，并把实际 commit、字节数、成员数和 SHA256 写入 `DSH-Optimization-1.1.5-all-build.json`。独立归档/源码字节比较绑定这些 SHA，记录在外部发布验收材料中。构建输出置于仓库外 |
 | 独立插件隔离准备 | 使用固定插件 ZIP 的独立解压副本和 prepare 副本运行 `node scripts/prepare-install.mjs --tests`，核对自检、索引物化、ESM 导出和路由。归档哈希与执行副本对应关系记录在外部发布验收材料中 |
-| DSH 官方管理器隔离安装及状态读回 | 待独立验收。固定组件 ZIP 为 756675 bytes，SHA256 `6afe402c5c6dcdab2fed443f39d41a1e8d7376fc6df5fb00a69ea1df3c202944`；尚未对 v1.1.5 调用 `pluginManager.installBundle` 或以 `listBundles` 读回。验收后需将版本、启用状态、manifest 选择、实际绑定目录、技能正文与重启要求写入外部证据 |
-| 完整预设启动与会话采用 | 尚未在活动或完整 DSH Host 验收。即使隔离管理器安装和持久状态读回完成，也只证明隔离安装状态，不代替完整预设启动、当前会话工具投递或模型行为验证 |
+| DSH 官方管理器隔离安装及状态读回 | 独立对照使用候选 `e74499b` 的组件 ZIP、SDK 0.2.1-rc.3、pnpm 11.28.5 和隔离 `runProfile`。官方 manager 的 `file:` 安装读回 1.5.5、enabled、profile 内实体目录和两项技能正文。安装后路由 fixture 17/17。裸目录移除后仍可解析 junction；在同一 profile 用同源 `file:` 规格重装、停用、移除后，manifest、lock、列表均无该包，目录消失。fresh `runProfile` 和 shutdown 后独立 Node 进程均返回 `MODULE_NOT_FOUND`，225 个准备源文件字节保持一致。每次新构建的安装验收以对应 ZIP SHA 的外部记录为准 |
+| 完整预设启动与会话采用 | 尚未在活动或完整 DSH Host 验收。隔离管理器返回 `application=restart-required` 与 `restartReason=no-hmr`。完整预设重启、当前会话工具投递和模型行为仍待兼容 Host 验收 |
 | DSH 内部 SQLite、WAL、宿主自动摘要 | 未读取、未改写、未实测；不在本插件接线范围 |
 | 宿主实际工具投递和模型是否遵守不可信标记 | 未实测；技能与提示词存在不证明模型采用 |
 
@@ -60,8 +60,8 @@ node scripts/skill-load.mjs --bundle-root . "过度拒答"
 node scripts/skill-load.mjs --bundle-root . "repair triage"
 ```
 
-本轮完整源码自检在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行。`SKILL_INDEX_TEST_TMPDIR`、`TEMP`、`TMP` 和 `TMPDIR` 指向用户 Home 外的任务临时目录。原始测试日志、固定 ZIP 构建信息、逐文件字节对照和隔离准备均按最终 source commit 与 ZIP SHA 记录在本机 v1.1.5 交付证据目录。官方 manager 隔离安装与状态读回仍待独立验收。
+本轮完整源码自检在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行。`SKILL_INDEX_TEST_TMPDIR`、`TEMP`、`TMP` 和 `TMPDIR` 指向用户 Home 外的任务临时目录。原始测试日志、固定 ZIP 构建信息、逐文件字节对照和隔离准备均按最终 source commit 与 ZIP SHA 记录在本机 v1.1.5 交付证据目录。旧裸目录与 `file:` 的安装、移除及同源替换独立对照见本机交付材料 `manager-removal-diagnosis`。首次复合验证因探针路由夹具路径错误在移除前中止，修正路径后在新 profile 完整复跑通过。
 
 ## 决策与回退
 
-完整分享包版本为 **1.1.5**，组件版本为 **1.5.5**。升级前对照可信旧包、当前安装副本和固定新包，核对实际链接目录与本地定制。需要恢复时先复核对象身份、当前哈希和备份映射，保留后续修改。目标 DSH profile 采用须通过官方插件管理器，并在对应宿主读回采用和运行时状态。
+完整分享包版本为 **1.1.5**，组件版本为 **1.5.5**。升级前对照可信旧包、当前安装副本和固定新包，核对实际来源、安装目录与本地定制。需要恢复时先复核对象身份、当前哈希和备份映射，保留后续修改。目标 DSH profile 采用须通过官方插件管理器，并在对应宿主读回采用和运行时状态。

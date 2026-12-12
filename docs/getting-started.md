@@ -37,7 +37,7 @@ DSH-Optimization-1.1.5/
     scripts/prepare-install.mjs
 ```
 
-这份本地目录安装在本轮SDK中实际采用link，管理器会继续使用传入目录。请先确定最终路径，安装后保留它；改位置后要重新准备并检查实际绑定路径。
+本候选使用 `file:<绝对组件目录>` 规格。本轮 SDK 0.2.1-rc.3 与 pnpm 11.28.5 hoisted 环境会在 profile 内生成实体副本；物化的插件路径仍引用准备目录，因此请先确定长期位置，改位置后重新准备并检查实际绑定。裸目录会保存为 `link:`，已复现官方移除后仍可解析的 junction 残留。
 
 ## 2. 准备插件
 
@@ -57,7 +57,7 @@ node scripts/selfcheck.mjs
 
 可把下面任务交给DSH，并替换插件目录路径：
 
-> 请读取 `<插件目录绝对路径>/INSTALL-AI.md`。先检查当前core版本、已安装bundle、Home/profile同id覆盖、本地定制和停用项；只在上述目录运行本包prepare并用官方plugin_manager.install_bundle安装该目录，不覆盖个人Home、账号、模型、MCP、其他bundle或经验数据。有影响正确性/恢复/授权的冲突先列明处理方案；正常可逆准备继续执行。根据application、warnings、pendingBuilds说明是否已采用，需重启时先确认当前任务可中断。完成后自检并读回实际预设与工具，未执行项按未验报告。
+> 请读取 `<插件目录绝对路径>/INSTALL-AI.md`。先检查当前 core 版本、已安装 bundle、Home/profile 同 id 覆盖、本地定制和停用项。保留我的 Home、账号、模型、MCP、其他 bundle 与经验数据。在上述目录运行 prepare，使用末行 `OFFICIAL_INSTALL_SPEC` 给出的 `file:<绝对目录>` 作为官方 `plugin_manager.install_bundle` 规格。安装后读回版本、启用状态、manifest 选择、实际 package 目录与资源路径。根据 `application`、warnings、pendingBuilds 说明采用状态，需重启时确认当前任务可中断。有影响正确性、恢复或授权的冲突先列明处理方案，正常可逆准备继续执行。完成后自检并读回实际预设与工具，未执行项按未验报告。
 
 工具名按宿主实际目录发现，不能只凭本文拼出不存在的API。官方安装结果可能是restart-required/no-hmr；文件已写、列表有记录或测试通过，都不单独证明现役进程已重新加载。
 
@@ -88,7 +88,7 @@ node scripts/install-workflow.mjs --home '<DSH_HOME绝对路径>'
 
 真实模型任务会使用现有账号额度。先用[使用指南](usage.md)里的受控小任务确认自己的客户端路径；本仓库的本机验收只覆盖其记录的机器、版本和任务。
 
-升级、卸载和回退请读[部署与恢复](deployment.md)。通过官方remove_bundle卸载插件，不删除个人经验/检查点；回退先比较当前新增内容，再用备份恢复相应改动，不整份覆盖后来的用户更新。
+升级、卸载和回退请读[部署与恢复](deployment.md)。官方停用和 `remove_bundle` 后，读回 manifest、bundle 列表、锁文件和实际 package 路径，确认依赖、选择项及包目录均清除。回退先比较当前新增内容，再用备份恢复相应改动，保留个人经验、检查点与后续用户更新。
 
 
 Bili状态轮询CORS修复是完整包中的显式可选工具，先看[运行修复与回退](runtime-repairs.md)。不会随UM安装自动修改其他插件。

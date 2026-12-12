@@ -31,7 +31,7 @@ node materialize.mjs --out=cordis.patch.yml   # 按新路径重写字面版
 ## 必须守住
 
 - 系统/开发者及目标机用户规则优先。本包的个人风格不是授权，不覆盖目标机AGENTS/技能/其他模式/模型/凭据。
-- 安装前列出bundle，避免重复；用官方plugin_manager install_bundle，target是本目录绝对路径。不要手写profile package/patch，不在profile目录运行包管理器。
+- 安装前列出bundle，避免重复；先在本目录运行prepare，使用末行 `OFFICIAL_INSTALL_SPEC` 给出的 `file:<绝对目录>` 作为官方 `plugin_manager.install_bundle` 的规格。不要去掉 `file:`、改成裸绝对目录或 `link:`，也不要手写profile package/patch或在profile目录运行包管理器。
 - 不请求或传播口令，不自动装MCP、改endpoint/权限、修第三方源码、迁移软件/用户目录或停本实例。
 - 查看installation.application、warnings、pendingBuilds。新代码未装载不能说已生效；待构建脚本须用户明确批准，不因包名可信自动放行。
 - 新会话显式选择 Ultimate-Model（preset id: ultimate-model）；当前会话不强切。先验证预设登记/私有scope挂载、专属工具可用且standard不泄漏，再做实际任务验证。
@@ -66,7 +66,7 @@ MCP参考默认不注册，沿用目标机可用连接；新增连接先核对sc
 
 ## 回退
 
-官方plugin_manager list_bundles后remove_bundle，使用确切安装标识。保留用户后改内容、旧模式与经验数据；旧卸载脚本--apply被拒绝，不能改回旧快照或递归删除。
+先用官方 `list_bundles` 确认准确安装标识与版本。通过管理器停用，再执行 `remove_bundle`；读回 profile manifest、bundle 列表与实际 package 路径，确认依赖、选择项和包目录均已清除。对已准备并以 `file:` 安装的目录，本候选所测 DSH SDK 会在 profile 内安装实体副本，管理器卸载后该副本不再解析。若旧裸目录安装卸载后仍有 junction，先核对其 realpath、旧安装标识、版本与准备源的文件字节。已在同一隔离 profile 验证的恢复方式是用 `file:<同一来源绝对目录>` 经管理器重新安装，读回 profile 内的实体包目录，再停用并移除，复核依赖、选择项、锁文件和解析路径。来源不明或存在定制时先保留现场，避免递归删除 junction 或其指向的源。保留用户后改内容、旧模式与经验数据；旧卸载脚本 `--apply` 被拒绝，不能改回旧快照或递归删除。
 
 最终汇报分开：已落地并验证 / 运行时待验证 / 未做。只有最终打包产物的文件清单与SHA256匹配，才把它交给用户。
 

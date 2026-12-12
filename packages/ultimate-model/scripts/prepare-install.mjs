@@ -50,5 +50,7 @@ if (args.includes('--check')) {
 } else {
   run('materialize.mjs')
   run('scripts/selfcheck.mjs', args.includes('--tests') ? ['--tests'] : [])
-  console.log('PREPARED: package-local paths verified. Install this exact directory with the official bundle manager; inspect existing Home overrides first.')
+  const packagePath = path.resolve(root).split(path.sep).join('/')
+  console.log('PREPARED: package-local paths verified. Inspect existing Home overrides before installing.')
+  console.log(`OFFICIAL_INSTALL_SPEC: file:${packagePath}`)
 }

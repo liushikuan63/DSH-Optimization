@@ -1,12 +1,12 @@
 # 部署、升级与恢复
 
-分享包 1.1.5 内含 Ultimate-Model 1.5.5，沿用 `ultimate-model` ID。两个 ZIP 随同一固定提交交付，按发布页的构建记录和 SHA256 识别具体字节。选用模式后，可用 `jizhi_skill_search` 查询 `repair triage`，读取返回的 `skills/library/repair-contract/SKILL.md`，用“过度拒答”查询相邻分诊；普通“安全完成”、request/benign 词和翻译任务中的拒答词不得单独召回 `benign-request-triage`，完整技能名及明确要求评估拒答的查询仍可发现该候选。记忆召回的风险标记是启发式提示，宿主内部 SQLite 和自动摘要需要独立验证。已核实的 Host/API 基线为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5。1.5.5 的官方管理器隔离安装与保存状态读回尚待固定 ZIP 后独立验收；v1.1.4 的安装证据不代表本版已安装。完整预设启动、当前会话采用与模型行为待兼容 Host 验收。[1.1.5 验收](acceptance-1.1.5.md) · [1.1.4 历史验收](acceptance-1.1.4.md)
+分享包 1.1.5 内含 Ultimate-Model 1.5.5，沿用 `ultimate-model` ID。两个 ZIP 随同一固定提交交付，按发布页的构建记录和 SHA256 识别具体字节。选用模式后，可用 `jizhi_skill_search` 查询 `repair triage`，读取返回的 `skills/library/repair-contract/SKILL.md`，用“过度拒答”查询相邻分诊；普通“安全完成”、request/benign 词和翻译任务中的拒答词不得单独召回 `benign-request-triage`，完整技能名及明确要求评估拒答的查询仍可发现该候选。记忆召回的风险标记是启发式提示，宿主内部 SQLite 和自动摘要需要独立验证。已核实的 Host/API 基线为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5。1.5.5 候选的隔离实装与卸载对照使用官方管理器，具体候选的源码、包哈希和实测结果记入随版验收材料。完整预设启动、当前会话采用与模型行为待兼容 Host 验收。[1.1.5 验收](acceptance-1.1.5.md) · [1.1.4 历史验收](acceptance-1.1.4.md)
 
 [English](en/deployment.md) | 简体中文
 
 首次安装使用 README 的官方 bundle 管理流程，保留整个插件目录。归档中的表达式 patch 是分发源，宿主兼容预检需要先物化的字面路径；移动安装目录后重新准备副本并核对实际绑定位置。
 
-本轮 SDK 0.2.1-rc.3 的官方本地目录安装实测保存 `link:<绝对目录>`，node_modules 中的真实路径仍指向传入目录；管理器不会替你执行本包的准备脚本。因此解压目录应长期保留，必须先在这个最终目录运行 prepare，不能安装后删除临时解压目录。其他版本若采用复制方式，需检查安装结果中的实际目录并在最终副本核对资源路径，不能把本轮 link 结果外推到所有版本。
+在 SDK 0.2.1-rc.3 / pnpm 11.28.5 / hoisted 的官方对照中，裸绝对目录会被保存为 `link:<目录>`。manager disable/remove 后以及隔离 `runProfile` 退出后，node_modules junction 仍可解析。正确安装规格为 prepare 输出的 `file:<绝对目录>`。它会把 package 放入 profile 的实体 `node_modules` 目录；17 项安装后路由 fixture 通过。官方 disable/remove 后 manifest、锁文件和列表均无该包的记录，profile 内安装目录消失。重新运行隔离 `runProfile` 和关闭后的独立 Node 进程均无法解析该包。运行本包的准备脚本是调用方职责，管理器不会自动运行。因此解压时先确定长期源目录并在该目录 prepare；即使 profile 内是实体副本，物化资源仍依赖保留该准备源以便后续更新或恢复。其他 SDK/pnpm 版本在采用前检查实际保存规格和卸载行为。
 
 完整分享包的全局规则与插件安装分开执行。`node scripts/install-workflow.mjs --home <绝对路径>` 默认只读；`--apply` 只追加受管区块并备份整个原文件。它不切换用户默认模式、不安装额外 hook、不更改模型或账号。单独插件 ZIP 只提供 Ultimate-Model 预设内的工作约束。受管区块已有本地修改时保留审查，不能把“升级包”当作覆盖个人规则的授权。
 
@@ -22,7 +22,7 @@ EPERM 先定位具体文件、阶段和占用，短暂发布只在对象身份�
 
 模式按钮被遮挡时，先查看前景模态的来源。DSH 官方预览说明正常点击“继续”后才解除页面 inert；Vision Router 的“稍后”只关闭本页，刷新或新页面可能再次出现，右上“关闭”或该插件正常 Escape 路径才会持久记录已读。不要删除插件或关闭视觉能力来掩盖引导，也不要改 CSS、移除 inert 或 force 点击背景。选择工作区可能建立新会话并采用默认模式，因此在目标工作区绑定后再明确选择 Ultimate-Model，核对该会话实际组合。
 
-卸载通过官方 remove_bundle，并检查组合后有没有独立 Home 注册。卸载不删除用户经验/检查点或其他新增内容。回退使用本次备份与当前预像比较，遇到并发改动保留恢复目录，不能覆盖新写入。需要重启采用时，等待当前用户确认维护窗口。
+停用只取消选择，不删除安装依赖。卸载通过官方 `remove_bundle`，随后检查 profile manifest、bundle 列表、锁文件、package 解析路径与组合后独立 Home 注册。使用 prepare 输出的 `file:` 规格时，已测 manager 会清理实体副本；先前用裸目录或 `link:` 创建的旧安装可能在管理器报告成功后仍留有 junction，先核对 realpath、安装标识、版本、准备源字节及本地定制。已复验的迁移流程在同一 profile 用 `file:<同一准备源绝对目录>` 经管理器重新安装，确认安装路径成为 profile 内的实体目录，再停用、移除并读回。来源或定制有差异时保留现场供审查。卸载不删除用户经验/检查点或其他新增内容。回退使用本次备份与当前预像比较，遇到并发改动保留恢复目录，不能覆盖新写入。需要重启采用时，等待当前用户确认维护窗口。
 
 多文件协议是应用级可恢复事务，不是跨任意文件系统的原子性保证。Windows x64 已验证的范围与其他平台未验范围见验收报告。
 

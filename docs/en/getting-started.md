@@ -38,7 +38,7 @@ DSH-Optimization-1.1.5/
     scripts/prepare-install.mjs
 ```
 
-The SDK used for the recorded local-directory installation selected `link`: the manager continues to use the supplied directory. Choose its final location before installing and keep it afterward. If you move it, prepare the package again and inspect the actual bound path.
+This candidate uses the `file:<absolute-component-directory>` spec. SDK 0.2.1-rc.3 with pnpm 11.28.5 and the hoisted linker installs an entity copy inside the profile. Materialized plugin paths still reference the prepared source directory, so keep that directory in a durable location. Moving it requires preparation and binding checks again. A bare directory is saved as `link:` and has reproduced a junction that still resolves after official removal.
 
 ## 2. Prepare the plugin
 
@@ -58,7 +58,7 @@ For the standalone plugin ZIP, enter its extracted `ultimate-model` directory an
 
 You can give DSH the following task, replacing the plugin-directory placeholder:
 
-> Read `<ABSOLUTE_PLUGIN_DIRECTORY>/INSTALL-AI.md`. First inspect the current core version, installed bundles, same-id Home/profile overrides, local customizations, and disabled items. Run this package's prepare command only in that directory, then install the directory with the official `plugin_manager.install_bundle`. Preserve my personal Home, accounts, models, MCP configuration, other bundles, and experience data. If a conflict affects correctness, recovery, or authorization, describe the proposed resolution first; continue with normal reversible preparation. Use `application`, `warnings`, and `pendingBuilds` to explain whether the running process has adopted the installation. Before any required restart, confirm that the current task can be interrupted. Finish by checking the package and reading back the actual preset and tools. Report anything not executed as unverified.
+> Read `<ABSOLUTE_PLUGIN_DIRECTORY>/INSTALL-AI.md`. First inspect the current core version, installed bundles, same-id Home/profile overrides, local customizations and disabled items. Preserve my Home, accounts, models, MCP settings, other bundles and experience data. Run prepare inside that directory and pass the `file:<absolute-directory>` value printed by `OFFICIAL_INSTALL_SPEC` to official `plugin_manager.install_bundle`. Read back the version, enabled state, manifest selection, actual package directory and resource paths. Use `application`, warnings and pending builds to explain adoption state. Confirm that the current task can be interrupted before a required restart. Describe conflicts affecting correctness, recovery or authorization and continue routine reversible preparation. Finish by checking the actual preset and tools, recording unexecuted checks as unverified.
 
 Discover tool names from the host's actual catalog; do not invent an API from the names in this guide. An official installation can report `restart-required/no-hmr`. Written files, a list entry, or passing tests alone do not prove that the running process has reloaded the package.
 
@@ -89,6 +89,6 @@ Inspect the first read-only plan. Run the second command only when its target an
 
 A real-model task uses your existing account allowance. Start with the bounded example in the [usage guide](usage.md) to check your own client path. The local acceptance evidence in this repository covers only its recorded machine, versions, and task.
 
-For updates, removal, and rollback, read [deployment and recovery](deployment.md). Remove the plugin through the official `remove_bundle`; do not delete personal experience or checkpoints. Before restoring a backup, compare changes made since installation and restore only the appropriate changes, preserving later user edits.
+For updates, removal and rollback, read [deployment and recovery](deployment.md). After official disable and `remove_bundle`, read back the manifest, bundle list, lockfile and actual package path to confirm that the dependency, selection and package directory are cleared. Before restoring a backup, compare changes made since installation and restore the relevant changes, preserving personal experience, checkpoints and later user edits.
 
 Bili status CORS repair is an explicit optional tool in the complete package. Read [runtime repair and recovery](runtime-repairs.md) first. Installing UM does not automatically modify other plugins.

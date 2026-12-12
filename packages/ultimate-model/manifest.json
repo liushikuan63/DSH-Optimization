@@ -28,6 +28,7 @@
   "defaultTimeoutAutoApproval": false,
   "notes": [
     "The Host's tool API selects the paging adapter; an unsupported API makes this preset unavailable rather than silently disabling paging.",
+    "For local installation, use the file: spec printed by prepare. A bare-directory link install left a junction after official removal in the tested DSH SDK and pnpm profile.",
     "Install and remove with plugin_manager only.",
     "Legacy apply/uninstall file rewriting is refused.",
     "Hooks and optional MCP examples are not proof of active registration."
