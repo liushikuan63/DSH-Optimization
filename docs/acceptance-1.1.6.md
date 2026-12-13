@@ -2,7 +2,7 @@
 
 [English](en/acceptance-1.1.6.md) · 简体中文
 
-本候选包含 Ultimate-Model 1.5.6，保留 ultimate-model ID。当前 DSH 候选基于隔离工作树 HEAD a7b06dd387a912151b892b90a576b0155678d7b0 和既有工作区改动，尚未冻结。Qoder v0.4.2 提交 e01e633f481d37d1da8fe5011017ec417172ebf9 仅作为历史基线。新增记忆安全与分诊改进固定来自 Qoder v0.4.3 提交 36a05aa28982a5607e04e9013ec4043da73b105b；本地核心 ZIP SHA-256 候选为 2940169ef4b343119938d7e2f636f0ba68b0618c0ab46002f771f4452c4e40ff。公开 Release 资产字节读回仍 pending。
+本候选包含 Ultimate-Model 1.5.6，保留 ultimate-model ID。当前 DSH 候选基于隔离工作树 HEAD a7b06dd387a912151b892b90a576b0155678d7b0 和既有工作区改动，尚未冻结。Qoder v0.4.2 提交 e01e633f481d37d1da8fe5011017ec417172ebf9 仅作为历史基线。新增记忆安全与分诊改进固定来自 Qoder v0.4.4 提交 6696f3581b57cb37e747a9123e495a51cd3e4d1e；本地核心 ZIP SHA-256 候选为 da29e9a0215783d856fbdd1110bcfb94b8a83bc07a6c8a56ad25d30dea6fd0a3。公开 Release 资产字节读回仍 pending。
 
 ## 变更与边界
 
@@ -21,7 +21,7 @@
 | UI schema v3 测量契约 | `node --test skills/core/verify-ui-in-browser/scripts/measurement-contract.test.cjs`，10/10 通过 |
 | 便携资源检查 | `node materialize.mjs --check` 与 `node scripts/prepare-install.mjs --check` 均通过，各验证 10 条资源路径，均为只读 |
 | 组件发布清单 | `node scripts/build-manifest.mjs --check` 通过，覆盖 250 个文件 |
-| Qoder v0.4.3 固定来源与公开资产 | 提交 36a05aa28982a5607e04e9013ec4043da73b105b、30 条来源哈希和本地候选 ZIP 身份已记录；公开资产字节读回仍 pending，最终 DSH 包需在其完成后重建与验收 |
+| Qoder v0.4.4 固定来源与公开资产 | 提交 6696f3581b57cb37e747a9123e495a51cd3e4d1e、30 条来源哈希和本地候选 ZIP 身份已记录；公开资产字节读回仍 pending，最终 DSH 包需在其完成后重建与验收 |
 | 当前工作区根目录发布脚本 | `node --test scripts/tests/*.test.mjs`，79/79 通过，0 失败、取消、跳过、todo，退出码 0，含全部 37 项 deadline 回归。实际退出回执时间为 `2026-12-12T21:37:13Z`。计时单测另以 `--test-name-pattern` 定向运行，1/1 通过、0 失败、0 跳过，退出码 0。详细来源和证据见下节 |
 | 既有 pre-pin 快照 ZIP 根目录测试 | SHA-256 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。默认和串行整包运行均为 78/79 通过、1 失败、0 跳过，失败为 `absolute stop timer cancels a slow pending read and restores on time` 的退出请求时限断言。旧 ZIP 的针对性重跑为 1/1 通过 |
 | PowerShell 作用域与备份回归 | 从 `packages/ultimate-model` 运行 `pwsh -NoProfile -File tests/queue-scope.test.ps1`，11/11 断言通过；运行 `pwsh -NoProfile -File tests/backup-file.test.ps1 -IncludeMigrationApplyFixture`，7/7 检查通过，两个进程退出码均为 0 |
@@ -39,11 +39,11 @@
 
 ## 当前发布状态与 pin 收口步骤
 
-本地分支为 `codex/memory-security-dsh-v1.1.5`，当前 HEAD `a7b06dd387a912151b892b90a576b0155678d7b0`，比远端同名分支 `e74499b6b69462a89222e788053a3a2a1bc3ef4d` 领先 2 个提交。GitHub Latest 仍为 v1.1.4，目标提交 `8bf36ed63fbaaff37622dc45d101b646f91892b6`。已从 HEAD 和明确允许的工作区差异构建一份外部 pre-pin 快照 ZIP，SHA-256 为 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。该 ZIP 的整包根目录测试首轮与串行复跑均为 78/79 通过，计时回归失败；当时一次定向重跑虽通过，但不能关闭整包失败。它早于当前工作区修复，不能代表修复后的候选字节。反映当前修复的固定来源 ZIP 仍待构建、推送或发布。`packages/ultimate-model/manifest.json` 中 Qoder v0.4.3 来源项仍无提交和核心制品身份。
+本地分支为 `codex/memory-security-dsh-v1.1.5`，当前 HEAD `a7b06dd387a912151b892b90a576b0155678d7b0`，比远端同名分支 `e74499b6b69462a89222e788053a3a2a1bc3ef4d` 领先 2 个提交。GitHub Latest 仍为 v1.1.4，目标提交 `8bf36ed63fbaaff37622dc45d101b646f91892b6`。已从 HEAD 和明确允许的工作区差异构建一份外部 pre-pin 快照 ZIP，SHA-256 为 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。该 ZIP 的整包根目录测试首轮与串行复跑均为 78/79 通过，计时回归失败；当时一次定向重跑虽通过，但不能关闭整包失败。它早于当前工作区修复，不能代表修复后的候选字节。反映当前修复的固定来源 ZIP 仍待构建、推送或发布。`packages/ultimate-model/manifest.json` 中 Qoder v0.4.4 来源项仍无提交和核心制品身份。
 
 Qoder 发布最终 pin，且其固定提交与公开核心 ZIP 字节已独立读回后，按顺序完成：
 
-1. 从 Qoder 远端读回 v0.4.3 Release 核心 ZIP 并核对字节和 SHA-256。对照固定提交与包成员验证 manifest 的 30 条来源哈希、26 个核心成员及 4 个 source-only 测试文件；远端哈希确定后更新 coreArtifact.sha256 与公开验证状态。v0.4.2 继续标作历史基线。
+1. 从 Qoder 远端读回 v0.4.4 Release 核心 ZIP 并核对字节和 SHA-256。对照固定提交与包成员验证 manifest 的 30 条来源哈希、26 个核心成员及 4 个 source-only 测试文件；远端哈希确定后更新 coreArtifact.sha256 与公开验证状态。v0.4.2 继续标作历史基线。
 2. 运行来源/安全/路由定向测试、UI 契约、`node scripts/selfcheck.mjs --tests`、materialize 和 prepare 检查、manifest 检查、根目录 `node --test scripts/tests/*.test.mjs` 及两个 PowerShell 回归脚本。把实际退出码、计数和跳过数绑定到最终候选字节。
 3. 固定并提交 DSH 候选源码。从该准确提交在仓库外全新目录构建两个 ZIP：`python -X utf8 scripts/build-release.py --output-dir <全新仓库外目录> --source-commit <固定 DSH 提交> --component all`。
 4. 独立检查 build JSON 和两个 SHA256 sidecar。将 ZIP 解压至全新目录，检查 CRC 与准确成员集合，逐文件对照固定 Git 提交字节，再从解压后的字节运行根目录和插件门禁。把完整成员清单与验收回执写在源码 checkout 外并绑定提交和 ZIP 哈希。

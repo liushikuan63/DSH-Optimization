@@ -10,6 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8')
 const library = 'skills/library/'
 const triageSkills = [
+  'benign-request-triage',
   'desktop-update-push-triage',
   'diagnose-github-actions-quota',
   'diagnose-windows-webview2-blank-window',
@@ -46,6 +47,15 @@ test('specialist triage skills are metadata-discoverable through the existing bu
   }
   assert.match(mode, /Windows 更新、WebView2、Electron、HID/)
   assert.match(selection, /Windows\/桌面与实时链路分诊/)
+})
+
+test('platform prompt rejections remain distinct from local skill invocation evidence', () => {
+  const skill = read(library + 'benign-request-triage/SKILL.md')
+  assert.match(skill, /Invalid prompt.*usage policy/)
+  assert.match(skill, /新增能力未触发.*实现缺陷/)
+  assert.match(skill, /不证明 DSH Host 已注册|does not prove DSH Host/)
+  assert.match(skill, /没有注册拒答事件回调、自动分类器或常驻分诊钩子/)
+  assert.match(skill, /不规避拦截|不能绕过/)
 })
 
 test('WebView2 ownership follows arbitrary host parent PIDs with product examples scoped', () => {
@@ -115,10 +125,10 @@ test('UI table checks ship the schema-v3 contract and an independent coverage ma
     assert.ok(fs.statSync(path.join(root, 'skills/core/verify-ui-in-browser/scripts', file)).isFile())
   }
   const sourceDelta = JSON.parse(read('manifest.json')).qoderCandidateDelta
-  assert.equal(sourceDelta.version, 'v0.4.3')
+  assert.equal(sourceDelta.version, 'v0.4.4')
   assert.equal(sourceDelta.status, 'pinned')
-  assert.equal(sourceDelta.commit, '36a05aa28982a5607e04e9013ec4043da73b105b')
-  assert.equal(sourceDelta.coreArtifact.sha256, '2940169ef4b343119938d7e2f636f0ba68b0618c0ab46002f771f4452c4e40ff')
+  assert.equal(sourceDelta.commit, '6696f3581b57cb37e747a9123e495a51cd3e4d1e')
+  assert.equal(sourceDelta.coreArtifact.sha256, 'da29e9a0215783d856fbdd1110bcfb94b8a83bc07a6c8a56ad25d30dea6fd0a3')
   assert.equal(sourceDelta.releaseVerification.status, 'pending')
   assert.equal(sourceDelta.paths.length, 30)
   assert.equal(new Set(sourceDelta.paths).size, sourceDelta.paths.length)

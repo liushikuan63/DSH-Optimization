@@ -1,8 +1,8 @@
 # Ultimate-Model (optional preset addon)
 
-社区组件 **1.5.6**，保留预设 ID `ultimate-model`。本候选补齐八项桌面、设备、实时通道与 SPA 分诊技能，增加 transcript 来源映射审查和 schema v3 表格量测契约。Qoder v0.4.3 来源提交及核心 ZIP 身份为 pending，待最终源码和远端资产核验后收口。工具分页按正在运行的 DSH Host 接口选择适配器。召回的本地知识始终显式标作不可信数据，并提供有限的投毒风险提示。
+社区组件 **1.5.6**，保留预设 ID `ultimate-model`。本候选补齐八项桌面、设备、实时通道与 SPA 分诊技能，增加 transcript 来源映射审查和 schema v3 表格量测契约。Qoder v0.4.4 来源固定到提交 `6696f3581b57cb37e747a9123e495a51cd3e4d1e`，本地核心 ZIP SHA-256 为 `da29e9a0215783d856fbdd1110bcfb94b8a83bc07a6c8a56ad25d30dea6fd0a3`，公开资产字节读回仍待验收。工具分页按正在运行的 DSH Host 接口选择适配器。召回的本地知识始终显式标作不可信数据，并提供有限的投毒风险提示。
 
-Community component **1.5.6** keeps preset ID `ultimate-model` and adds eight on-demand desktop, device, realtime-channel and SPA triage skills, transcript source-mapping review and the schema v3 table-measurement contract. The Qoder v0.4.3 source commit and core ZIP identity remain pending final-source and remote-asset verification. The running DSH Host's tool interface selects the paging adapter. Recalled local knowledge carries an explicit untrusted-data label and advisory risk markers. Refusal review remains discoverable through its exact skill name or explicit review context.
+Community component **1.5.6** keeps preset ID `ultimate-model` and adds eight on-demand desktop, device, realtime-channel and SPA triage skills, transcript source-mapping review and the schema v3 table-measurement contract. Qoder v0.4.4 is pinned to commit `6696f3581b57cb37e747a9123e495a51cd3e4d1e`, with local core ZIP SHA-256 `da29e9a0215783d856fbdd1110bcfb94b8a83bc07a6c8a56ad25d30dea6fd0a3`. Public asset byte readback remains pending. The running DSH Host's tool interface selects the paging adapter. Recalled local knowledge carries an explicit untrusted-data label and advisory risk markers. Refusal review remains discoverable through its exact skill name or explicit review context.
 
 按需技能、原生工具分页、证据驱动交付、有边界持续学习、本地知识信任提示与防压缩检查点。**只在显式选择 Ultimate-Model（preset id: ultimate-model）时装载**，不覆盖目标机规则、模型、凭据、现有预设或 MCP。
 

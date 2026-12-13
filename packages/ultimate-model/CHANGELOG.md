@@ -4,12 +4,12 @@
 - 明确 WebView2 任意宿主父 PID/创建时间归属、协议定义回声、隔离测试 broker 和生产 MQ 注入授权、Windows HID 错误码与可取消阻塞边界。HID 探针依赖本机已审查脚本；ASAR helper 随包提供，自测覆盖自身夹具。
 - 加强 memory-security 的 transcript/session/message ID/excerpt 来源映射、可编辑 promoted 与无密钥摘要边界、SQLite 同事务隔离、精确归档根和跨设备恢复失败审查。
 - 在 verify-ui-in-browser 中加入 schema v3 量测脚本及独立 coverage manifest，缺失覆盖报告 INCONCLUSIVE；真实浏览器视觉验收保留现场证据要求。
-- 固定 Qoder v0.4.3 来源提交 36a05aa28982a5607e04e9013ec4043da73b105b、候选核心 ZIP SHA-256 2940169ef4b343119938d7e2f636f0ba68b0618c0ab46002f771f4452c4e40ff 与逐源文件哈希；公开资产读回验证仍 pending。
+- 固定 Qoder v0.4.4 来源提交 6696f3581b57cb37e747a9123e495a51cd3e4d1e、候选核心 ZIP SHA-256 da29e9a0215783d856fbdd1110bcfb94b8a83bc07a6c8a56ad25d30dea6fd0a3 与逐源文件哈希；公开资产读回验证仍 pending。
 - Add eight on-demand triage skills for Windows updates, GitHub Actions quota, WebView2, Electron, HID, WebSocket/MQ, SPA loading and static assets through the existing mode map, capability matrix and metadata search.
 - Bind process ownership to actual parent PIDs and creation times, echo probes to protocol definitions, production MQ injection to explicit authorization, and HID error interpretation to the Windows API contract. HID probes require separately reviewed local helpers. The bundled ASAR helper includes fixture self-tests.
 - Extend memory review with transcript/session/message ID/excerpt mapping, caller-editable promotion and unkeyed-digest limits, same-transaction SQLite quarantine, exact archive roots and recoverable cross-device failure handling.
 - Ship schema v3 table validators and an independent coverage manifest through verify-ui-in-browser. Missing coverage reports INCONCLUSIVE. Real browser visual acceptance requires task-specific evidence.
-- Pin Qoder v0.4.3 commit 36a05aa28982a5607e04e9013ec4043da73b105b, candidate core ZIP SHA-256 2940169ef4b343119938d7e2f636f0ba68b0618c0ab46002f771f4452c4e40ff, and every source-file hash. Public asset readback remains pending.
+- Pin Qoder v0.4.4 commit 6696f3581b57cb37e747a9123e495a51cd3e4d1e, candidate core ZIP SHA-256 da29e9a0215783d856fbdd1110bcfb94b8a83bc07a6c8a56ad25d30dea6fd0a3, and every source-file hash. Public asset readback remains pending.
 
 # 1.5.5（2026-12-12）
 
