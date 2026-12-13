@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {performance} from 'node:perf_hooks';
 import {runGuard} from '../lib/diagnostic-deadline.mjs';
 import {FixtureBackend,createFixturePlan,disposeFixture} from './fixtures/deadline-backend.mjs';
 import crypto from 'node:crypto';
@@ -81,12 +82,30 @@ test('receipt replay refuses even an otherwise valid plan',async()=>{
 });
 test('absolute stop timer cancels a slow pending read and restores on time',async()=>{
   const p=setup('slow-snapshot',{slowSnapshotAt:8,snapshotDelayMs:3000});p.operationMs=4000;
+  const backend=new FixtureBackend(p),normalQuit=backend.normalQuit.bind(backend),started=performance.now();
+  let quitAt=null,writtenEvent='',stopTimerRecorded=false,prematureSync=null;
+  backend.normalQuit=async()=>{quitAt=performance.now()-started;return normalQuit();};
+  const io={...fs,
+    writeSync(fd,data,...args){
+      writtenEvent=JSON.parse(String(data)).type;
+      if(writtenEvent==='AUTOMATIC_STOP_TIMER')stopTimerRecorded=true;
+      return fs.writeSync(fd,data,...args);
+    },
+    fsyncSync(fd){
+      if(stopTimerRecorded&&quitAt===null&&prematureSync===null){
+        prematureSync=writtenEvent;Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,500);
+      }
+      return fs.fsyncSync(fd);
+    },
+  };
   try{
-    const r=await runGuard(p,new FixtureBackend(p));
+    const r=await runGuard(p,backend,io);
+    assert.equal(prematureSync,null,`journal fsync for ${prematureSync} must not precede normal shutdown dispatch`);
     assert.equal(r.status,'PASS');assert.equal(r.normalRestored,true);assert.equal(r.withinDeadline,true);
     const events=fs.readFileSync(path.join(p.receiptDirectory,'journal.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
     const timer=events.find(e=>e.type==='AUTOMATIC_STOP_TIMER'),quit=events.find(e=>e.type==='NORMAL_QUIT_REQUESTED');
-    assert.ok(timer&&quit);assert.ok(timer.elapsedMs<=p.observeMs+250);assert.ok(quit.elapsedMs<=p.observeMs+350);
+    assert.ok(timer&&quit);assert.ok(timer.elapsedMs<=p.observeMs+250,JSON.stringify({timer,quit}));assert.ok(quit.elapsedMs<=p.observeMs+350,JSON.stringify({timer,quit}));
+    assert.ok(quitAt!==null&&quitAt<=p.observeMs+350,JSON.stringify({quitAt,observeMs:p.observeMs,timer,quit}));
   }finally{await cleanup(p);}
 });
 test('timed out apply is cancelled before restore and cannot write later',async()=>{

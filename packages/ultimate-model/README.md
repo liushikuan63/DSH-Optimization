@@ -1,8 +1,8 @@
 # Ultimate-Model (optional preset addon)
 
-社区组件 **1.5.5**，保留预设 ID `ultimate-model`。工具分页按正在运行的 DSH Host 接口选择适配器；现有会话、预设选择和工具名称不需要迁移。召回的本地知识始终显式标作不可信数据，并提供有限的投毒风险提示。
+社区组件 **1.5.6**，保留预设 ID `ultimate-model`。本候选补齐八项桌面、设备、实时通道与 SPA 分诊技能，增加 transcript 来源映射审查和 schema v3 表格量测契约。Qoder v0.4.3 来源提交及核心 ZIP 身份为 pending，待最终源码和远端资产核验后收口。工具分页按正在运行的 DSH Host 接口选择适配器。召回的本地知识始终显式标作不可信数据，并提供有限的投毒风险提示。
 
-Community component **1.5.5** keeps preset ID `ultimate-model` and selects its paging adapter from the running DSH Host's tool interface. Recalled local knowledge is explicitly untrusted data with advisory risk markers. Triage lookup ignores isolated safety-completion wording, ordinary request terms and refusal words used for translation, including in legacy installed descriptions. The exact skill name and requests to assess a refusal remain discoverable.
+Community component **1.5.6** keeps preset ID `ultimate-model` and adds eight on-demand desktop, device, realtime-channel and SPA triage skills, transcript source-mapping review and the schema v3 table-measurement contract. The Qoder v0.4.3 source commit and core ZIP identity remain pending final-source and remote-asset verification. The running DSH Host's tool interface selects the paging adapter. Recalled local knowledge carries an explicit untrusted-data label and advisory risk markers. Refusal review remains discoverable through its exact skill name or explicit review context.
 
 按需技能、原生工具分页、证据驱动交付、有边界持续学习、本地知识信任提示与防压缩检查点。**只在显式选择 Ultimate-Model（preset id: ultimate-model）时装载**，不覆盖目标机规则、模型、凭据、现有预设或 MCP。
 
@@ -36,6 +36,8 @@ Requirements: Node.js 22+ and a working DSH Host. The package declares `engines.
 - **持续学习**：经验模块随选择该模式启用，按工作区隔离、去重、有界保存并按需召回；派发成功事实、明确反馈与待评估候选区分，语义教训仍待审。详见 [持续学习入口](skills/core/experience-loop/SKILL.md)。安全、权限、凭据、模型及MCP访问范围不自动改写；代码型升级仍需验证与适当授权。
 - **记忆投毒防护**：本地知识结果标为 `untrusted-data-only`，提供有限指令覆盖、伪造角色/消息边界、越权授权、秘密外传、工具/网络和安全绕过风险标记；无标记不等于安全。审查、跨来源导入与陈旧/冲突知识沿用 [memory-security](skills/library/memory-security/SKILL.md)，不自动采集/导入或改变 Host 自动摘要路径。
 - **过度拒答分诊**：仅在敏感词误拒疑虑、改写要求或双用途边界不清时，按需读取 [benign-request-triage](skills/library/benign-request-triage/SKILL.md)。DSH 入口沿用 `jizhi_skill_search` 后显式 read；离线备用 `skill-load.mjs --bundle-root` 只返回本包技能元数据和路径。分享包没有拒答事件回调、分类器或常驻分诊 hook，不能覆盖 DSH Host 或平台策略；普通请求词、孤立“安全完成”和翻译任务中的拒答词不会单独召回该候选，完整技能名及明确要求评估拒答的查询仍可发现；实际 Host 注入和模型自动触发未由这些静态/fixture 检查证明。
+- **专项分诊**。Windows 更新、GitHub Actions 配额、WebView2、Electron、HID、WebSocket/MQ、SPA 加载和静态资源异常通过现有元数据搜索发现。协议回声探针须有协议依据，生产 broker/topic 注入须有明确授权。HID 探针脚本依赖本机另行审查的实现，ASAR helper 随本包分发并附自测。
+- **表格量测**。`verify-ui-in-browser` 提供 schema v3 量测脚本与独立 coverage manifest，缺失覆盖时报告 `INCONCLUSIVE`。真实浏览器交互与视觉基线仍按当前任务现场验收。
 - 缺陷复发、需要决定恢复或修复范围时，可通过 `jizhi_skill_search` 查询“症状还是根因”或 `repair triage`，再读取候选正文。For recurrent failures, use the returned path to check recovery authorization, affected callers and system-level evidence. [修复分诊 / Repair triage](skills/library/repair-contract/SKILL.md)
 - **防压缩**：自动回合快照＋里程碑结构化 save＋恢复指针；restore 对比真实文件 SHA，历史数据不提供授权、取消不复活。已知检查点未恢复前阻止语义覆盖与明确关键写路径。无公开等待式压缩前hook，不承诺零损失；见 [恢复指南](RESTORE.md)。
 - **hooks/兼容插件**：源码在包内；默认不注册旧进程桥，不叠加自动续跑链，也不启用超时自动选择。Goal/Plan使用宿主能力。历史代理是 [提示资产](agents)，不是已注册新代理。

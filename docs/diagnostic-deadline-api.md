@@ -18,7 +18,7 @@ backend 必须实现以下契约；返回派发成功不代表动作完成。
 
 终态身份只在 runId/PID 匹配、clean:true、规范 ended 不早于绑定 started 且不晚于当前时间，并且所有相关进程消失时接受。仍有 Host 存活时不恢复。ParentPID、创建时间和已观察祖先检查保持严格。
 
-返回 `PASS` 要求没有失败、正常内容已恢复且没有超过时限；journal/receipt 错误同样保留为失败。正常恢复不证明 Host ACK、全部业务数据保存、账号状态或原生界面正常。backend 的约束是库保证成立的前提；操作系统停顿、休眠或阻塞 I/O 无法由普通 JavaScript 进程提供无条件硬实时保证。
+返回 `PASS` 要求没有失败、正常内容已恢复且没有超过时限；journal/receipt 错误同样保留为失败。停止路径事件先追加 journal，再派发退出，退出派发成功或失败后同步 journal。这样可避免逐事件同步把阻塞 I/O 放在停止请求之前。若进程在请求追加后、后续同步前崩溃，最新追加事件可能尚未持久化。正常恢复不证明 Host ACK、全部业务数据保存、账号状态或原生界面正常。backend 的约束是库保证成立的前提；操作系统停顿、休眠或阻塞 I/O 无法由普通 JavaScript 进程提供无条件硬实时保证。
 
 运行 `node --test scripts/tests/diagnostic-deadline.test.mjs` 执行37项隔离回归。测试使用真实、带随机 nonce 的 Node main/Host 子进程和 `os.tmpdir()` 下 `mkdtemp` 创建的独占目录。退出通过本 fixture 的 nonce 协议请求；父测试只用 signal 0 探测存活，不按 PID 发送终止信号。清理在读取nonce或写入命令前先核对真实目录、创建身份、固定前缀，拒绝树中的符号链接、junction和多硬链接文件；读取nonce后、命令写入前及删除前再复核。命令以独占新文件创建并核对打开的文件身份，不写穿既有别名。所有fixture进程退出后才删除临时目录，源码树不留 fixture 产物。新增真实junction、标记替换和hardlink反例验证外部自有对照目录字节不变。依赖 pin 与小文件 CAS 由显式测试 backend 提供，不是生产 DSH backend。
 

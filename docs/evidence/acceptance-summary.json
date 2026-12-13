@@ -1266,5 +1266,63 @@
       "action": "HOLD_UNTIL_LATER_EXPLICIT_CONSENT",
       "timeoutWasNotApproval": true
     }
+  },
+  "releaseReviews": {
+    "1.1.4": {
+      "reviewDate": "2026-12-11",
+      "status": "PASS_SCOPED_INDEPENDENT_REVIEW",
+      "evidenceDocument": "DSH-1.1.4-independent-review.md",
+      "source": {
+        "branch": "codex/memory-security-dsh-v1.1.4",
+        "commit": "8bf36ed63fbaaff37622dc45d101b646f91892b6",
+        "sharePackVersion": "1.1.4",
+        "componentVersion": "1.5.4"
+      },
+      "artifacts": [
+        {
+          "file": "Ultimate-Model-1.5.4.zip",
+          "bytes": 754090,
+          "members": 225,
+          "sha256": "f36fa269eb6eb610b2b38779dd1c887412e6705aeab44c7ced17271c6e742b1d",
+          "status": "PASS_FRESH_EXTRACTION_AND_SOURCE_BYTE_MATCH"
+        },
+        {
+          "file": "DSH-Optimization-1.1.4.zip",
+          "bytes": 1097922,
+          "members": 293,
+          "sha256": "33221b6bb66aa16cbedfc8892bbdb4dd7e4841f3e8365a2a62b6627aa5eb29ea",
+          "status": "PASS_FRESH_EXTRACTION_AND_SOURCE_BYTE_MATCH"
+        }
+      ],
+      "independentChecks": {
+        "repairContractRoute": {
+          "status": "PASS_AFTER_AUDIT_COPY_ASSERTION_ADAPTATION",
+          "cases": 12,
+          "positive": 6,
+          "neighboringOrExcluded": 6,
+          "originalProbeFirstFailureRetained": true
+        },
+        "officialManagerInstallReadback": {
+          "status": "PASS_ISOLATED_MANAGER_INSTALL_READBACK",
+          "managerVersion": "0.2.1-rc.3",
+          "installed": true,
+          "enabled": true,
+          "restartRequired": true,
+          "restartReason": "no-hmr"
+        },
+        "candidateFullTestSuites": "UNVERIFIED_NOT_RERUN_BY_INDEPENDENT_REVIEWER",
+        "fullPresetRestartAndRuntimeAdoption": "UNVERIFIED",
+        "currentSessionToolsAndCheckpoints": "UNVERIFIED",
+        "modelBehavior": "UNVERIFIED",
+        "hostInternalSqliteWalAndNativeSummaries": "UNVERIFIED_NOT_ACCESSED"
+      },
+      "releaseGates": {
+        "independentReview": "PASS",
+        "publication": "PENDING_QODER_0.4.0_RELEASE"
+      },
+      "activeHostAccessed": false,
+      "activeSqliteReadOrWritten": false,
+      "pushTagOrReleaseExecuted": false
+    }
   }
 }

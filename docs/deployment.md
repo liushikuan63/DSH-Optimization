@@ -1,6 +1,6 @@
 # 部署、升级与恢复
 
-分享包 1.1.5 内含 Ultimate-Model 1.5.5，沿用 `ultimate-model` ID。两个 ZIP 随同一固定提交交付，按发布页的构建记录和 SHA256 识别具体字节。选用模式后，可用 `jizhi_skill_search` 查询 `repair triage`，读取返回的 `skills/library/repair-contract/SKILL.md`，用“过度拒答”查询相邻分诊；普通“安全完成”、request/benign 词和翻译任务中的拒答词不得单独召回 `benign-request-triage`，完整技能名及明确要求评估拒答的查询仍可发现该候选。记忆召回的风险标记是启发式提示，宿主内部 SQLite 和自动摘要需要独立验证。已核实的 Host/API 基线为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5。1.5.5 候选的隔离实装与卸载对照使用官方管理器，具体候选的源码、包哈希和实测结果记入随版验收材料。完整预设启动、当前会话采用与模型行为待兼容 Host 验收。[1.1.5 验收](acceptance-1.1.5.md) · [1.1.4 历史验收](acceptance-1.1.4.md)
+分享包 1.1.6 候选内含 Ultimate-Model 1.5.6，沿用 `ultimate-model` ID。两个最终 ZIP 将由同一固定提交构建，按发布页的构建记录和 SHA256 识别具体字节。当前 Qoder v0.4.3 来源 pin 为 pending。选用模式后，可用 `jizhi_skill_search` 查询八项桌面、设备、实时通道与 SPA 分诊或 `repair triage`，再显式读取返回路径。误拒评估沿用明确语境检索。UI 量测按 schema v3 和独立 coverage manifest 检查。记忆召回风险标记提供启发式线索，宿主内部 SQLite 和自动摘要需要对应存储的验证。已核实的历史 Host/API 基线为 DSH NEXT 2.0.24-next 与 `dsh-system-prompt`/`dsh-agent` 0.2.2-rc.5。本候选源码、包哈希、隔离准备与实测结果记入随版验收材料。完整预设启动、当前会话采用与模型行为待兼容 Host 验收。[1.1.6 候选验收](acceptance-1.1.6.md) · [1.1.5 历史验收](acceptance-1.1.5.md)
 
 [English](en/deployment.md) | 简体中文
 

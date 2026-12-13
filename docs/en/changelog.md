@@ -4,6 +4,14 @@
 
 The repository version describes the full distribution; the plugin has its own version. When plugin bytes do not change, retain its version and original ZIP. A report update must not replace a same-named plugin archive with different content. All dates use Asia/Shanghai.
 
+## 1.1.6 — 2026-12-12 (candidate)
+
+- Ultimate-Model 1.5.6 connects eight specialist desktop, device, realtime-channel and SPA triage skills through the existing mode map, capability matrix and metadata search, with full-name and natural-query checks.
+- Bind WebView2 ownership to parent PIDs and creation times, echo probes to protocol definitions and production MQ injection to explicit authorization. Document HID error meanings and cancellation boundaries. The ASAR helper ships with fixture self-tests. HID probes require separately reviewed local scripts.
+- Extend memory review with transcript/session/message ID/excerpt mapping, promotion and unkeyed-digest evidence limits, same-transaction logical SQLite quarantine, exact archive members and recoverable cross-device failure handling.
+- Ship schema v3 UI measurement scripts and an independent coverage manifest. Missing coverage reports INCONCLUSIVE. Live-host, device and browser visual acceptance require evidence through their actual entries.
+- Keep the Qoder v0.4.3 source commit and core ZIP identity pending. Rebuild and verify final assets after pinning. Preserve the 1.1.5 acceptance originals and summary sidecar. [Candidate acceptance](acceptance-1.1.6.md)
+
 ## 1.1.5 — 2026-12-12 (candidate)
 
 - Ultimate-Model 1.5.5 corrects `benign-request-triage` lookup boundaries. Isolated safety-completion wording, ordinary request/benign terms and refusal words used for translation no longer recall the skill, including through legacy descriptions. The exact skill name, explicit triage queries and requests to assess a refusal remain discoverable.

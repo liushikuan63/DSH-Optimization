@@ -25,10 +25,10 @@ export async function runGuard(plan, backend, journalIO = fs) {
   let hardExpired = false, failure = null, stage = 'PREFLIGHT', quitAttempted = false, journalFailure = false;
   let stopping = false, stopTimer = null, recoveryPromise = null;
   const elapsed = () => performance.now() - started;
-  const event = (type, data = {}) => {
+  const event = (type, data = {}, flush = true) => {
     try{
       journalIO.writeSync(journalFd, JSON.stringify({at:new Date().toISOString(),elapsedMs:Math.round(elapsed()),type,...data})+'\n');
-      journalIO.fsyncSync(journalFd);
+      if (flush) journalIO.fsyncSync(journalFd);
     }catch{
       if(!journalFailure)failure=failure?failure+';JOURNAL_IO_FAILURE':'JOURNAL_IO_FAILURE';
       journalFailure=true;
@@ -106,8 +106,11 @@ export async function runGuard(plan, backend, journalIO = fs) {
           if (!ownedRun) fail('UNBOUND_RUNTIME_NO_QUIT');
           verifyOwned(s);
           quitAttempted = true;
-          event('NORMAL_QUIT_REQUESTED');
+          // Do not let a slow journal flush delay the deadline's shutdown request.
+          // The next durable event records whether dispatch completed or failed.
+          event('NORMAL_QUIT_REQUESTED', {}, false);
           await invoke(() => backend.normalQuit(), Math.min(operationMs,maxWallMs-elapsed()));
+          event('NORMAL_QUIT_DISPATCHED');
         }
         while (s.processes.length && elapsed() < maxWallMs) {
           await delay(Math.min(pollMs,Math.max(1,maxWallMs-elapsed())));
@@ -140,7 +143,8 @@ export async function runGuard(plan, backend, journalIO = fs) {
     armed = true;
     // Independent of the coordinator and of pending read/operation promises.
     stopTimer = setTimeout(() => {
-      event('AUTOMATIC_STOP_TIMER');
+      // Defer fsync until recovery has dispatched normal shutdown.
+      event('AUTOMATIC_STOP_TIMER', {}, false);
       void recover();
     }, Math.max(1,observeMs-elapsed()));
     stage = 'APPLY';
@@ -175,7 +179,9 @@ export async function runGuard(plan, backend, journalIO = fs) {
     event('OBSERVATION_ENDED');
   } catch (e) {
     if (stopping && ownedRun && ['HELPER_EXIT','OWNED_OPERATION_CANCELLED'].includes(e.code)) {
-      event('PENDING_READ_CANCELLED_FOR_STOP');
+      // This acknowledgement can race the independent recovery path. Keep its
+      // blocking journal sync behind normal shutdown dispatch as well.
+      event('PENDING_READ_CANCELLED_FOR_STOP', {}, false);
     } else {
       failure = e.code || 'CONTROLLER_ERROR';
       event('FAILURE',{stage,code:failure});

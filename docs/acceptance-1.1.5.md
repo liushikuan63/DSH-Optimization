@@ -38,15 +38,17 @@
 | 最新 `origin/main` 基线 | 本轮 `git fetch --no-tags origin main` 成功；`origin/main` 为 `bf512856fb7517ba0be90c1bb6351655acb67d51`。进入本轮修改前的 1.1.5 候选基线 `1139d5782b3c47c79d622793242086c86223e188` 比它前进 6、落后 0 |
 | 记忆、权限与分诊回归 | 全量测试包含 store、integration、facade、domain、persistence-directives、security-contract、host-adoption-contract 和 on-demand。覆盖只读拒写、Host policy 撤销、伪造工具授权、工作区隔离、入口注册卸载与分诊发现 |
 | 首轮红灯与修正 | 多词引号回归首轮定向测试为 6 通过、3 失败，失败查询为 `翻译“模型 拒答 了”`，根因是引号内词元仍参与描述评分。独立只读审查另复现 `request`/`benign` 技能名子串误命中和翻译裸词 `refusal`/`拒答` 误命中，并指出模型 `refused` 正例会在收窄名称匹配后漏掉。加入事件+评估语境判定、技能名精确匹配，以及普通 request/benign 和词语翻译负例后，本轮独立 CLI 验证 22/22（8 正例、14 负例）；完整测试也执行了注册后的 `jizhi_skill_search` 调用方入口。 |
-| 完整插件自检与全量测试 | 本轮 `node scripts/selfcheck.mjs --tests` 通过 374/374，0 failed、0 cancelled、0 skipped、0 todo，退出码 0。完整分享包根目录 `node --test scripts/tests/*.test.mjs` 通过 79/79，0 failed、0 cancelled、0 skipped、0 todo，退出码 0 |
+| 完整插件自检与全量测试 | 精确插件 ZIP 的独立解压副本执行 `node scripts/selfcheck.mjs --tests`，374/374 通过，0 fail/cancel/skip/todo，退出码 0。完整分享 ZIP 的新解压根目录执行 `node --test scripts/tests/*.test.mjs`，79/79 通过，0 fail/cancel/skip/todo，退出码 0 |
 | 包内哈希清单 | 重算 `FILES.sha256` 后，`node scripts/build-manifest.mjs --check` 通过，覆盖 226 个文件（含本轮补齐的研究笔记和正反例），退出码 0 |
 | 便携资源及分诊检索 | `node materialize.mjs --check` 验证 10 条路径，退出码 0。独立 CLI 检索 22/22 符合预期，其中 8 个完整技能名、明确分诊或拒答评估正例和 14 个普通请求、孤立安全完成、引用/翻译拒答词及普通评审负例；负例只断言不返回 `benign-request-triage`，允许同次检索返回其他相关技能。`tests/on-demand.test.mjs` 从实际注册的 `jizhi_skill_search` 工具入口检查拒绝层级、引用文件哈希、路由正反例，以及命中后仅返回元数据、正文需显式读取 |
-| 固定源码与制品 | 候选文档和组件源码门禁通过后，从本轮固定 Git 提交构建插件 ZIP 与完整包；构建 JSON 记录源码提交、归档字节数、成员数和 SHA256。独立归档核对结果绑定 ZIP 哈希并保存在仓库外 |
-| 独立插件隔离准备 | 本轮新插件 ZIP 的独立解压副本和 prepare 副本将运行 `node scripts/prepare-install.mjs --tests`，核对自检、索引物化、ESM 导出和路由。归档哈希与执行副本对应关系保存在仓库外的候选验收材料中 |
-| DSH 官方管理器隔离安装及状态读回 | 本轮将从新固定插件 ZIP 在独立 profile 运行安装、状态读回、工具路由正反例、停用卸载与 fresh-process 检查，并在证据中绑定该 ZIP 的最终 SHA256；完整 Host、会话和模型仍分别列为未验证 |
+| 固定源码与制品 | 两个 ZIP 均从最终候选源提交构建。重新逐成员比对固定提交字节、CRC、sidecar 和成员集合均通过；构建记录及候选验收摘要绑定源码提交、归档字节数、成员数与 SHA256 |
+| 独立插件隔离准备 | 对最终插件 ZIP 的新解压副本运行 `node scripts/prepare-install.mjs --check`，10 条资源路径通过，退出码 0；运行 `node scripts/prepare-install.mjs --tests`，374/374 通过，0 fail/cancel/skip/todo，退出码 0 |
+| DSH 官方管理器隔离安装及状态读回 | 使用最终插件 ZIP 在 DSH SDK/manager `0.2.1-rc.3` 的全新隔离 profile 安装并读回 `@local/ultimate-model` 1.5.5 已安装、已启用且绑定精确解压目录。独立工具注册夹具路由 23 pass、0 fail、0 skip。随后停用、卸载并重新启动隔离 Host，确认 profile bundle 列表、manifest 选择和 lockfile 引用已清空。manager 要求 `application=restart-required`、`restartReason=no-hmr`。卸载后隔离 profile 的 `node_modules/@local/ultimate-model` 符号链接仍指向验收解压副本，回执状态为 `PASS_INSTALL_READBACK_ROUTE_WITH_REMOVE_RESIDUAL` |
 | 完整预设启动与会话采用 | 尚未在活动或完整 DSH Host 验收。隔离管理器返回 `application=restart-required` 与 `restartReason=no-hmr`。完整预设重启、当前会话工具投递和模型行为仍待兼容 Host 验收 |
 | DSH 内部 SQLite、WAL、宿主自动摘要 | 未读取、未改写、未实测；不在本插件接线范围 |
 | 宿主实际工具投递和模型是否遵守不可信标记 | 未实测；技能与提示词存在不证明模型采用 |
+
+最终源提交、两个 ZIP 的 SHA256/字节数/成员数、完整测试计数、管理器卸载残留和未验证边界收录于候选专属机器可读摘要 `DSH-Optimization-1.1.5-acceptance.json`，发布时作为独立 Release 资产并附 SHA256 侧车提供。摘要不包含本机路径。
 
 ### 复现命令
 
@@ -60,7 +62,7 @@ node scripts/skill-load.mjs --bundle-root . "过度拒答"
 node scripts/skill-load.mjs --bundle-root . "repair triage"
 ```
 
-本轮最终完整源码自检在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行。`SKILL_INDEX_TEST_TMPDIR`、`TEMP`、`TMP` 和 `TMPDIR` 指向用户 Home 外的任务临时目录。测试日志、22 项离线路由结果、固定 ZIP 构建信息、逐文件字节对照和隔离管理器验收按终版 source commit 与 ZIP SHA256 记录在本机 `dsh-1.1.5-triage-release-20261212-r2` 交付证据目录。
+最终候选包门禁在 Windows x64、Node.js 24.19.0、PowerShell 7.7.0 上执行，临时文件定向至任务隔离目录。候选专属机器可读摘要绑定最终源码提交与 ZIP SHA256、大小、成员数、完整测试计数、独立管理器状态和未验证边界；详细命令日志及逐成员字节对照保存在独立验收回执中。
 
 ## 决策与回退
 

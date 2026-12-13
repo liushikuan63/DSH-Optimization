@@ -27,6 +27,14 @@ description: 页面、组件、样式、主题或交互改动后的真实界面�
 - 主题问题读computed style，而非只凭截图猜颜色。CSS变量在声明元素上解析，子级变量不能改变已计算后继承的值。
 - 检查布局裁切、缩放、主题切换、焦点与交互反馈；按当前改动选择范围，不为不相关功能扩展验收。
 
+## 表格量测契约
+
+- 表格量测使用 schema v3。页面键固定为 `location.pathname + location.search`；hash 路由须由项目提供稳定路由键。
+- 观测 JSON 只记录实际测量结果。预期路由、表格、行列索引从独立 coverage manifest 提供，并通过 `--coverage-file` 传给断言脚本；不能从观测结果反向生成预期覆盖。
+- manifest 缺失、状态为 inconclusive 或覆盖字段不完整时，结果为 `INCONCLUSIVE`，不能汇总为通过。夹具只证明 schema、覆盖比对和判定器行为。
+- 真实视觉验收仍须打开受影响页面、走实际交互并保留截图对比。schema v3 校验通过或浏览器量测完整均不能单独证明视觉 parity。
+- 具体字段、独立 manifest 示例和退出码见 [表格布局清单](references/table-layout-checklist.md)；配套脚本为 `scripts/measurement-contract.cjs`、`scripts/assert-no-wrap.cjs` 和 `scripts/assert-column-align.cjs`。
+
 ## 请求负对照
 
 - SPA任意路径可能返回200 HTML；同轮请求真实API与不存在路径，比状态、content-type、响应语义。
