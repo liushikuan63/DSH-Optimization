@@ -2,7 +2,7 @@
 
 [English](en/acceptance-1.1.6.md) · 简体中文
 
-本候选包含 Ultimate-Model 1.5.6，保留 ultimate-model ID。当前 DSH 候选位于隔离工作树，HEAD 为 048b261b717c929b38ec6e1adf19a6ca5b008a04，工作树有 16 个已修改跟踪文件，尚未冻结。Qoder v0.4.2 提交 e01e633f481d37d1da8fe5011017ec417172ebf9 仅作为历史基线。新增记忆安全与分诊改进固定来自 Qoder v0.4.4 提交 a1bc05225c4fa9f4cae557965ef7b03214330fa5；本地核心 ZIP SHA-256 候选为 f536b527823a7ceffbe9679c476a76fdc0257f2a803fbb6e1434a21350e8f058。公开 Release 资产字节读回仍 pending。
+本候选包含 Ultimate-Model 1.5.6，保留 ultimate-model ID。当前 DSH 候选位于隔离工作树，HEAD 为 048b261b717c929b38ec6e1adf19a6ca5b008a04，工作树有 16 个已修改跟踪文件，尚未冻结。Qoder v0.4.2 提交 e01e633f481d37d1da8fe5011017ec417172ebf9 仅作为历史基线。新增记忆安全与分诊改进固定来自 Qoder v0.4.4 提交 1039ae379c2bbd5cab2c105a224d7868d2ecc81d；本地核心 ZIP SHA-256 候选为 0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a。公开 Release 资产字节读回仍 pending。
 
 ## 变更与边界
 
@@ -21,7 +21,7 @@
 | UI schema v3 测量契约 | `node --test skills/core/verify-ui-in-browser/scripts/measurement-contract.test.cjs`，10/10 通过 |
 | 便携资源检查 | `node materialize.mjs --check` 与 `node scripts/prepare-install.mjs --check` 均通过，各验证 10 条资源路径，均为只读 |
 | 组件发布清单 | `node scripts/build-manifest.mjs --check` 通过，覆盖 250 个文件 |
-| Qoder v0.4.4 固定来源与公开资产 | 提交 a1bc05225c4fa9f4cae557965ef7b03214330fa5、本地候选核心 ZIP 为 7,232,686 字节、SHA-256 `f536b527823a7ceffbe9679c476a76fdc0257f2a803fbb6e1434a21350e8f058`，并记录 30 条来源哈希、26 个核心成员、4 个 source-only 测试文件和已核对的 MIT LICENSE 哈希；公开资产字节读回仍 pending，最终 DSH 包需在其完成后重建与验收 |
+| Qoder v0.4.4 固定来源与公开资产 | 提交 1039ae379c2bbd5cab2c105a224d7868d2ecc81d、本地候选核心 ZIP 为 7,245,705 字节、SHA-256 `0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a`，并记录 30 条来源哈希、26 个核心成员、4 个 source-only 测试文件和已核对的 MIT LICENSE 哈希；公开资产字节读回仍 pending，最终 DSH 包需在其完成后重建与验收 |
 | 当前工作区根目录发布脚本 | 本次 pin 元数据刷新后重新运行 `node --test scripts/tests/*.test.mjs`，79/79 通过，0 失败、取消、跳过、todo，退出码 0，含全部 37 项 deadline 回归。详细计时证据见下节的历史复验记录 |
 | 既有 pre-pin 快照 ZIP 根目录测试 | SHA-256 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。默认和串行整包运行均为 78/79 通过、1 失败、0 跳过，失败为 `absolute stop timer cancels a slow pending read and restores on time` 的退出请求时限断言。旧 ZIP 的针对性重跑为 1/1 通过 |
 | PowerShell 作用域与备份回归 | 从 `packages/ultimate-model` 运行 `pwsh -NoProfile -File tests/queue-scope.test.ps1`，11/11 断言通过；运行 `pwsh -NoProfile -File tests/backup-file.test.ps1 -IncludeMigrationApplyFixture`，7/7 检查通过，两个进程退出码均为 0 |
@@ -43,7 +43,7 @@
 
 Qoder v0.4.4 最终提交已固定；公开核心 ZIP 字节读回仍待完成。确认线上字节与当前 SHA-256 pin 匹配后，按顺序完成：
 
-1. 从 Qoder 远端读回 v0.4.4 Release 核心 ZIP，核对其字节和 SHA-256 `f536b527823a7ceffbe9679c476a76fdc0257f2a803fbb6e1434a21350e8f058`，并对照固定提交与包成员验证 manifest 的 30 条来源哈希、26 个核心成员、4 个 source-only 测试文件及 MIT LICENSE 哈希。匹配后更新 releaseVerification 的公开验真字段；若线上哈希不匹配，先调查差异，不覆盖现有 pin。v0.4.2 继续标作历史基线。
+1. 从 Qoder 远端读回 v0.4.4 Release 核心 ZIP，核对其字节和 SHA-256 `0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a`，并对照固定提交与包成员验证 manifest 的 30 条来源哈希、26 个核心成员、4 个 source-only 测试文件及 MIT LICENSE 哈希。匹配后更新 releaseVerification 的公开验真字段；若线上哈希不匹配，先调查差异，不覆盖现有 pin。v0.4.2 继续标作历史基线。
 2. 运行来源/安全/路由定向测试、UI 契约、`node scripts/selfcheck.mjs --tests`、materialize 和 prepare 检查、manifest 检查、根目录 `node --test scripts/tests/*.test.mjs` 及两个 PowerShell 回归脚本。把实际退出码、计数和跳过数绑定到最终候选字节。
 3. 固定并提交 DSH 候选源码。从该准确提交在仓库外全新目录构建两个 ZIP：`python -X utf8 scripts/build-release.py --output-dir <全新仓库外目录> --source-commit <固定 DSH 提交> --component all`。
 4. 独立检查 build JSON 和两个 SHA256 sidecar。将 ZIP 解压至全新目录，检查 CRC 与准确成员集合，逐文件对照固定 Git 提交字节，再从解压后的字节运行根目录和插件门禁。把完整成员清单与验收回执写在源码 checkout 外并绑定提交和 ZIP 哈希。

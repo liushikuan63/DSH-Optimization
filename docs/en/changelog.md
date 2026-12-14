@@ -10,7 +10,7 @@ The repository version describes the full distribution; the plugin has its own v
 - Bind WebView2 ownership to parent PIDs and creation times, echo probes to protocol definitions and production MQ injection to explicit authorization. Document HID error meanings and cancellation boundaries. The ASAR helper ships with fixture self-tests. HID probes require separately reviewed local scripts.
 - Extend memory review with transcript/session/message ID/excerpt mapping, promotion and unkeyed-digest evidence limits, same-transaction logical SQLite quarantine, exact archive members and recoverable cross-device failure handling.
 - Ship schema v3 UI measurement scripts and an independent coverage manifest. Missing coverage reports INCONCLUSIVE. Live-host, device and browser visual acceptance require evidence through their actual entries.
-- Qoder v0.4.4 is pinned to commit `a1bc05225c4fa9f4cae557965ef7b03214330fa5` and local candidate core ZIP SHA-256 `f536b527823a7ceffbe9679c476a76fdc0257f2a803fbb6e1434a21350e8f058`. Public asset byte readback and final-package acceptance after pinning remain pending. Preserve the 1.1.5 acceptance originals and summary sidecar. [Candidate acceptance](acceptance-1.1.6.md)
+- Qoder v0.4.4 is pinned to commit `1039ae379c2bbd5cab2c105a224d7868d2ecc81d` and local candidate core ZIP SHA-256 `0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a`. Public asset byte readback and final-package acceptance after pinning remain pending. Preserve the 1.1.5 acceptance originals and summary sidecar. [Candidate acceptance](acceptance-1.1.6.md)
 
 ## 1.1.5 — 2026-12-12 (candidate)
 
