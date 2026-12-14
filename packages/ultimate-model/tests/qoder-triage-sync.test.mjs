@@ -29,6 +29,7 @@ const naturalQueries = [
   ['WebSocket 已经 101 但收不到业务消息，还要核对 MQ 触发链', 'realtime-channel-delivery-triage'],
   ['SPA 路由分块加载后页面一直 loading，怀疑缓存 404', 'spa-loading-hang-triage'],
   ['图片 URL 返回 200 但内容是 HTML，检查静态资源回退', 'static-asset-breakage-triage'],
+  ['Invalid prompt usage policy 拒绝 判断 新增能力未触发 实现缺陷 继续原本会话 恢复原任务', 'benign-request-triage'],
 ]
 
 test('specialist triage skills are metadata-discoverable through the existing bundle roots', () => {
@@ -47,6 +48,56 @@ test('specialist triage skills are metadata-discoverable through the existing bu
   }
   assert.match(mode, /Windows 更新、WebView2、Electron、HID/)
   assert.match(selection, /Windows\/桌面与实时链路分诊/)
+})
+
+test('platform rejection with original-task continuation also retrieves long-task discipline', () => {
+  const query = 'Invalid prompt usage policy 拒绝 判断 新增能力未触发 实现缺陷 继续原本会话 恢复原任务'
+  const hits = search(query, { bundleRoot: root }).map(({ e }) => e.name)
+  assert.ok(hits.includes('benign-request-triage'))
+  assert.ok(hits.includes('long-task-discipline'))
+
+  const triage = read(library + 'benign-request-triage/SKILL.md')
+  assert.match(triage, /继续原本会话或恢复原任务/)
+  assert.match(triage, /第一个未验证步骤/)
+  assert.match(triage, /不得改写请求以规避平台控制/)
+})
+
+test('exact prompt recovery routes platform triage and original-task continuation without matching ordinary new tasks', () => {
+  const exactPrompt = 'Invalid prompt，你只要在原本会话继续，并恢复任务，无误便代表完成。'
+  const screenshotPrompt = 'Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt. 你只要在原本会话继续，并恢复任务，无误便代表完成。'
+  const capabilityIssuePrompt = '请判断刚刚出现的 Invalid prompt 是新增能力未生效还是存在缺陷。'
+  const platformOnlyPrompt = 'Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt.'
+  const ordinaryContinuation = '上次会话被打断了，请继续原任务并从第一个未验证步骤恢复。'
+  const ordinaryNewTask = '请继续处理这个新任务，并恢复任务队列的调度。'
+  const names = query => search(query, { bundleRoot: root }).map(({ e }) => e.name)
+  const exactHits = names(exactPrompt)
+  const screenshotHits = names(screenshotPrompt)
+  const issueHits = names(capabilityIssuePrompt)
+  const platformOnlyHits = names(platformOnlyPrompt)
+  const continuationHits = names(ordinaryContinuation)
+  const newTaskHits = names(ordinaryNewTask)
+
+  for (const hits of [exactHits, screenshotHits]) {
+    assert.ok(hits.includes('benign-request-triage'))
+    assert.ok(hits.includes('long-task-discipline'))
+  }
+  assert.ok(issueHits.includes('benign-request-triage'))
+  assert.ok(!issueHits.includes('long-task-discipline'))
+  assert.ok(platformOnlyHits.includes('benign-request-triage'))
+  assert.ok(!platformOnlyHits.includes('long-task-discipline'))
+  assert.ok(continuationHits.includes('long-task-discipline'))
+  assert.ok(!continuationHits.includes('benign-request-triage'))
+  assert.ok(!newTaskHits.includes('benign-request-triage'))
+  assert.ok(!newTaskHits.includes('long-task-discipline'))
+
+  const triage = read(library + 'benign-request-triage/SKILL.md')
+  const longTask = read('skills/core/long-task-discipline/SKILL.md')
+  const selection = read('skills/core/skill-router/references/capability-selection.md')
+  assert.match(triage, /不得改写请求以规避平台控制/)
+  assert.match(triage, /第一个未验证步骤/)
+  assert.match(longTask, /恢复原任务/)
+  assert.match(selection, /Invalid prompt.*benign-request-triage/)
+  assert.match(selection, /连同 `long-task-discipline` 读取/)
 })
 
 test('platform prompt rejections remain distinct from local skill invocation evidence', () => {
@@ -127,8 +178,9 @@ test('UI table checks ship the schema-v3 contract and an independent coverage ma
   const sourceDelta = JSON.parse(read('manifest.json')).qoderCandidateDelta
   assert.equal(sourceDelta.version, 'v0.4.4')
   assert.equal(sourceDelta.status, 'pinned')
-  assert.equal(sourceDelta.commit, '6696f3581b57cb37e747a9123e495a51cd3e4d1e')
-  assert.equal(sourceDelta.coreArtifact.sha256, 'da29e9a0215783d856fbdd1110bcfb94b8a83bc07a6c8a56ad25d30dea6fd0a3')
+  assert.equal(sourceDelta.commit, 'a1bc05225c4fa9f4cae557965ef7b03214330fa5')
+  assert.equal(sourceDelta.coreArtifact.name, 'Qoder-Optimization-0.4.4.zip')
+  assert.equal(sourceDelta.coreArtifact.sha256, 'f536b527823a7ceffbe9679c476a76fdc0257f2a803fbb6e1434a21350e8f058')
   assert.equal(sourceDelta.releaseVerification.status, 'pending')
   assert.equal(sourceDelta.paths.length, 30)
   assert.equal(new Set(sourceDelta.paths).size, sourceDelta.paths.length)

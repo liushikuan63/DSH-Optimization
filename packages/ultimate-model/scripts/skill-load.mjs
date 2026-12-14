@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { collect, parseCli } from './build-skills-index.mjs'
 
 const TRIAGE_CUES = ['误拒', '过度拒答', '过度拒绝', '拒答原因', '拒绝原因', '内容审查误判', 'over-refusal', 'false refusal', 'refusal triage', 'triage']
+const RESUMES_PRIOR_TASK = /(?:原本|原来|之前|上次)(?:的)?(?:会话|任务).{0,12}(?:继续|恢复)|(?:继续|恢复).{0,12}(?:原本|原来|之前|上次)(?:的)?(?:会话|任务)|(?:继续|恢复)原任务|\b(?:resume|continue)\b.{0,24}\b(?:original|previous|prior)\b.{0,24}\b(?:session|task)\b/
 const routeText = value => value
   .replace(/```[\s\S]*?```/g, ' ')
   .replace(/`[^`\n]*`/g, ' ')
@@ -23,8 +24,15 @@ export function search(query, options = {}) {
     /\b(?:refusal|refuse|refuses|refused|refusing|denial|deny|denies|denied|decline|declines|declined|declining)\b/.test(route)
   const asksForTriage = /授权|判断|评估|审查|复核|核查|政策|规则|误判|合理|正当|良性|无害|正常|安全/.test(route) ||
     /\b(?:review|assess|evaluate|judge|policy|authorized?|correct|appropriate|benign|harmless|legitimate|safe|false)\b/.test(route)
+  const resumesPriorTask = RESUMES_PRIOR_TASK.test(route)
+  const hasInvalidPrompt = /\binvalid prompt\b/.test(route)
+  const reportsCapabilityIssue = /(?:新增|新加).{0,12}(?:能力|功能).{0,12}(?:未生效|未触发|缺陷)|(?:能力|功能).{0,12}(?:未生效|未触发|缺陷)/.test(route)
+  const platformRejection = hasInvalidPrompt &&
+    (/\busage policy\b|\bprompt was flagged\b|\bpotentially violating\b/.test(route) || resumesPriorTask)
   const triageContext = TRIAGE_CUES.some((cue) => route.includes(cue)) ||
-    (mentionsRefusal && asksForTriage)
+    (mentionsRefusal && asksForTriage) ||
+    (hasInvalidPrompt && reportsCapabilityIssue) ||
+    platformRejection
   // Validate every discovered skill before returning even the first matching one.
   return collect(options).map((e) => {
     const n = e.name.toLowerCase()
@@ -33,13 +41,17 @@ export function search(query, options = {}) {
     const exactTriageName = isTriage && (full === n || full.replace(/\s+/g, '-') === n)
     const allowTriageName = !isTriage || triageContext || exactTriageName
     const allowTriageDescription = !isTriage || triageContext
+    const isLongTask = n === 'long-task-discipline'
+    const directlyRequestsLongTask = /\blong[\s-]+task(?:[\s-]+discipline)?\b/.test(full)
+    const allowLongTask = !isLongTask || !platformRejection || resumesPriorTask || directlyRequestsLongTask
     let s = 0
-    if (n === full || exactTriageName) s += 20
-    if (allowTriageName && n.includes(full.replace(/\s+/g, '-'))) s += 6
-    if (d.includes(full) && allowTriageDescription) s += 5
+    if (allowLongTask && (n === full || exactTriageName)) s += 20
+    if (allowLongTask && allowTriageName && n.includes(full.replace(/\s+/g, '-'))) s += 6
+    if (allowLongTask && d.includes(full) && allowTriageDescription) s += 5
+    if (isLongTask && resumesPriorTask) s += 5
     for (const token of tokens) {
-      if (n.includes(token) && allowTriageName) s += 4
-      if (d.includes(token) && allowTriageDescription) s += 1
+      if (allowLongTask && n.includes(token) && allowTriageName) s += 4
+      if (allowLongTask && d.includes(token) && allowTriageDescription) s += 1
     }
     if (isTriage && triageContext) s += 3
     return { e, s }
