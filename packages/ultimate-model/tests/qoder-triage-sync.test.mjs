@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import vm from 'node:vm'
 import { search } from '../scripts/skill-load.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -169,27 +170,156 @@ test('UI table checks ship the schema-v3 contract and an independent coverage ma
   assert.match(text, /INCONCLUSIVE/)
   assert.match(text, /cannot.*prove.*visual parity|不能单独证明视觉 parity/i)
   const checklist = read('skills/core/verify-ui-in-browser/references/table-layout-checklist.md')
-  assert.match(checklist, /location\.pathname \+ location\.search/)
+  assert.match(checklist, /const page = location\.pathname;/)
+  assert.doesNotMatch(checklist, /location\.(?:search|href)/)
   assert.match(checklist, /--coverage-file/)
   assert.doesNotMatch(checklist, /node scripts\/assert-edge-gutter/)
   for (const file of ['measurement-contract.cjs', 'assert-no-wrap.cjs', 'assert-column-align.cjs']) {
     assert.ok(fs.statSync(path.join(root, 'skills/core/verify-ui-in-browser/scripts', file)).isFile())
   }
+})
+
+test('Qoder provenance pins the Git sources and packaged bytes independently', () => {
   const sourceDelta = JSON.parse(read('manifest.json')).qoderCandidateDelta
   assert.equal(sourceDelta.version, 'v0.4.4')
   assert.equal(sourceDelta.status, 'pinned')
-  assert.equal(sourceDelta.commit, '1039ae379c2bbd5cab2c105a224d7868d2ecc81d')
+  assert.equal(sourceDelta.commit, 'f7c15213249753077a5277c25f992855f1596727')
   assert.equal(sourceDelta.coreArtifact.name, 'Qoder-Optimization-0.4.4.zip')
-  assert.equal(sourceDelta.coreArtifact.sha256, '0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a')
-  assert.equal(sourceDelta.releaseVerification.status, 'pending')
+  assert.equal(sourceDelta.coreArtifact.sha256, '323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09')
+  assert.equal(sourceDelta.coreArtifact.bytes, 7247385)
+  assert.deepEqual(sourceDelta.releaseVerification, {
+    status: 'verified',
+    url: 'https://github.com/liushikuan63/Qoder-Optimization/releases/download/v0.4.4/Qoder-Optimization-0.4.4.zip',
+    verifiedAt: '2026-12-14T17:33:43Z',
+    method: 'GitHub Releases API asset digest',
+    assetDigest: 'sha256:323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09',
+    assetBytes: 7247385,
+  })
   assert.equal(sourceDelta.paths.length, 30)
   assert.equal(new Set(sourceDelta.paths).size, sourceDelta.paths.length)
   assert.deepEqual(Object.keys(sourceDelta.sourceFileHashes).sort(), [...sourceDelta.paths].sort())
   assert.equal(Object.values(sourceDelta.sourceFileHashes).every(hash => /^[0-9a-f]{64}$/.test(hash)), true)
   assert.equal(sourceDelta.corePackagePaths.length, 26)
+  assert.deepEqual(Object.keys(sourceDelta.corePackageSha256).sort(), [...sourceDelta.corePackagePaths].sort())
+  for (const member of sourceDelta.corePackagePaths) {
+    assert.match(sourceDelta.corePackageSha256[member], /^[0-9a-f]{64}$/)
+  }
+  const normalized = sourceDelta.corePackagePaths.filter(member =>
+    sourceDelta.corePackageSha256[member] !== sourceDelta.sourceFileHashes[member])
+  assert.deepEqual(normalized.map(member => path.basename(member)).sort(), [
+    'control-icon.ps1', 'tray-inventory.ps1', 'win32-tray.ps1',
+  ])
   assert.equal(sourceDelta.sourceOnlyPaths.length, 4)
   assert.deepEqual([...sourceDelta.corePackagePaths, ...sourceDelta.sourceOnlyPaths].sort(), [...sourceDelta.paths].sort())
   assert.equal(sourceDelta.licenseSha256, 'b22c4b160b3009d41a626c558dcee2e824bddc255752eb33df63c58c591c8149')
   assert.ok(sourceDelta.paths.includes('scripts/continuity.cjs'))
   assert.ok(sourceDelta.paths.includes('scripts/memory-risk-guard.js'))
+})
+
+async function collectFixedEdge({ inner, outer, layout, direction = 'ltr', adapter = {} }) {
+  const checklist = read('skills/core/verify-ui-in-browser/references/table-layout-checklist.md')
+  const collector = checklist.match(/```js\r?\n([\s\S]*?)```/)[1]
+  const rect = () => ({ left: 700, right: 800, width: 100, height: 40 })
+  const fixedCell = {
+    getBoundingClientRect: rect,
+    classList: { contains: name => name === 'el-table-fixed-column--right' },
+    closest: () => null,
+  }
+  const table = {
+    getBoundingClientRect: rect,
+    getAttribute: () => 'replace-with-real-table-name',
+    querySelector(selector) {
+      // A combined selector returns the outer wrapper first in document order.
+      if (selector.split(/,\s*/).includes('.el-table__body-wrapper')) return outer
+      if (selector === '.el-table__body-wrapper .el-scrollbar__wrap') return inner
+      return null
+    },
+    querySelectorAll: selector => selector.includes('td.el-table-fixed-column--right') ? [fixedCell] : [],
+  }
+  let frames = 0
+  const result = await vm.runInNewContext(collector.replace("scrollModel: 'ltr',", "scrollModel: 'ltr', ...adapter,"), {
+    adapter,
+    location: { pathname: '/records', search: '' },
+    document: { querySelectorAll: () => [table] },
+    getComputedStyle: () => ({ direction, opacity: '1' }),
+    requestAnimationFrame(callback) {
+      frames += 1
+      layout?.(frames)
+      callback()
+    },
+  })
+  return result.tables[0].fixedChecks[0].reachedLogicalEdge
+}
+
+test('column collector scrolls the inner viewport and falls back only when it is absent', async () => {
+  const outer = { scrollLeft: 0, scrollWidth: 914, clientWidth: 800 }
+  const inner = { scrollLeft: 0, scrollWidth: 1194, clientWidth: 800 }
+  assert.equal(await collectFixedEdge({ inner, outer }), true)
+  assert.equal(inner.scrollLeft, 394)
+  assert.equal(outer.scrollLeft, 0)
+  inner.scrollWidth = inner.clientWidth
+  assert.equal(await collectFixedEdge({ inner, outer }), false)
+  assert.equal(outer.scrollLeft, 0)
+  outer.scrollWidth = outer.clientWidth
+  assert.equal(await collectFixedEdge({ outer }), false)
+  outer.scrollWidth = 914
+  assert.equal(await collectFixedEdge({ outer }), true)
+  assert.equal(outer.scrollLeft, 114)
+  assert.equal(await collectFixedEdge({}), false)
+})
+
+test('column collector retries a changed scroll boundary once and rejects drift or a stalled viewport', async () => {
+  const inner = { scrollLeft: 0, scrollWidth: 1194, clientWidth: 800 }
+  const grow = frame => {
+    if (frame === 2) inner.scrollWidth = 1234
+  }
+  assert.equal(await collectFixedEdge({ inner, layout: grow }), true)
+  assert.equal(inner.scrollLeft, 434)
+  const drift = frame => {
+    if (frame % 2 === 0) inner.scrollWidth += 1
+  }
+  assert.equal(await collectFixedEdge({ inner, layout: drift }), false)
+  assert.equal(inner.scrollLeft, 435)
+  assert.equal(inner.scrollWidth, 1236)
+  inner.scrollWidth = inner.clientWidth + 1
+  const stall = () => { inner.scrollLeft = 0 }
+  assert.equal(await collectFixedEdge({ inner, layout: stall }), false)
+  assert.equal(await collectFixedEdge({ inner }), true)
+  const collapse = () => {
+    inner.scrollWidth = inner.clientWidth
+    inner.scrollLeft = 0
+  }
+  assert.equal(await collectFixedEdge({ inner, layout: collapse }), false)
+})
+
+test('column collector requires the RTL adapter to confirm the right fixed side at logical start', async () => {
+  const inner = { scrollLeft: -90, scrollWidth: 914, clientWidth: 800 }
+  assert.equal(await collectFixedEdge({ inner, direction: 'rtl' }), false)
+  let attempts = 0
+  const adapter = {
+    scrollModel: 'rtl-negative',
+    reachLogicalEdge(viewport, edge) {
+      attempts += 1
+      assert.equal(viewport, inner)
+      assert.equal(edge, 'start')
+      viewport.scrollLeft = 0
+    },
+    isAtLogicalEdge: (viewport, edge) => edge === 'start' && viewport.scrollLeft === 0,
+  }
+  const rtl = { inner, direction: 'rtl', adapter }
+  const grow = frame => {
+    if (frame === 2) inner.scrollWidth += 1
+  }
+  assert.equal(await collectFixedEdge({ ...rtl, layout: grow }), true)
+  assert.equal(attempts, 2)
+  assert.equal(await collectFixedEdge({ ...rtl, direction: '' }), false)
+  inner.scrollWidth = inner.clientWidth
+  assert.equal(await collectFixedEdge(rtl), false)
+  assert.equal(attempts, 2)
+  inner.scrollWidth = 914
+  assert.equal(await collectFixedEdge({ ...rtl, layout: () => { inner.scrollWidth += 1 } }), false)
+  assert.equal(attempts, 4)
+  assert.equal(await collectFixedEdge({ ...rtl, adapter: { ...adapter, reachLogicalEdge: async () => false } }), false)
+  adapter.isAtLogicalEdge = () => false
+  assert.equal(await collectFixedEdge(rtl), false)
 })

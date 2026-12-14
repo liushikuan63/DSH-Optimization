@@ -1,15 +1,18 @@
 # 1.5.6（2026-12-12，候选）
 
+- Qoder v0.4.4 来源已刷新为提交 `f7c15213249753077a5277c25f992855f1596727`，本地核心 ZIP 为 7,247,385 字节、SHA-256 `323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09`。manifest 同时记录 30 个 Git blob、26 个 `corePackageSha256`，其中 3 个 PowerShell 成员按 LF/CRLF 打包规范化；公开资产读回仍 pending。
+- verify-ui-in-browser 默认以 `location.pathname` 作为 page key，虚拟表核对稳定 `rowId`，coverage 文件必须是独立实体。
+
 - 补齐 Windows 更新、GitHub Actions 配额、WebView2、Electron、HID、WebSocket/MQ、SPA 和静态资源八项按需分诊；模式地图、能力选择与包内查询覆盖技能全名和自然表述。
 - 明确 WebView2 任意宿主父 PID/创建时间归属、协议定义回声、隔离测试 broker 和生产 MQ 注入授权、Windows HID 错误码与可取消阻塞边界。HID 探针依赖本机已审查脚本；ASAR helper 随包提供，自测覆盖自身夹具。
 - 加强 memory-security 的 transcript/session/message ID/excerpt 来源映射、可编辑 promoted 与无密钥摘要边界、SQLite 同事务隔离、精确归档根和跨设备恢复失败审查。
 - 在 verify-ui-in-browser 中加入 schema v3 量测脚本及独立 coverage manifest，缺失覆盖报告 INCONCLUSIVE；真实浏览器视觉验收保留现场证据要求。
-- 固定 Qoder v0.4.4 来源提交 1039ae379c2bbd5cab2c105a224d7868d2ecc81d、候选核心 ZIP SHA-256 0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a 与逐源文件哈希；公开资产读回验证仍 pending。
+- 固定 Qoder v0.4.4 来源提交 f7c15213249753077a5277c25f992855f1596727、候选核心 ZIP SHA-256 323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09 与逐源文件哈希；公开资产读回验证仍 pending。
 - Add eight on-demand triage skills for Windows updates, GitHub Actions quota, WebView2, Electron, HID, WebSocket/MQ, SPA loading and static assets through the existing mode map, capability matrix and metadata search.
 - Bind process ownership to actual parent PIDs and creation times, echo probes to protocol definitions, production MQ injection to explicit authorization, and HID error interpretation to the Windows API contract. HID probes require separately reviewed local helpers. The bundled ASAR helper includes fixture self-tests.
 - Extend memory review with transcript/session/message ID/excerpt mapping, caller-editable promotion and unkeyed-digest limits, same-transaction SQLite quarantine, exact archive roots and recoverable cross-device failure handling.
 - Ship schema v3 table validators and an independent coverage manifest through verify-ui-in-browser. Missing coverage reports INCONCLUSIVE. Real browser visual acceptance requires task-specific evidence.
-- Pin Qoder v0.4.4 commit 1039ae379c2bbd5cab2c105a224d7868d2ecc81d, candidate core ZIP SHA-256 0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a, and every source-file hash. Public asset readback remains pending.
+- Pin Qoder v0.4.4 commit f7c15213249753077a5277c25f992855f1596727, candidate core ZIP SHA-256 323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09, and every source-file hash. Public asset readback remains pending.
 
 # 1.5.5（2026-12-12）
 

@@ -10,7 +10,7 @@
 - 补齐 WebView2 父 PID/创建时间归属、协议定义回声、隔离测试 broker 与生产 MQ 注入授权、HID 错误码及阻塞取消边界。ASAR helper 随包自测，HID 探针依赖另行审查的本机脚本。
 - 记忆安全审查绑定 transcript/session/message ID/excerpt，说明 promoted 与无密钥摘要的证据限制，并覆盖 SQLite 同事务逻辑隔离、精确归档成员和跨设备恢复失败。
 - UI 验收加入 schema v3 量测脚本与独立 coverage manifest，缺失覆盖报告 INCONCLUSIVE。真实宿主、设备和浏览器视觉验收按具体入口留证。
-- Qoder v0.4.4 来源已固定到提交 `1039ae379c2bbd5cab2c105a224d7868d2ecc81d` 和本地候选核心 ZIP SHA-256 `0de58f6cc0c0d5e94668ad1e7bd61a33fd2603300d65c52f620b37333124452a`。公开资产字节读回及固定后的最终包验收仍待完成。保留 1.1.5 验收原件与摘要侧车。[本候选验收](acceptance-1.1.6.md)
+- Qoder v0.4.4 来源已固定到提交 `f7c15213249753077a5277c25f992855f1596727` 和本地候选核心 ZIP SHA-256 `323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09`。公开资产字节读回及固定后的最终包验收仍待完成。保留 1.1.5 验收原件与摘要侧车。[本候选验收](acceptance-1.1.6.md)
 
 ## 1.1.5 — 2026-12-12（候选）
 

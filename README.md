@@ -15,7 +15,7 @@ DSH-Optimization is a community toolkit for DeepSeek Harness / DSH NEXT. It supp
 
 ### Downloads and packages
 
-**v1.1.6** is the current candidate and contains **Ultimate-Model 1.5.6**. It adds eight on-demand desktop, device, realtime-channel and SPA triage skills, transcript source-mapping review and the schema v3 UI measurement contract. The Qoder v0.4.3 source commit and core ZIP identity remain pending final pin verification. Local-memory recall carries untrusted-data markers, and refusal review retains its explicit-context lookup. Host-internal SQLite, automatic summaries and target Host adoption require their own checks. [Version scope and evidence](docs/en/acceptance-1.1.6.md)
+**v1.1.6** is the current candidate and contains **Ultimate-Model 1.5.6**. It adds eight on-demand desktop, device, realtime-channel and SPA triage skills, transcript source-mapping review and the schema v3 UI measurement contract. The component manifest records the Qoder v0.4.4 source commit, local core ZIP digest, 30 Git blob hashes and 26 independent packaged-file hashes. Public Qoder ZIP verification is verified by the GitHub Releases API asset digest. The exact asset digest and byte count are recorded in `manifest.json`. Local-memory recall carries untrusted-data markers, and refusal review retains its explicit-context lookup. Host-internal SQLite, automatic summaries and target Host adoption require their own checks. [Version scope and evidence](docs/en/acceptance-1.1.6.md)
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
@@ -85,7 +85,7 @@ This is a community adaptation, not an official DSH, Qoder or OpenAI release. Pu
 
 ### 下载与选包
 
-当前候选 **v1.1.6** 内含 **Ultimate-Model 1.5.6**，补齐八项桌面、设备、实时通道与 SPA 按需分诊、transcript 来源映射审查及 schema v3 UI 量测契约。Qoder v0.4.3 来源提交与核心 ZIP 身份保持 pending，待最终 pin 核验后收口。本地召回继续附带不可信数据标记，误拒分诊保持明确语境的检索入口。Host 内部 SQLite、自动摘要及目标宿主采用另需实测。[版本范围与验收说明](docs/acceptance-1.1.6.md)
+当前候选 **v1.1.6** 内含 **Ultimate-Model 1.5.6**，补齐八项桌面、设备、实时通道与 SPA 按需分诊、transcript 来源映射审查及 schema v3 UI 量测契约。组件清单记录了 Qoder v0.4.4 来源提交、本地核心 ZIP 摘要、30 个 Git 原文哈希和 26 个包内成员哈希。公开 Qoder ZIP 已由 GitHub Releases API asset digest 验证，精确摘要和字节数记录在 `manifest.json`。本地召回继续附带不可信数据标记，误拒分诊保持明确语境的检索入口。Host 内部 SQLite、自动摘要及目标宿主采用另需实测。[版本范围与验收说明](docs/acceptance-1.1.6.md)
 
 | Download / 下载 | Contents / 内容 |
 | --- | --- |
