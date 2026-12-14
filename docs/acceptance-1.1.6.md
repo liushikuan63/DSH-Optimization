@@ -21,7 +21,7 @@
 | UI schema v3 测量契约 | `node --test skills/core/verify-ui-in-browser/scripts/measurement-contract.test.cjs`，10/10 通过 |
 | 便携资源检查 | `node materialize.mjs --check` 与 `node scripts/prepare-install.mjs --check` 均通过，各验证 10 条资源路径，均为只读 |
 | 组件发布清单 | `node scripts/build-manifest.mjs --check` 通过，覆盖 250 个文件 |
-| Qoder v0.4.4 固定来源与公开资产 | 提交 f7c15213249753077a5277c25f992855f1596727、本地候选核心 ZIP 为 7,247,385 字节、SHA-256 `323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09`，并记录 30 个 Git blob、26 个 corePackageSha256、4 个 source-only 测试文件和已核对的 MIT LICENSE 哈希；公开 core ZIP 资产字节读回已由 GitHub Releases API asset digest 验证；辅助资产因 CDN HTTP 502 未验证，最终 DSH 包仍需固定提交重建并独立验收 |
+| Qoder v0.4.4 固定来源与公开资产 | 提交 f7c15213249753077a5277c25f992855f1596727、本地候选核心 ZIP 为 7,247,385 字节、SHA-256 `323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09`，并记录 30 个 Git blob、26 个 corePackageSha256、4 个 source-only 测试文件和已核对的 MIT LICENSE 哈希；公开 core ZIP 资产字节读回已由 GitHub Releases API asset digest 验证；辅助资产因 CDN HTTP 502 未验证，固定提交 `f6595f2768463ea88ec09243890bfa661ffe9566` 已在仓库外重建并独立验收。完整包 `DSH-Optimization-1.1.6.zip` 为 1,269,850 字节、324 个成员、SHA-256 `70a867888e50a96b3e58179728277718db8ac38489a401376f769439387bf566`；组件包 `Ultimate-Model-1.5.6.zip` 为 894,346 字节、251 个成员、SHA-256 `d67fceb8b107b9b6403c1c286bc960b3ca09e7894f13d66f364553eb75e8a38c`。两个归档均通过 CRC、sidecar、成员集合及逐文件固定提交字节比对。 |
 | 当前工作区根目录发布脚本 | 本次 pin 元数据刷新后重新运行 `node --test scripts/tests/*.test.mjs`，79/79 通过，0 失败、取消、跳过、todo，退出码 0，含全部 37 项 deadline 回归。详细计时证据见下节的历史复验记录 |
 | 既有 pre-pin 快照 ZIP 根目录测试 | SHA-256 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。默认和串行整包运行均为 78/79 通过、1 失败、0 跳过，失败为 `absolute stop timer cancels a slow pending read and restores on time` 的退出请求时限断言。旧 ZIP 的针对性重跑为 1/1 通过 |
 | PowerShell 作用域与备份回归 | 从 `packages/ultimate-model` 运行 `pwsh -NoProfile -File tests/queue-scope.test.ps1`，11/11 断言通过；运行 `pwsh -NoProfile -File tests/backup-file.test.ps1 -IncludeMigrationApplyFixture`，7/7 检查通过，两个进程退出码均为 0 |
@@ -39,7 +39,7 @@
 
 ## 当前发布状态与 pin 收口步骤
 
-本地分支为 `codex/memory-security-dsh-v1.1.5`，本次复核前 HEAD 为 `45d8aa5`，工作树有 19 个已修改跟踪文件、无暂存或未跟踪文件，因此候选尚未冻结。此前记录的远端分支快照为 `origin/codex/memory-security-dsh-v1.1.5` at `e74499b6b69462a89222e788053a3a2a1bc3ef4d`，GitHub Latest 快照为 v1.1.4 / `8bf36ed63fbaaff37622dc45d101b646f91892b6`，本次没有刷新远端状态。已从 HEAD 和明确允许的工作区差异构建一份外部 pre-pin 快照 ZIP，SHA-256 为 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。该 ZIP 的整包根目录测试首轮与串行复跑均为 78/79 通过，计时回归失败；当时一次定向重跑虽通过，但不能关闭整包失败。它早于当前工作区修复，不能代表修复后的候选字节。反映当前修复的固定来源 ZIP 仍待构建、推送或发布。`packages/ultimate-model/manifest.json` 中的 Qoder v0.4.4 来源项现已固定到上述提交和核心 ZIP SHA-256；公开 Release 字节读回及最终固定提交的 DSH 包验收仍待完成。
+本地分支为 `codex/memory-security-dsh-v1.1.5`，本次复核前 HEAD 为 `45d8aa5`，工作树有 19 个已修改跟踪文件、无暂存或未跟踪文件，因此候选尚未冻结。此前记录的远端分支快照为 `origin/codex/memory-security-dsh-v1.1.5` at `e74499b6b69462a89222e788053a3a2a1bc3ef4d`，GitHub Latest 快照为 v1.1.4 / `8bf36ed63fbaaff37622dc45d101b646f91892b6`，本次没有刷新远端状态。已从 HEAD 和明确允许的工作区差异构建一份外部 pre-pin 快照 ZIP，SHA-256 为 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。该 ZIP 的整包根目录测试首轮与串行复跑均为 78/79 通过，计时回归失败；当时一次定向重跑虽通过，但不能关闭整包失败。它早于当前工作区修复，不能代表修复后的候选字节。固定来源 ZIP 已从提交 `f6595f2768463ea88ec09243890bfa661ffe9566` 构建并推送候选分支。`packages/ultimate-model/manifest.json` 中的 Qoder v0.4.4 来源项现已固定到上述提交和核心 ZIP SHA-256；公开 Release 字节读回及最终固定提交的 DSH 包验收仍待完成。
 
 Qoder v0.4.4 最终提交已固定；公开核心 ZIP 字节读回已由 GitHub Releases API asset digest 验证，按顺序完成以下剩余步骤：
 
