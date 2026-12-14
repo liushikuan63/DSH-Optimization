@@ -2,7 +2,7 @@
 
 [English](en/acceptance-1.1.6.md) · 简体中文
 
-本候选包含 Ultimate-Model 1.5.6，保留 ultimate-model ID。最终 DSH 构建回执将把完整包和组件包绑定到同一个固定源码提交。Qoder v0.4.2 提交 e01e633f481d37d1da8fe5011017ec417172ebf9 仅作为历史基线。新增记忆安全与分诊改进固定来自 Qoder v0.4.4 提交 f7c15213249753077a5277c25f992855f1596727；本地核心 ZIP SHA-256 候选为 323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09。公开 Release 资产字节读回已由 GitHub Releases API asset digest 验证。
+本候选包含 Ultimate-Model 1.5.6，保留 ultimate-model ID。最终 DSH 构建回执将把完整包和组件包绑定到同一个固定源码提交。Qoder v0.4.2 提交 e01e633f481d37d1da8fe5011017ec417172ebf9 仅作为历史基线。新增记忆安全与分诊改进固定来自 Qoder v0.4.4 提交 f7c15213249753077a5277c25f992855f1596727；本地核心 ZIP SHA-256 候选为 323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09。公开 core ZIP 资产字节读回已由 GitHub Releases API asset digest 验证；辅助 Release 资产因 CDN HTTP 502 未验证。
 
 ## 变更与边界
 
@@ -21,7 +21,7 @@
 | UI schema v3 测量契约 | `node --test skills/core/verify-ui-in-browser/scripts/measurement-contract.test.cjs`，10/10 通过 |
 | 便携资源检查 | `node materialize.mjs --check` 与 `node scripts/prepare-install.mjs --check` 均通过，各验证 10 条资源路径，均为只读 |
 | 组件发布清单 | `node scripts/build-manifest.mjs --check` 通过，覆盖 250 个文件 |
-| Qoder v0.4.4 固定来源与公开资产 | 提交 f7c15213249753077a5277c25f992855f1596727、本地候选核心 ZIP 为 7,247,385 字节、SHA-256 `323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09`，并记录 30 个 Git blob、26 个 corePackageSha256、4 个 source-only 测试文件和已核对的 MIT LICENSE 哈希；公开资产字节读回已由 GitHub Releases API asset digest 验证，最终 DSH 包仍需固定提交重建并独立验收 |
+| Qoder v0.4.4 固定来源与公开资产 | 提交 f7c15213249753077a5277c25f992855f1596727、本地候选核心 ZIP 为 7,247,385 字节、SHA-256 `323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09`，并记录 30 个 Git blob、26 个 corePackageSha256、4 个 source-only 测试文件和已核对的 MIT LICENSE 哈希；公开 core ZIP 资产字节读回已由 GitHub Releases API asset digest 验证；辅助资产因 CDN HTTP 502 未验证，最终 DSH 包仍需固定提交重建并独立验收 |
 | 当前工作区根目录发布脚本 | 本次 pin 元数据刷新后重新运行 `node --test scripts/tests/*.test.mjs`，79/79 通过，0 失败、取消、跳过、todo，退出码 0，含全部 37 项 deadline 回归。详细计时证据见下节的历史复验记录 |
 | 既有 pre-pin 快照 ZIP 根目录测试 | SHA-256 `9f44cf143fc5a0aabd6a85fc3941015af3d46673bdb3073cfa6a1cd29ae67d57`，323 个成员。默认和串行整包运行均为 78/79 通过、1 失败、0 跳过，失败为 `absolute stop timer cancels a slow pending read and restores on time` 的退出请求时限断言。旧 ZIP 的针对性重跑为 1/1 通过 |
 | PowerShell 作用域与备份回归 | 从 `packages/ultimate-model` 运行 `pwsh -NoProfile -File tests/queue-scope.test.ps1`，11/11 断言通过；运行 `pwsh -NoProfile -File tests/backup-file.test.ps1 -IncludeMigrationApplyFixture`，7/7 检查通过，两个进程退出码均为 0 |

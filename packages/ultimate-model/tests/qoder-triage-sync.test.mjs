@@ -190,10 +190,11 @@ test('Qoder provenance pins the Git sources and packaged bytes independently', (
   assert.deepEqual(sourceDelta.releaseVerification, {
     status: 'verified',
     url: 'https://github.com/liushikuan63/Qoder-Optimization/releases/download/v0.4.4/Qoder-Optimization-0.4.4.zip',
-    verifiedAt: '2026-12-14T17:33:43Z',
+    verifiedAt: '2026-12-14T17:06:04Z',
     method: 'GitHub Releases API asset digest',
     assetDigest: 'sha256:323112511a105d95d0ff3d552f63bd000ec35a29b4fbdfd6331f72aa6e39fa09',
     assetBytes: 7247385,
+    scope: 'core ZIP only; auxiliary release assets were not verified after CDN HTTP 502 responses',
   })
   assert.equal(sourceDelta.paths.length, 30)
   assert.equal(new Set(sourceDelta.paths).size, sourceDelta.paths.length)
